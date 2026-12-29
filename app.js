@@ -1,0 +1,377 @@
+(function () {
+  'use strict';
+  const J = Jyotish, C = Content, MT = Match, app = document.getElementById('app');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const get = (k, d) => { try { const v = localStorage.getItem('jp.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem('jp.' + k, JSON.stringify(v)); } catch (e) { } };
+  const getS = k => { try { return localStorage.getItem('jp.' + k); } catch (e) { return null; } };
+  const putS = (k, v) => { try { localStorage.setItem('jp.' + k, v); } catch (e) { } };
+
+  /* ---------- language ---------- */
+  let lang = getS('lang') || 'en', X = null;
+  function setLang(l) { lang = UI[l] ? l : 'en'; X = lang === 'hi' ? HI : lang === 'or' ? OR : null; putS('lang', lang); document.documentElement.lang = lang; document.title = t('app'); }
+  const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  function t(k, ...a) { return UI[lang][k].replace(/\{(\d)(o?)\}/g, (m, i, o) => o && lang === 'en' ? ordn(a[i]) : a[i]); }
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const EDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const ALL = J.PL, MDK = ['Su', 'Mo', 'Ma', 'Ra', 'Ju', 'Sa', 'Me', 'Ke', 'Ve'], TRK = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra'], DK = Object.keys(C.DIG), TK = Object.keys(C.T);
+  const part = (s, i) => s.split(' | ')[i];
+  const mon = i => X ? X.MON[i] : MON[i], dayN = i => X ? X.DAYS[i] : EDAY[i];
+  const P = p => X ? X.P[ALL.indexOf(p)] : C.P[p];
+  const the = p => X ? P(p) : (p === 'Su' || p === 'Mo' ? 'the ' : '') + C.P[p], The = p => { const s = the(p); return s[0].toUpperCase() + s.slice(1); };
+  const PN = p => X || C.PS[p] === C.P[p] ? P(p) : `${C.P[p]} (${C.PS[p]})`;
+  const S = i => X ? X.S[i] : C.S[i], sg = i => X ? X.S[i] : `${C.S[i]} (${C.SE[i]})`, N = i => X ? X.N[i] : C.N[i];
+  const LP = (h, at) => { const e = C.LP[h][at]; return X ? e[0] + X.LP[(h - 1) * 12 + at - 1] : e; };
+  const PH = (p, h) => { const e = C.PH[p][h]; return X ? e[0] + X.PH[ALL.indexOf(p) * 12 + h - 1] : e; };
+  const TR = (p, h) => X ? X.TR[TRK.indexOf(p === 'Ke' ? 'Ra' : p) * 12 + h - 1] : C.TR[p][h];
+  const MD = (p, i) => X ? X.MD[MDK.indexOf(p) * 2 + i] : C.MD[p][i];
+  const AREA = h => { if (!X) return C.AREA[h]; const a = X.AREA[h - 1].split(' | '); return { t: a[0], c: a[1], s: a[2], m: a[3], x: a[4] }; };
+  const areaV = a => { const T = AREA(a.h); return a.verdict === 'strong' ? T.s : a.verdict === 'mixed' ? T.m : T.x; };
+  const TT = k => { const T = C.T[k]; if (!X) return T; const i = TK.indexOf(k) * 6, f = n => X.T[i + n].split(' | '); return Object.assign({}, T, { t: X.T[i], good: f(1), mixed: f(2), care: f(3), tips: f(4), note: X.T[i + 5] === '-' ? '' : X.T[i + 5] }); };
+  const YG = y => { const g = C.YG[y.id]; if (!X) return [y.id === 'neecha' ? 'Neecha bhanga for ' + C.P[y.p] : y.id === 'yk' ? 'Yogakaraka ' + C.P[y.p] : y.name, g[0], g[1]]; const s = X.YG[y.id].replace('{0}', y.p ? P(y.p) : ''); return [part(s, 0), part(s, 1), '']; };
+  const PI = (p, i) => X ? part(X.PI[ALL.indexOf(p)], i) : C.PI[p][i], DW = d => X ? X.DW[DK.indexOf(d)] : C.DW[d], DIG = d => X ? X.DIG[DK.indexOf(d)] : C.DIG[d];
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + a[a.length - 1];
+  const HT = h => t('h' + h);
+
+  /* ---------- dates ---------- */
+  const ist = ms => new Date(ms + J.IST);
+  const shortM = i => X ? X.MON[i] : MON[i].slice(0, 3);
+  const fd = ms => { const d = ist(ms); return d.getUTCDate() + ' ' + shortM(d.getUTCMonth()) + ' ' + d.getUTCFullYear(); };
+  const fm = ms => { const d = ist(ms); return shortM(d.getUTCMonth()) + ' ' + d.getUTCFullYear(); };
+  // Hindi and Odia say the part of the day instead of am / pm
+  const DP = { hi: ['रात', 'सुबह', 'दोपहर', 'शाम'], or: ['ରାତି', 'ସକାଳ', 'ଦିନ', 'ସନ୍ଧ୍ୟା'] };
+  const clock = (h, rest) => X ? DP[lang][h < 4 || h >= 20 ? 0 : h < 12 ? 1 : h < 16 ? 2 : 3] + '\u00A0' + (h % 12 || 12) + rest : (h % 12 || 12) + rest + '\u00A0' + (h < 12 ? 'am' : 'pm');
+  const ft = ms => { const d = ist(ms), h = d.getUTCHours(); return clock(h, ':' + String(d.getUTCMinutes()).padStart(2, '0')); };
+  const span = (a, b) => t('to', a, b);
+  const dms = x => { const m = Math.floor(x * 60 + 1e-6); return Math.floor(m / 60) + '\u00B0' + String(m % 60).padStart(2, '0') + "'"; };
+
+  /* ---------- saved data ---------- */
+  const same = (a, b) => ['d', 'm', 'y', 'h', 'mi', 's', 'ap', 'unk'].every(k => a[k] === b[k]) && a.place.t === b.place.t;
+  const people = () => get('people', []);
+  const remember = b => put('people', [b].concat(people().filter(x => !same(x, b))).slice(0, 12));
+  let size = +(getS('size') || 0);
+  const setSize = () => { document.documentElement.style.fontSize = [20, 23, 26][size] + 'px'; };
+  const when = b => b.unk ? t('unkT') : clock((b.h % 12) + (b.ap === 'pm' ? 12 : 0), ':' + String(b.mi).padStart(2, '0') + (b.s !== '' ? ':' + String(b.s).padStart(2, '0') : '')) + (X ? '' : '\u00A0IST');
+  const bdate = b => b.d + ' ' + mon(b.m - 1) + ' ' + b.y;
+  let B = get('birth', null), K = null, sade = null, split = null, F = null, adding = null, pos = {}, last = null, lastY = 0, intro = getS('intro') === '1' ? 0 : 1;
+  let view = { div: 1, style: getS('style') || 'East', off: 0 }, M = {}; try { localStorage.removeItem('jp.' + 'match'); } catch (e) { }
+
+  /* ---------- places ---------- */
+  const PLC = PLACES.split('\n').map(l => { const a = l.split('|'); return { n: a[0], r: a[1], lat: +a[2], lon: +a[3], al: a[4] ? a[4].split(',') : [], k: a[0].toLowerCase() }; });
+  const PMAP = {}; PLC.forEach(p => { const k = p.lat + ',' + p.lon; if (!PMAP[k]) PMAP[k] = p; });
+  const region = r => X && REGION[r] ? REGION[r][lang] : r;
+  const native = p => X ? p.al.find(a => (lang === 'hi' ? /[\u0900-\u097f]/ : /[\u0b00-\u0b7f]/).test(a)) : null;
+  function pname(pl) { // the birthplace in the language on screen, whatever it was typed in
+    const p = PMAP[pl.lat + ',' + pl.lon]; if (!p) return pl.t; const typed = pl.t.split(', ')[0];
+    return (native(p) || (/^[\x20-\x7e]+$/.test(typed) ? typed : p.n)) + ', ' + region(p.r);
+  }
+  function findPlace(q) {
+    q = q.trim().toLowerCase().split(',')[0]; if (q.length < 2) return []; const a = [], b = [], c = [], d = [];
+    for (const p of PLC) { if (p.k === q) a.push([p]); else if (p.k.startsWith(q)) c.push([p]); else { const m = p.al.find(x => x.toLowerCase().startsWith(q)); if (m) (m.toLowerCase() === q ? b : d).push([p, m]); } }
+    return a.concat(b, c, d).slice(0, 12);
+  }
+
+  /* ---------- first opening ---------- */
+  const LANGS = [['en', 'English'], ['or', 'ଓଡ଼ିଆ'], ['hi', 'हिन्दी']];
+  function vIntro() {
+    const body = intro === 1 ? `<h1>${t('app')}</h1><h2 style="margin-top:28px">Language / ଭାଷା / भाषा</h2><div class="langs">${LANGS.map(([k, n]) => `<button type="button" class="cta" data-lang="${k}">${n}</button>`).join('')}</div>`
+      : intro === 2 ? `<h1>${t('dTitle')}</h1><p class="big">${t('d1')}</p><p class="big"><b>${t('d2')}</b></p><p class="big">${t('d3')}</p><button type="button" class="cta" id="inext">${t('dOk')}</button>`
+        : `<h1>${t('fTitle')}</h1><p class="big">${t('f1')}</p><p class="big"><b>${t('f2')}</b></p><p class="big">${t('f3')}</p><button type="button" class="cta" id="inext">${t('start')}</button>`;
+    app.innerHTML = `<div class="formpage"><main>${body}</main></div>`; window.scrollTo(0, 0);
+  }
+
+  /* ---------- form ---------- */
+  function form() {
+    F = F || { d: '', m: '', y: '', h: '', mi: '', s: '', ap: 'am', unk: false, place: null };
+    const opt = (arr, v) => arr.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join(''), ps = adding ? [] : people(); // saved charts are never offered for matching
+    app.innerHTML = `<div class="formpage"><main>${adding || B ? `<a class="btn" href="#${adding ? 'match' : 'answers'}">${t('back')}</a>` : ''}
+      <h1${adding || B ? ' style="margin-top:18px"' : ''}>${adding ? t(adding === 'g' ? 'fG' : 'fB') : t('app')}</h1>${adding ? '' : `<p class="big">${t('fIntro')}</p>${seg('lang', LANGS, lang)}`}
+      ${ps.length ? `<fieldset><legend>${t('saved')}</legend><ul class="ppl">${ps.map((b, i) => `<li><button type="button" data-open="${i}">${bdate(b)}<small>${esc(pname(b.place))}, ${when(b)}</small></button>${`<button type="button" class="del" data-del="${i}" aria-label="${t('remove')} ${bdate(b)}">${t('remove')}</button>`}</li>`).join('')}</ul></fieldset><h2>${t('newC')}</h2>` : ''}
+      <form id="f" novalidate>
+      <fieldset><legend>${t('dob')}</legend><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="d" aria-label="${t('day')}" placeholder="${t('day')}" value="${esc(F.d)}"><select id="m" aria-label="${t('month')}" style="flex:1.8 1 0">${opt([['', t('month')]].concat(MON.map((x, i) => [i + 1, mon(i)])), F.m)}</select><input type="text" inputmode="numeric" maxlength="4" id="y" aria-label="${t('year')}" placeholder="${t('year')}" value="${esc(F.y)}" style="flex:1.2 1 0"></div></fieldset>
+      <fieldset><legend>${t('pob')}</legend><input type="text" id="pl" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="${t('pob')}" placeholder="${t('town')}" value="${F.place ? esc(pname(F.place)) : ''}"><ul class="sug" id="sug" hidden></ul>
+        <button type="button" class="link" id="co">${t('useLL')}</button><div class="row" id="cor" hidden><input type="text" id="la" aria-label="${t('lat')}" placeholder="${t('lat')}"><input type="text" id="lo" aria-label="${t('lon')}" placeholder="${t('lon')}"></div></fieldset>
+      <fieldset style="margin-top:12px"><legend>${t('tob')}</legend><div id="tm"><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="h" aria-label="${t('hour')}" placeholder="${t('hour')}" value="${esc(F.h)}"><input type="text" inputmode="numeric" maxlength="2" id="mi" aria-label="${t('min')}" placeholder="${t('min')}" value="${esc(F.mi)}"><input type="text" inputmode="numeric" maxlength="2" id="s" aria-label="${t('sec')}" placeholder="${t('sec')}" value="${esc(F.s)}"><select id="ap" aria-label="${t('amL')} / ${t('pmL')}">${opt([['am', t('amL')], ['pm', t('pmL')]], F.ap)}</select></div><small>${t('tHint')}</small></div>
+        <label class="chk"><input type="checkbox" id="unk"${F.unk ? ' checked' : ''}> ${t('noTime')}</label></fieldset>
+      <div id="err" class="err" role="alert" hidden></div><button class="cta" type="submit">${t(adding ? 'addP' : 'make')}</button></form>${adding ? '' : `<p style="margin-top:18px"><small>${t('offline')}</small></p>`}</main></div>`;
+    const $ = id => document.getElementById(id), sug = $('sug'), unk = () => { $('tm').hidden = $('unk').checked; }; $('unk').onchange = unk; unk();
+    $('pl').oninput = () => {
+      F.place = null; const r = findPlace($('pl').value); sug.hidden = $('pl').value.trim().length < 2;
+      sug.innerHTML = r.map(([p, m], i) => `<li><button type="button" data-i="${i}">${esc(native(p) || p.n)}${(x => x && x !== (native(p) || p.n) ? ' (' + esc(x) + ')' : '')(m || (native(p) ? p.n : ''))}<small>${esc(region(p.r))}, ${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</small></button></li>`).join('') || `<li style="padding:10px 12px">${t('noTown')}</li>`;
+      sug.onclick = e => { const b = e.target.closest('button'); if (!b) return; const [p, m] = r[+b.dataset.i]; F.place = { t: (m || p.n) + ', ' + p.r, lat: p.lat, lon: p.lon }; $('pl').value = pname(F.place); sug.hidden = true; };
+    };
+    $('co').onclick = () => { const o = $('cor'); o.hidden = !o.hidden; $('pl').hidden = !o.hidden; sug.hidden = true; $('co').textContent = t(o.hidden ? 'useLL' : 'useTown'); };
+    $('f').oninput = () => { $('err').hidden = true; };
+    $('f').onsubmit = e => {
+      e.preventDefault(); const fail = k => { $('err').textContent = t(k); $('err').hidden = false; $('err').scrollIntoView({ block: 'center' }); }, int = id => /^\d+$/.test($(id).value.trim()) ? +$(id).value : NaN;
+      const d = int('d'), m = +$('m').value, y = int('y'), T = new Date(Date.UTC(y, m - 1, d));
+      if (!m || !(y >= 1900 && y <= ist(Date.now()).getUTCFullYear()) || T.getUTCDate() !== d || T.getUTCMonth() !== m - 1) return fail('eDate');
+      let pl = F.place;
+      if (!$('cor').hidden) { const la = parseFloat($('la').value), lo = parseFloat($('lo').value); if (!(Math.abs(la) <= 66 && Math.abs(lo) <= 180)) return fail('eLL'); pl = { t: la.toFixed(2) + ', ' + lo.toFixed(2), lat: la, lon: lo }; }
+      if (!pl) { const r = findPlace($('pl').value)[0]; if (r && (r[1] || r[0].n).toLowerCase() === $('pl').value.trim().toLowerCase()) pl = { t: (r[1] || r[0].n) + ', ' + r[0].r, lat: r[0].lat, lon: r[0].lon }; }
+      if (!pl || Math.abs(pl.lat) > 66) return fail(pl ? 'eLL' : 'ePlace');
+      const un = $('unk').checked, h = int('h'), mi = int('mi'), s = $('s').value.trim() === '' ? 0 : int('s');
+      if (!un && !(h >= 1 && h <= 12 && mi >= 0 && mi <= 59 && s >= 0 && s <= 59)) return fail('eTime');
+      const b = { d, m, y, h: un ? '' : h, mi: un ? '' : mi, s: un || $('s').value.trim() === '' ? '' : s, ap: $('ap').value, unk: un, place: pl };
+      if (msOf(b) > Date.now() + (un ? J.DAY / 2 : 0)) return fail('eFut'); use(b);
+    };
+  }
+  function use(b) {
+    F = null;
+    if (adding) { M[adding] = b; adding = null; go('match'); return; }
+    remember(b);
+    B = b; put('birth', B); K = null; view.div = 1; view.off = 0; pos = {}; go('answers');
+  }
+  const go = h => { if (location.hash === '#' + h) render(); else location.hash = '#' + h; };
+  function msOf(b) { const h = b.unk ? 12 : (b.h % 12) + (b.ap === 'pm' ? 12 : 0); return Date.UTC(b.y, b.m - 1, b.d, h, b.unk ? 0 : b.mi, b.unk ? 0 : (b.s || 0)) - J.IST; }
+  function build(b) {
+    let ms = msOf(b), sp = null;
+    if (b.unk) { const e = J.moonDay(b.y, b.m, b.d); if (e.length > 2) { const i = Math.min(b.part || 0, e.length - 2); sp = { e, i }; ms = (e[i] + e[i + 1]) / 2; } }
+    return { c: J.chart({ ms, lat: b.place.lat, lon: b.place.lon, timeKnown: !b.unk }), sp };
+  }
+  function make() { if (K) return; const r = build(B); K = r.c; split = r.sp; sade = null; }
+
+  /* ---------- shared pieces ---------- */
+  const seg = (id, arr, cur) => `<div class="seg" data-seg="${id}">${arr.map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${n}</button>`).join('')}</div>`;
+  const VW = v => ({ good: [t('good'), 'good'], strong: [t('good'), 'good'], mixed: [t('mixed'), 'mid'], care: [t('care'), 'bad'], strain: [t('care'), 'bad'] }[v]);
+  const TN = x => VW(x > 0 ? 'good' : x < 0 ? 'care' : 'mixed');
+  const LV = i => [[t('weak'), 'bad'], [t('average'), 'mid'], [t('strong'), 'good']][i];
+  const NAV = [['answers', 'nAnswers'], ['chart', 'nChart'], ['timing', 'nTiming'], ['today', 'nToday'], ['help', 'nHelp']];
+  const aa = () => `<button type="button" class="btn" id="aa" aria-label="${t('size')}: ${t('s' + size)}">${lang === 'hi' ? 'अआ' : lang === 'or' ? 'ଅଆ' : 'Aa'}</button>`;
+  function top(inner, back) {
+    return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
+  }
+  const nav = a => `<nav class="nav" aria-label="${t('nHelp')}">${NAV.map(([k, n]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>`;
+  const say = (raw, cite) => `<li class="${raw[0] === '+' ? 'p' : raw[0] === '-' ? 'n' : ''}">${esc(raw.slice(1))}${cite ? `<cite>${cite}</cite>` : ''}</li>`;
+  const row = (href, title, sub, v) => `<a class="rowl" href="${href}"><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
+  const fold = (title, sub, v, body) => `<details><summary><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</summary><div class="in">${body}</div></details>`;
+  const note = s => `<div class="note"><p>${s}</p></div>`;
+  function splitNote() {
+    if (!split) return ''; const { e, i } = split, L = [];
+    for (let k = 0; k < e.length - 1; k++) L.push([k, k === 0 ? t('before', ft(e[1])) : k === e.length - 2 ? t('after', ft(e[k])) : span(ft(e[k]), ft(e[k + 1]))]);
+    return `<div class="note"><p>${t('split')}</p>${seg('part', L, i)}</div>`;
+  }
+  // Statements that depend on the chart are settled here, never left as "it depends".
+  function phRaw(p, h, en) {
+    if (p === 'Sa' && h === 1 && ['exalted', 'moola', 'own'].includes(K.pl.Sa.dig)) return '+' + (en ? UI.en.saOwn : t('saOwn'));
+    if (p === 'Mo' && h === 1 && !K.waxing) return '~' + (en ? UI.en.moWane : t('moWane'));
+    return en ? C.PH[p][h] : PH(p, h);
+  }
+  const STAR = ' *', foot = k => `<p class="foot"><small>${t(k)}</small></p>`, taught = (p, h) => p === 'Su' && h <= 7;
+  const phShow = (p, h) => phRaw(p, h) + (taught(p, h) ? STAR : '');
+  function level(p) { const s = J.strength(K, p); return s >= 2 ? 2 : s <= -1 ? 0 : 1; }
+  function houseSays(h) {
+    const L = K.lordOf(h), q = K.pl[L], out = [say(LP(h, q.house), `${t('fromL', the(L), q.house)} ${t('lv' + level(L))} ${t('srcB')}`)];
+    for (const p of K.inHouse(h)) out.push(say(phShow(p, h), taught(p, h) ? `${t('fromP', the(p))} ${t('nTaught')}` : `${t('fromP', the(p))} ${t('srcP')}`));
+    for (const p of K.aspecting(h)) { const g = p === L || K.benefic(p); out.push(say((g ? '+' : '-') + t(g ? 'lookG' : 'lookB', The(p)))); }
+    return out.join('');
+  }
+
+  /* ---------- answers ---------- */
+  const IC = { health: 'M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11Z', money: 'M7 5h10M7 9h10M8 5c7 0 7 8 0 8H7l8 7', marriage: 'M9 9a5 5 0 1 0 .1 0ZM15 9a5 5 0 1 0 .1 0ZM7 5l2 3 2-3', job: 'M4 8h16v11H4ZM9 8V5h6v3M4 13h16', family: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6', study: 'M12 7C9 5 6 5 3 6v12c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1ZM12 7v12', match: 'M4 6h7v12H4ZM13 6h7v12h-7ZM11 12h2M6.5 10h2M15.5 10h2' };
+  const topic = (href, k, title, sub, v) => `<a class="rowl topic" href="${href}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span class="t"><b>${title}</b><small>${sub}</small></span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
+  function vAnswers() {
+    const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s;
+    return top(`<h1>${t('ask')}</h1>`) + `<main>${splitNote()}<div class="list">${TK.map(k => { const T = TT(k), v = J.topic(K, T).v; return topic('#topic/' + k, k, T.t, T[v][0], VW(v)); }).join('')}${topic('#match', 'match', t('mName'), t('mSub'))}</div>
+      <h2>${t('lifeNow')}</h2><div class="list">${d ? row('#timing', t('phase'), t('until', ab(fm(d.a.end))), TN(J.antarTone(K, d.m.lord, d.a.lord).tone)) : ''}${row('#today', t('today'), dayWord(0)[0])}${row('#topic/you', t('nature'), t('natSub', S(K.signs.Mo), N(K.pl.Mo.nak.i)))}</div>
+      <h2>${t('more')}</h2><div class="list">${C.MORE.map(([h, n], i) => row('#area/' + h, X ? X.MORE[i] : n, '', VW(K.areas[h - 1].verdict))).join('')}</div>${note(t('nOwn') + '</p><p>' + t('belief'))}</main>`;
+  }
+  function pool(T) { // classical statements in this chart that speak about the topic (chosen on the English text, shown in the user's language)
+    const hs = T.h.map(x => x[0]), all = [];
+    for (let h = 1; h <= 12; h++) { const at = K.pl[K.lordOf(h)].house; all.push([hs.includes(h) ? 0 : 1, C.LP[h][at], LP(h, at)]); }
+    for (const p of ALL) { const h = K.pl[p].house; all.push([hs.includes(h) ? 0 : 1, phRaw(p, h, true), phShow(p, h)]); }
+    const hit = all.filter(x => T.re.test(x[1])).sort((a, b) => a[0] - b[0]).map(x => x[2]), g = c => [...new Set(hit.filter(x => x[0] === c))].slice(0, 3);
+    return { p: g('+'), m: g('~'), n: g('-') };
+  }
+  const wspan = (w, now) => span(w.start <= now ? t('now') : fm(w.start), fm(w.end));
+  function vTopic(k) {
+    if (k === 'you') return vYou(); if (!C.T[k]) return vAnswers();
+    const T = TT(k), now = Date.now(), r = J.topic(K, T), Q = pool(T), W = J.windows(K, T, now, now + 15 * 365.25 * J.DAY), g = W.filter(w => w.tone > 0).slice(0, 3), c = W.filter(w => w.tone < 0).slice(0, 2);
+    const blk = (n, a) => a.length ? `<h3>${n}</h3><ul class="say">${a.map(x => say(x)).join('')}</ul>` : ''; let extra = '';
+    if (k === 'job') {
+      const wl = J.LORD[K.pl[K.lordOf(10)].d9], su = J.strength(K, 'Su') + ([1, 3, 6, 10, 11].includes(K.pl.Su.house) ? 1.5 : [8, 12].includes(K.pl.Su.house) ? -1 : 0) + (K.lordOf(10) === 'Su' || K.aspecting(10).includes('Su') ? 1 : 0);
+      extra = `<h2>${t('work')}</h2><p>${X ? X.WORK[J.SEVEN.indexOf(wl)] : C.WORK[wl]} *</p>${foot('nTaught')}<h2>${t('govt')}</h2><p>${t(su >= 2 ? 'gov2' : su <= -0.5 ? 'gov0' : 'gov1')}</p>`;
+    }
+    if (k === 'family') extra = `<h2>${t('persons')}</h2><div class="list">${[4, 9, 3, 5].map(h => row('#area/' + h, t('fam' + h), '', VW(K.areas[h - 1].verdict))).join('')}</div>`;
+    if (k === 'marriage') { const y = K.yogas.find(x => x.id === 'mangal'); extra = `<div class="list">${topic('#match', 'match', t('mName'), t('mSub'))}</div><h2>${t('mdQ')}</h2><p>${t(!y ? 'md0' : y.why.length ? 'md1' : 'md2')}</p>${y ? `<p>${t('mdNote')}</p>` : ''}${foot('nLater')}`; }
+    return top(`<h1>${T.t}</h1><p class="big"><b>${T[r.v][0]}${X ? '।' : '.'}</b> ${T[r.v][1]}</p>`, 'answers') + `<main><h2>${t('says')}</h2>${blk(t('favour'), Q.p)}${blk(t('both'), Q.m)}${blk(t('careful'), Q.n)}${[].concat(Q.p, Q.m, Q.n).some(x => x.endsWith(STAR)) ? foot('nTaught') : ''}
+      <h2>${t('when')}</h2>${B.unk ? `<p><small>${t('unkDates')}</small></p>` : ''}${g.length ? `<h3>${t('better')}</h3><ul class="when">${g.map(w => `<li class="good">${wspan(w, now)}</li>`).join('')}</ul>` : `<p>${t('noBetter')}</p>`}${c.length ? `<h3>${t('slow')}</h3><ul class="when">${c.map(w => `<li class="bad">${wspan(w, now)}</li>`).join('')}</ul>` : ''}
+      ${foot('nTimes')}${extra}<h2>${t('canDo')}</h2><ul class="tips">${T.tips.map(x => `<li>${x}</li>`).join('')}</ul>${T.note ? note(T.note) : ''}
+      ${fold(t('why'), t('forAst'), null, T.h.map(([h]) => `<h3>${t('house', h)}: ${AREA(h).t}</h3><ul class="say">${houseSays(h)}</ul>`).join('') + `<p>${t('karaka', T.k.map(p => `${the(p)} (${LV(level(p))[0]})`).join(', '))}</p>`)}</main>`;
+  }
+  function vYou() {
+    const kn = K.lagLon !== null, Mo = K.pl.Mo, SI = i => X ? X.SIGN[i] : C.SIGN[i], b = (h, p, s) => `<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>`;
+    return top(`<h1>${t('nature')}</h1>`, 'answers') + `<main>${kn ? b(t('seen'), SI(K.ref), t('fLag', sg(K.ref))) : ''}${b(t('inside'), SI(Mo.sign), t('fMoon', sg(Mo.sign)))}${b(t('star'), X ? X.NAK[Mo.nak.i] : C.NAK[Mo.nak.i], t('fNak', N(Mo.nak.i)))}</main>`;
+  }
+  function vArea(h) {
+    h = +h; if (!(h >= 1 && h <= 12)) return vAnswers(); const i = C.MORE.findIndex(x => x[0] === h);
+    return top(`<h1>${i >= 0 ? (X ? X.MORE[i] : C.MORE[i][1]) : AREA(h).t}</h1><p class="big">${areaV(K.areas[h - 1])}</p>`, 'answers') + `<main><h2>${t('says')}</h2><ul class="say">${houseSays(h)}</ul><p><small>${t('house', h)}: ${AREA(h).c}</small></p></main>`;
+  }
+
+  /* ---------- chart ---------- */
+  const AB = ['Mes', 'Vrisha', 'Mit', 'Kar', 'Sim', 'Kan', 'Tul', 'Vrisch', 'Dha', 'Mak', 'Kum', 'Mee'];
+  function svg() {
+    const div = K.lagLon === null ? 1 : view.div, st = view.style, at = p => inDiv(p, div), ref = div === 1 ? K.ref : div === 9 ? K.lag9 : K.lag10, box = [], pa = p => X ? X.PA[ALL.indexOf(p)] : C.P[p].slice(0, 2);
+    const Nn = [[150, 0, 225, 75, 150, 150, 75, 75], [0, 0, 150, 0, 75, 75], [0, 0, 75, 75, 0, 150], [75, 75, 150, 150, 75, 225, 0, 150], [0, 150, 75, 225, 0, 300], [0, 300, 75, 225, 150, 300], [150, 150, 225, 225, 150, 300, 75, 225], [150, 300, 225, 225, 300, 300], [300, 300, 225, 225, 300, 150], [225, 75, 300, 150, 225, 225, 150, 150], [300, 0, 300, 150, 225, 75], [150, 0, 300, 0, 225, 75]];
+    const E = [[100, 0, 200, 0, 200, 100, 100, 100], [0, 0, 100, 0, 100, 100], [0, 0, 100, 100, 0, 100], [0, 100, 100, 100, 100, 200, 0, 200], [0, 200, 100, 200, 0, 300], [100, 200, 100, 300, 0, 300], [100, 200, 200, 200, 200, 300, 100, 300], [200, 200, 200, 300, 300, 300], [200, 200, 300, 200, 300, 300], [200, 100, 300, 100, 300, 200, 200, 200], [200, 100, 300, 100, 300, 0], [200, 0, 300, 0, 200, 100]];
+    const So = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]].map(([x, y]) => [x * 75, y * 75, x * 75 + 75, y * 75, x * 75 + 75, y * 75 + 75, x * 75, y * 75 + 75]);
+    for (let i = 0; i < 12; i++) {
+      const s = st === 'North' ? (ref + i) % 12 : i, h = J.houseFrom(s, ref), Q = st === 'North' ? Nn[i] : st === 'East' ? E[i] : So[i], n = Q.length / 2, tri = n === 3; let cx = 0, cy = 0; for (let k = 0; k < n; k++) { cx += Q[2 * k] / n; cy += Q[2 * k + 1] / n; }
+      if (tri && st === 'East') { cx += cx < 150 ? (i === 1 || i === 5 ? 1 : -4) : (i === 7 || i === 11 ? -1 : 4); cy += i === 4 || i === 8 ? -4 : i === 2 || i === 10 ? 3 : 0; }
+      const ps = ALL.filter(p => at(p) === s), items = ps.map(p => [p, pa(p) + (K.pl[p].retro ? `<tspan class="r" dy="-3">${lang === 'hi' ? 'व' : lang === 'or' ? 'ବ' : 'R'}</tspan><tspan dy="3">\u200b</tspan>` : '')]); if (h === 1 && K.lagLon !== null) items.unshift(['La', lang === 'hi' ? 'ल' : lang === 'or' ? 'ଲ' : 'La']);
+      const per = tri ? (items.length > 4 ? 3 : 2) : 3, rows = []; for (let k = 0; k < items.length; k += per) rows.push(items.slice(k, k + per));
+      const fs = tri ? (items.length > 4 ? 11 : items.length > 1 ? 13.5 : 16) : items.length > 6 ? 13 : 18, lh = fs * (X ? 1.22 : 1.12), tot = rows.length * lh + 10; if (st === 'East' && tri && rows.length > 1 && (i === 5 || i === 7)) cy += 9;
+      let y = Math.max(Q[1] === 0 && cy < 60 ? 12 : 0, cy - tot / 2 + 8 - (tri && st !== 'South' && (i === 1 || i === 11) ? 2 : 0));
+      let g = `<text class="sg" x="${cx}" y="${y.toFixed(1)}">${st === 'North' ? s + 1 : X ? (tri ? X.AB[s] : X.S[s]) : tri ? AB[s] : C.S[s]}</text>`; y += lh * 0.98;
+      rows.forEach(r => { g += `<text x="${cx}" y="${y.toFixed(1)}" style="font-size:${fs}px">${r.map(([p, l]) => p === 'La' ? `<tspan class="lg">${l}</tspan>` : `<tspan class="pl" data-p="${p}">${l}</tspan>`).join(' ')}</text>`; y += lh; });
+      const pts = []; for (let k = 0; k < n; k++) pts.push(Q[2 * k] + ',' + Q[2 * k + 1]);
+      box.push(`<g class="hit" role="button" tabindex="0" data-h="${h}" aria-label="${t('house', h)}, ${S(s)}. ${ps.map(P).join(', ')}"><polygon points="${pts.join(' ')}"${h === 1 && K.lagLon !== null ? ' class="on"' : ''}/>${g}</g>`);
+    }
+    return `<svg class="chart" viewBox="-2 -2 304 304" role="group" aria-label="${t('nChart')}">${box.join('')}</svg>`;
+  }
+  const YN = { budha: 'nLater', chma: 'nLater', mangal: 'nLater', kaal: 'nModern', neecha: 'nTaught' }, yNote = (y, s) => YN[y.id] ? t(YN[y.id]) : s;
+  function yBy(y) { return ['neecha', 'yk'].includes(y.id) || !(y.ps || (y.p && ['harsha', 'sarala', 'vimala', 'laksh'].includes(y.id))) ? '' : ' ' + t('yBy', list((y.ps || [y.p]).map(the))); }
+  function vChart() {
+    const Q = K.panchang, kn = K.lagLon !== null, dv = kn ? view.div : 1, tn = Q.tithi % 15 === 14 ? t(Q.tithi < 15 ? 'purnima' : 'amavasya') : t(Q.tithi < 15 ? 'shukla' : 'krishna') + ' ' + (X || C).TITHI[Q.tithi % 15], tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`, W = kn ? Q.vara : new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay();
+    return top(`<h1>${t('c' + dv)}</h1><p>${t('tapIt')}</p>${svg()}${kn ? seg('div', [[1, t('b1')], [9, t('b9')], [10, t('b10')]], view.div) : ''}`) + `<main>${splitNote()}<p style="margin-top:20px">${t(dv === 1 ? (kn ? 'x1' : 'x1u') : 'x' + dv)} ${t('starN')}</p>${edges()}
+      <h2>${t('planets')}</h2><div class="list">${ALL.map(p => row('#chart/p' + p, PN(p), PI(p, 0), p === 'Ra' || p === 'Ke' ? null : LV(level(p)))).join('')}</div>
+      <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0] + (YN[y.id] ? STAR : ''), '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'care' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${yNote(y, g[2])}</small>`); }).join('')}
+      <h2>${t('details')}</h2>${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
+      ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), X ? dayN(W) : C.VARA[W])}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
+      <h2>${t('style')}</h2><p><small>${t('styleN')}</small></p>${seg('style', ['East', 'North', 'South'].map(s => [s, t(s)]), view.style)}</main>`;
+  }
+  function edges() { // honest about births that sit on a boundary
+    const near = (l, w) => { const x = l % w; return Math.min(x, w - x); }, o = [];
+    if (K.lagLon !== null && near(K.lagLon, 30) < 0.75) o.push('nEdgeL'); if (K.lagLon !== null && near(K.pl.Mo.lon, 360 / 27) < 0.05) o.push('nEdgeM');
+    return o.map(k => note(t(k))).join('');
+  }
+  const inDiv = (p, dv) => dv === 9 ? K.pl[p].d9 : dv === 10 ? K.pl[p].d10 : K.pl[p].sign;
+  const chips = a => `<div class="chips">${a.map(p => `<button type="button" data-p="${p}">${P(p)}</button>`).join('')}</div>`;
+  function sheetPlanet(p) {
+    const q = K.pl[p], kn = K.lagLon !== null, dv = kn ? view.div : 1, lv = level(p), why = [DW(q.dig)], now = Date.now(), where = (s, h) => t('pIn', The(p), sg(s), h, X ? AREA(h).c : AREA(h).c.toLowerCase());
+    if (q.retro) why.push(t('wRetro')); if (q.combust) why.push(t('wComb')); if (q.vargottama && (kn || p !== 'Mo')) why.push(t('wVar')); if (q.dig_bala) why.push(t('wDig')); if (K.yogas.some(y => y.id === 'neecha' && y.p === p)) why.push(t('wNb') + ' ' + t('nTaught'));
+    const L = K.dasha.find(m => m.lord === p && m.end > now); let nx = null; for (const m of K.dasha) for (const a of m.sub) if (!nx && a.lord === p && a.end > now) nx = a;
+    const s2 = inDiv(p, dv), h2 = dv === 1 ? 0 : J.houseFrom(s2, dv === 9 ? K.lag9 : K.lag10);
+    return `<h2>${PN(p)}</h2><p class="big">${PI(p, 0)}${X ? '।' : '.'}</p><p>${PI(p, 1)}</p>${dv === 1 ? '' : `<h3>${t('c' + dv)}</h3><p>${where(s2, h2)}${s2 === q.sign ? ' ' + t('sameS') : ''}</p>`}
+      <h3>${t('inBirth')}</h3><p>${where(q.sign, q.house)}</p><h3>${t('means')}</h3><ul class="say">${say(phShow(p, q.house), taught(p, q.house) ? t('nTaught') : '')}${q.rules.map(h => say(LP(h, q.house), t('asRuler', h, X ? AREA(h).t : AREA(h).t.toLowerCase()))).join('')}</ul>
+      ${p === 'Ra' || p === 'Ke' ? '' : `<h3>${t('howS')} <span class="${LV(lv)[1]}">${LV(lv)[0]}</span></h3>`}<p>${why.join(' ')}</p><h3>${t('active')}</h3><p>${L ? t('longP', span(fm(Math.max(L.start, K.o.ms)), fm(L.end))) : t('longX')} ${nx ? t('shortP', span(nx.start <= now ? t('now') : fm(nx.start), fm(nx.end))) : ''}</p>`;
+  }
+  function sheetHouse(h) {
+    const dv = K.lagLon !== null ? view.div : 1, ref = dv === 9 ? K.lag9 : dv === 10 ? K.lag10 : K.ref, s = (ref + h - 1) % 12, L = J.LORD[s], here = ALL.filter(p => inDiv(p, dv) === s), a = K.areas[h - 1], v = VW(a.verdict);
+    return `<h2>${t('house', h)}: ${X ? AREA(h).t : AREA(h).t.toLowerCase()}</h2><p class="big">${AREA(h).c}${X ? '।' : '.'}</p><h3>${t('signR')}</h3><p>${t('signRt', sg(s), the(L))}</p>${chips([L])}<h3>${t('here')}</h3>${here.length ? chips(here) : `<p>${t('hereN')}</p>`}
+      ${dv === 1 ? `<h3>${t('means')} <span class="${v[1]}">${v[0]}</span></h3><p>${areaV(a)}</p><ul class="say">${houseSays(h)}</ul>` : `<p>${t('second')}</p>`}`;
+  }
+  function sheet(a) {
+    const b = a[0] === 'p' && K.pl[a.slice(1)] ? sheetPlanet(a.slice(1)) : a[0] === 'h' && +a.slice(1) >= 1 && +a.slice(1) <= 12 ? sheetHouse(+a.slice(1)) : '';
+    return b && `<div class="shade" id="shade"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab"><button type="button" class="btn" id="close">${t('close')}</button></div><div class="body">${b}</div></div></div>`;
+  }
+
+  /* ---------- timing ---------- */
+  const themes = p => list([...new Set(K.pl[p].rules.concat(K.pl[p].house))].map(HT));
+  function good(p) { const q = K.pl[p]; if (p === 'Ra' || p === 'Ke') return ![8, 12].includes(q.house) && !(p === 'Ke' && q.house === 2); return J.strength(K, p) + ([6, 8, 12].includes(q.house) ? -1.5 : 1) > 0; }
+  const mdFor = (p, x) => MD(p, x ? (x.tone > 0 || (x.tone === 0 && good(p)) ? 0 : 1) : good(p) ? 0 : 1);
+  function vTiming() {
+    const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s; if (!sade) sade = J.sadeSati(K.signs.Mo, K.o.ms, 90); let head = `<h1>${t('nTiming')}</h1>`, cur = '';
+    if (d) {
+      const { m, a } = d, x = J.antarTone(K, m.lord, a.lord), tr = J.transits(K, now).list, ju = tr.find(y => y.p === 'Ju'), sa = tr.find(y => y.p === 'Sa'), pc = (now - m.start) / (m.end - m.start) * 100;
+      head = `<h1>${t(x.tone > 0 ? 'ph1' : x.tone < 0 ? 'phm' : 'ph0')}</h1><p class="big">${t('focus', ab(fm(a.end)), themes(a.lord))}</p>`;
+      cur = `<h2>${t('bigger')}</h2><p>${t('bigT', the(m.lord), span(ab(fm(Math.max(m.start, K.o.ms))), ab(fm(m.end))), themes(m.lord))}</p><div class="bar" role="img" aria-label="${Math.round(pc)}%"><i style="width:${pc.toFixed(1)}%"></i></div>
+        <p style="margin-top:12px">${t('bookS', the(m.lord))} ${mdFor(m.lord)}</p>${a.lord === m.lord ? '' : `<p>${t('within', the(a.lord))} ${mdFor(a.lord, x)}</p>`}<h2>${t('slowNow')}</h2><ul class="say">${say((ju.good ? '+' : '-') + TR('Ju', ju.h), t('fJu'))}${say((sa.good ? '+' : '-') + TR('Sa', sa.h), t('fSa'))}</ul>`;
+    }
+    const nxt = []; for (const m of K.dasha) for (const a of m.sub) if (a.end > now && a.start < now + 12 * 365.25 * J.DAY && !(d && a === d.a)) nxt.push([m, a]);
+    const ss = sade.find(r => now >= r.start && now < r.end), nx = sade.find(r => r.start > now);
+    return top(head) + `<main>${splitNote()}${B.unk ? note(t('unkDates')) : ''}${cur}<h2>${t('coming')} *</h2>${foot('nTimes')}${nxt.map(([m, a]) => { const x = J.antarTone(K, m.lord, a.lord); return fold(span(fm(a.start), fm(a.end)), themes(a.lord), TN(x.tone), `<p>${mdFor(a.lord, x)}</p><small>${t('inP', P(a.lord), P(m.lord))}</small>`); }).join('')}
+      <h2>${t('sade')}</h2><p class="big">${ss ? t('ss1', fm(ss.end)) : nx ? t('ss2', fm(nx.start)) : t('ss3')}</p><p>${t('ssT')}</p>${fold(t('ssAll'), '', null, sade.map(r => `<h3>${span(fm(r.start), fm(r.end))}</h3><table class="tbl"><tbody>${r.parts.map(q => `<tr><th>${t('sp' + q.ph)}</th><td>${span(fd(q.start), fd(q.end))}</td></tr>`).join('')}</tbody></table>`).join(''))}
+      <h2>${t('allP')}</h2>${K.dasha.map(m => fold(P(m.lord), span(fm(Math.max(m.start, K.o.ms)), fm(m.end)), null, `<p>${mdFor(m.lord)}</p><table class="tbl"><tbody>${m.sub.filter(a => a.end > K.o.ms).map(a => `<tr><th>${P(a.lord)}</th><td>${span(fd(Math.max(a.start, K.o.ms)), fd(a.end))}</td></tr>`).join('')}</tbody></table>`)).join('')}</main>`;
+  }
+
+  /* ---------- today ---------- */
+  function dayWord(off) { const T = J.transits(K, Date.now() + off * J.DAY), mo = T.list.find(x => x.p === 'Mo'), ta = C.TARA[T.tara], n = (mo.good ? 1 : -1) + ta[1]; return [t(n > 1 ? 'dw2' : n === 1 ? 'dw1' : n < -1 ? 'dwm2' : n === -1 ? 'dwm1' : 'dw0'), T, mo, ta]; }
+  function vToday() {
+    const base = Date.now() + view.off * J.DAY, [w, T, mo, ta] = dayWord(view.off), lab = view.off === 0 ? t('today') : view.off === 1 ? t('tomorrow') : view.off === -1 ? t('yesterday') : dayN(ist(base).getUTCDay());
+    const ch = []; for (const [p, sp] of [['Ju', 5], ['Sa', 8], ['Ra', 10]]) for (const g of J.ingresses(p, base, base + 900 * J.DAY, sp * J.DAY)) ch.push([p, g]); ch.sort((a, b) => a[1].t - b[1].t);
+    return top(`<h1>${w}</h1><p class="big">${lab}, ${fd(base)}</p><div class="day"><button type="button" class="btn" data-day="-1">${t('prevD')}</button>${view.off ? `<button type="button" class="btn" data-day="0">${t('today')}</button>` : ''}<button type="button" class="btn" data-day="1">${t('nextD')}</button></div>`) + `<main>${splitNote()}
+      <h2>${t('short')}</h2><ul class="say">${say((mo.good ? '+' : '-') + TR('Mo', mo.h), t('dMoon', S(mo.sign)))}${say((ta[1] > 0 ? '+' : ta[1] < 0 ? '-' : '~') + (X ? part(X.TARA[T.tara], 1) : ta[2]), t('dStar', N(T.nak), X ? part(X.TARA[T.tara], 0) : ta[0]))}</ul>
+      <h2>${t('weeks')}</h2><ul class="say">${T.list.filter(x => x.p !== 'Mo').map(x => say((x.good ? (x.blockedBy.length ? '~' : '+') : '-') + TR(x.p, x.h) + (x.blockedBy.length ? ' ' + t('held') + STAR : ''), t('tFrom', the(x.p), x.h))).join('')}</ul>${T.list.some(x => x.p !== 'Mo' && x.blockedBy.length) ? foot('nTaught') : ''}
+      <h2>${t('bigCh')}</h2><table class="tbl"><tbody>${ch.slice(0, 6).map(([p, g]) => `<tr><th>${fd(g.t)}</th><td>${TR(p, J.houseFrom(g.to, K.signs.Mo))}<br><small>${t('enters', P(p), S(g.to))}</small></td></tr>`).join('')}</tbody></table></main>`;
+  }
+
+  /* ---------- marriage matching ---------- */
+  function vMatch() {
+    const slot = (k, n) => `<h2>${n}</h2><a class="rowl pick" href="#pick/${k}">${M[k] ? `<span class="t"><b>${bdate(M[k])}</b><small>${esc(pname(M[k].place))}, ${when(M[k])}</small></span><span class="v">${t('change')}</span>` : `<span class="t"><b>${t('choose')}</b></span>`}</a>`;
+    return top(`<h1>${t('mName')}</h1><p class="big">${t('mIntro')}</p>`, 'answers') + `<main>${slot('g', t('groom'))}${slot('b', t('bride'))}<div id="err" class="err" role="alert" hidden></div><button type="button" class="cta" id="mgo">${t('mGo')}</button></main>`;
+  }
+  const age = (b, n) => Date.UTC(b.y + n, b.m - 1, b.d) - J.IST;
+  function vResult() {
+    if (!M.g || !M.b || same(M.g, M.b)) return vMatch(); const now = Date.now(); if (age(M.g, 18) > now || age(M.b, 18) > now) return top(`<h1>${t('mName')}</h1><p class="big">${t('mAdult')}</p>`, 'match') + '<main></main>';
+    const G = build(M.g).c, W = build(M.b).c, r = MT.koota(G, W), s = r.total, f = x => String(Math.round(x * 10) / 10), got = id => r.rows.find(x => x.id === id).got, mg = c => c.yogas.find(y => y.id === 'mangal'), a = mg(G), b = mg(W);
+    const one = a && !b ? [a, t('groom')] : b && !a ? [b, t('bride')] : null, low = x => X ? x : x.toLowerCase();
+    const chk = [got('nadi') ? '+' + t('nadi1') : r.nadiCancel ? '~' + t('nadiX') : '-' + t('nadi0'), got('bhakoot') ? '+' + t('bh1') : r.bhakootCancel ? '~' + t('bhX') : '-' + t('bh0'), !a && !b ? '+' + t('mg0') : a && b ? '+' + t('mg2') : one[0].why.length ? '~' + t('mg1x', low(one[1])) : '-' + t('mg1', low(one[1]))];
+    const from = Math.max(now, age(M.g, 21), age(M.b, 18)), Y = MT.together(G, W, C.T.marriage, from, from + 8 * 365.25 * J.DAY), each = (c, n) => { const T = TT('marriage'), v = J.topic(c, T).v; return `<tr><th>${n}</th><td><b class="${VW(v)[1]}">${VW(v)[0]}</b><br>${T[v][0]}</td></tr>`; };
+    return top(`<h1>${t('mScore', f(s))}</h1><p class="big">${t(s >= 33 ? 'mv3' : s >= 25 ? 'mv2' : s >= 18 ? 'mv1' : 'mv0')}</p><p>${t('groom')}: ${bdate(M.g)}<br>${t('bride')}: ${bdate(M.b)}</p>`, 'match') + `<main>${M.g.unk || M.b.unk ? note(t('mUnk')) : ''}
+      <h2>${t('mWatch')}</h2><ul class="say">${chk.map(x => say(x)).join('')}</ul>
+      <h2>${t('mParts')}</h2>${r.rows.map(x => { const [n, ...d] = t('k_' + x.id).split(': '), q = x.got / x.max; return `<div class="kt"><div><b>${n}${KS.includes(x.id) ? STAR : ''}</b><span class="v ${q >= 0.6 ? 'good' : q > 0.25 ? 'mid' : 'bad'}">${f(x.got)} / ${x.max}</span></div><div class="bar"><i style="width:${q * 100}%"></i></div><small>${(x => x[0].toUpperCase() + x.slice(1))(d.join(': '))}${KS.includes(x.id) ? ' ' + t('nKoota') : ''}</small></div>`; }).join('')}
+      <h2>${t('mYears')}</h2>${Y.length ? `<ul class="when">${Y.map(w => `<li class="good">${span(w.start <= now ? t('now') : fm(w.start), fm(w.end))}</li>`).join('')}</ul>` : `<p>${t('mNoY')}</p>`}
+      <h2>${t('mDates')}</h2><div id="dates" aria-live="polite"><p>${t('mFind')}</p></div>
+      <h2>${t('mEach')}</h2><table class="tbl"><tbody>${each(G, t('groom'))}${each(W, t('bride'))}</tbody></table>${note(t('mNote'))}</main>`;
+  }
+  const KS = ['vashya', 'yoni', 'gana'];
+  // days on the published 2027 list used for comparison (March was not available)
+  const PUB = { 1: [15, 18, 19, 20, 24, 26, 27, 30, 31], 2: [2, 3, 9, 10, 11, 14, 15, 21, 22, 25, 26, 27, 28], 4: [18, 19, 21, 23, 24, 25, 26, 27, 28], 5: [4, 7, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31], 6: [1, 5, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21, 26, 27, 28], 7: [7, 8, 9, 11, 12], 8: [], 9: [], 10: [], 11: [10, 11, 15, 16, 20, 21, 23, 24, 25, 26, 29], 12: [2, 7, 9, 12, 13, 14] };
+  function unlisted(ms) { const d = ist(ms), m = d.getUTCMonth() + 1; return d.getUTCFullYear() === 2027 && !!PUB[m] && !PUB[m].includes(d.getUTCDate()); }
+  let job = 0, cache = {};
+  function joined(L) { // one entry per clean stretch, even when it runs past a sunrise
+    const out = []; for (const x of L) { const p = out[out.length - 1]; if (p && x.day === p.day) continue; if (p && p.w.n === x.w.n && p.w.sign === x.w.sign && Math.abs(x.w.start - p.w.end) < J.DAY / 36) { p.w = Object.assign({}, p.w, { end: x.w.end }); p.lagnas = p.lagnas.concat(x.lagnas); p.v = Math.max(p.v, x.v); p.day = x.day; } else out.push(Object.assign({}, x)); }
+    return out;
+  }
+  function findDates() { // worked out in slices so the screen never freezes
+    const id = ++job, now = Date.now(), G = build(M.g).c, W = build(M.b).c, from = Math.max(now, age(M.g, 21), age(M.b, 18)), pl = M.b.place, key = JSON.stringify([M.g, M.b, Math.floor(now / J.DAY)]);
+    const show = L => {
+      const box = document.getElementById('dates'); if (!box) return; const end = (s, e) => ft(e) + (Math.floor((e + J.IST) / J.DAY) > Math.floor((s + J.IST) / J.DAY) ? ` (${t('nextDay')})` : '');
+      box.innerHTML = L.length ? `<p>${t('mDateT', esc(pname(pl)))}</p><ul class="mdates">${L.map(x => { const wd = ist(x.w.start).getUTCDay(), best = !unlisted(x.w.start) && x.v >= 1 && x.lagnas.length && [1, 3, 4, 5].includes(wd); return `<li><b>${dayN(wd)}, ${fd(x.w.start)}${unlisted(x.w.start) ? STAR : ''}</b>${best ? `<span class="v good">${t('mBest')}</span>` : ''}<span>${span(ft(x.w.start), end(x.w.start, x.w.end))}, ${N(x.w.n)}</span>${x.lagnas.length ? `<small>${t('mLagna', S(x.lagnas[0].g), span(ft(x.lagnas[0].start), ft(x.lagnas[0].end)))}</small>` : ''}${unlisted(x.w.start) ? `<small>${t('nDate')}</small>` : ''}</li>`; }).join('')}</ul><p><small>${t('mPriest')} ${t('nDateC')}</small></p>` : `<p>${t('mNoD')}</p>`;
+    };
+    if (cache.key === key) { show(cache.L); return; } const L = []; let d = from;
+    const step = () => { if (id !== job || route() !== 'result') return; L.push(...MT.days(d, Math.min(d + 30 * J.DAY, from + 1096 * J.DAY), pl.lat, pl.lon, G, W)); d += 30 * J.DAY; if (joined(L).length < 13 && d < from + 1096 * J.DAY) setTimeout(step, 0); else { cache = { key, L: joined(L).slice(0, 12) }; show(cache.L); } };
+    setTimeout(step, 30);
+  }
+
+  /* ---------- help ---------- */
+  function vHelp() {
+    return top(`<h1>${t('nHelp')}</h1>`) + `<main><h2>${t('lang')}</h2>${seg('lang', LANGS, lang)}<h2>${t('size')}</h2>${seg('size', [0, 1, 2].map(i => [i, t('s' + i)]), size)}
+      <h2>${t('howUse')}</h2><ul class="tips">${[1, 2, 3, 4, 5].map(i => `<li>${t('u' + i)}</li>`).join('')}</ul><h2>${t('words')}</h2><p>${t('wordsT')}</p>${fold(t('starQ'), '', null, `<p>${t('starA')}</p>`)}${(X ? X.HELP.map(s => s.split(' | ')) : C.HELP).map(([q, a]) => fold(q, '', null, `<p>${a}</p>`)).join('')}
+      <h2>${t('believe')}</h2><p>${t('d1')} ${t('d2')}</p><p>${t('bel1')}</p><p>${t('bel2')}</p><button type="button" class="link" id="again">${t('notice')}</button><h2>${t('forAst')}</h2>${fold(t('techT'), '', null, [1, 2, 3, 4, 5].map(i => `<p>${t('tech' + i)}</p>`).join(''))}</main>`;
+  }
+
+  /* ---------- router ---------- */
+  const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, help: vHelp, match: vMatch, result: vResult }, TAB = { topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
+  const route = () => (location.hash || '').slice(1).split('/')[0], arg = () => (location.hash || '').split('/')[1] || '';
+  function render(keep) {
+    if (intro) return vIntro();
+    const r = route(), a = arg(), key = r === 'chart' ? r : r + '/' + a, y = window.scrollY; if (last && last !== key) pos[last] = lastY; job++;
+    if (r === 'pick') { const n = a === 'b' ? 'b' : 'g'; if (adding !== n) F = M[n] ? Object.assign({}, M[n]) : null; adding = n; } else { if (adding) F = null; adding = null; }
+    if (!V[r] || !B) { last = null; document.body.classList.remove('lock'); form(); if (!keep) window.scrollTo(0, 0); return; }
+    make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + nav(TAB[r] || r) + sh; document.body.classList.toggle('lock', !!sh);
+    window.scrollTo(0, keep || last === key ? y : r === 'answers' ? pos[key] || 0 : 0); last = key; lastY = window.scrollY; if (sh) app.querySelector('.sheet').focus({ preventScroll: true }); if (document.getElementById('dates')) findDates();
+  }
+  window.addEventListener('scroll', () => { if (last) lastY = window.scrollY; }, { passive: true });
+  const openSheet = s => { if (arg()) { history.replaceState(null, '', '#chart/' + s); render(true); } else location.hash = '#chart/' + s; };
+  app.addEventListener('click', e => {
+    const x = e.target, q = s => x.closest(s); let n;
+    if ((n = q('[data-lang]'))) { setLang(n.dataset.lang); intro = 2; render(); return; }
+    if (x.id === 'inext') { if (intro === 2) intro = 3; else { intro = 0; putS('intro', '1'); } render(); return; }
+    if (x.id === 'again') { intro = 2; render(); return; }
+    if (x.id === 'chg') { F = null; location.hash = '#new'; return; }
+    if (x.id === 'aa') { size = (size + 1) % 3; putS('size', size); setSize(); render(true); return; }
+    if (x.id === 'mgo') { if (M.g && M.b && !same(M.g, M.b)) go('result'); else { const r = document.getElementById('err'); r.textContent = t(M.g && M.b ? 'mSame' : 'mBoth'); r.hidden = false; } return; }
+    if (x.id === 'close' || x.id === 'shade') { history.back(); return; }
+    if ((n = q('[data-open]'))) { use(people()[+n.dataset.open]); return; }
+    if ((n = q('[data-del]'))) { const p = people(); p.splice(+n.dataset.del, 1); put('people', p); render(true); return; }
+    if ((n = q('[data-p]'))) { openSheet('p' + n.dataset.p); return; }
+    if ((n = q('.hit'))) { openSheet('h' + n.dataset.h); return; }
+    if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (id === 'part') { B.part = +v; put('birth', B); remember(B); K = null; } else if (id === 'div') view.div = +v; else if (id === 'size') { size = +v; putS('size', size); setSize(); } else if (id === 'lang') setLang(v); else { view.style = v; putS('style', v); } render(true); return; }
+    if ((n = q('[data-day]'))) { const v = +n.dataset.day; view.off = v ? view.off + v : 0; render(true); }
+  });
+  app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('h' + g.dataset.h); } if (e.key === 'Escape' && arg() && route() === 'chart') history.back(); });
+  window.addEventListener('hashchange', () => render());
+  setLang(lang); setSize(); if (B) { remember(B); if (!V[route()]) history.replaceState(null, '', '#answers'); } render();
+})();
