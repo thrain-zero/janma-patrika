@@ -95,5 +95,5 @@
     }
     return out;
   }
-  return { koota, together, days, season, VARNA, YONI, GANA };
+  return { koota, together, days, season, VARNA, YONI, GANA, NADI };
 });

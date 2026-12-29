@@ -154,7 +154,12 @@
   function born(b) { const h = b.unk ? 12 : (b.h % 12) + (b.ap === 'pm' ? 12 : 0); const w = Date.UTC(b.y, b.m - 1, b.d, h, b.unk ? 0 : b.mi, b.unk ? 0 : (b.s || 0)); return b.place.tz ? toUTC(b.place.tz, w) : { ms: w - J.IST, flag: '' }; }
   function build(b) {
     let ms = msOf(b), sp = null;
-    if (b.unk) { const z = b.place.tz, w = Date.UTC(b.y, b.m - 1, b.d), e = J.moonDay(toUTC(z, w).ms, toUTC(z, w + J.DAY).ms); if (e.length > 2) { const i = Math.min(b.part || 0, e.length - 2); sp = { e, i }; ms = (e[i] + e[i + 1]) / 2; } }
+    if (b.unk) { const z = b.place.tz, w = Date.UTC(b.y, b.m - 1, b.d), e = J.moonDay(toUTC(z, w).ms, toUTC(z, w + J.DAY).ms); if (e.length > 2) { // nothing chosen yet: the longest part of the day is the likeliest
+      const n = e.length - 1, mid = k => (e[k] + e[k + 1]) / 2, star = k => J.nakOf(J.lonAt('Mo', mid(k))).i; let i = 0;
+      if (b.part === undefined) { for (let k = 1; k < n; k++) if (e[k + 1] - e[k] > e[i + 1] - e[i]) i = k; }
+      else if (b.pv === 2) i = Math.min(b.part, n - 1);
+      else { let c = 0; while (i < n - 1 && c < b.part) { i++; if (star(i) !== star(i - 1)) c++; } } // chosen before sign changes were asked about
+      sp = { e, i }; ms = mid(i); } }
     return { c: J.chart({ ms, lat: b.place.lat, lon: b.place.lon, timeKnown: !b.unk, off: offAt(b.place.tz, ms) }), sp };
   }
   function make() { if (K) return; const r = build(B); K = r.c; split = r.sp; sade = null; }
@@ -174,10 +179,11 @@
   const row = (href, title, sub, v) => `<a class="rowl" href="${href}"><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
   const fold = (title, sub, v, body) => `<details><summary><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</summary><div class="in">${body}</div></details>`;
   const note = s => `<div class="note"><p>${s}</p></div>`;
-  function splitNote() {
-    if (!split) return ''; const z = B.place.tz, { e, i } = split, L = [];
+  function splitNote(b = B, sp = split, c = K, id = 'part') {
+    if (!sp) return ''; const z = b.place.tz, { e, i } = sp, L = [];
+    const alike = e.slice(0, -1).every((x, k) => ALL.every(p => J.signOf(J.lonAt(p, (x + e[k + 1]) / 2)) === c.signs[p]));
     for (let k = 0; k < e.length - 1; k++) L.push([k, k === 0 ? t('before', ft(e[1], z)) : k === e.length - 2 ? t('after', ft(e[k], z)) : span(ft(e[k], z), ft(e[k + 1], z))]);
-    return `<div class="note"><p>${t('split')}</p>${seg('part', L, i)}</div>`;
+    return `<div class="note"><p>${id === 'part' ? '' : `<b>${t(id === 'partg' ? 'groom' : 'bride')}:</b> `}${t('split')}</p>${seg(id, L, i).replace('class="seg"', L.length > 2 ? 'class="seg stack"' : 'class="seg"')}<p style="margin-top:12px"><b>${t('splitN', N(c.pl.Mo.nak.i), S(c.signs.Mo))}</b>${alike ? ' ' + t('splitS') : ''}</p></div>`;
   }
   // Statements that depend on the chart are settled here, never left as "it depends".
   function phRaw(p, h, en) {
@@ -187,10 +193,11 @@
   }
   const STAR = ' *', foot = k => `<p class="foot"><small>${t(k)}</small></p>`, taught = (p, h) => p === 'Su' && h <= 7;
   const phShow = (p, h) => phRaw(p, h) + (taught(p, h) ? STAR : '');
+  const idle = p => p === 'Mo' && K.lagLon === null; // houses are counted from the Moon, so its own house says nothing
   function level(p) { const s = J.strength(K, p); return s >= 2 ? 2 : s <= -1 ? 0 : 1; }
   function houseSays(h) {
     const L = K.lordOf(h), q = K.pl[L], out = [say(LP(h, q.house), `${t('fromL', the(L), q.house)} ${t('lv' + level(L))} ${t('srcB')}`)];
-    for (const p of K.inHouse(h)) out.push(say(phShow(p, h), taught(p, h) ? `${t('fromP', the(p))} ${t('nTaught')}` : `${t('fromP', the(p))} ${t('srcP')}`));
+    for (const p of K.inHouse(h)) if (!idle(p)) out.push(say(phShow(p, h), taught(p, h) ? `${t('fromP', the(p))} ${t('nTaught')}` : `${t('fromP', the(p))} ${t('srcP')}`));
     for (const p of K.aspecting(h)) { const g = p === L || K.benefic(p); out.push(say((g ? '+' : '-') + t(g ? 'lookG' : 'lookB', The(p)))); }
     return out.join('');
   }
@@ -207,14 +214,14 @@
   function pool(T) { // classical statements in this chart that speak about the topic (chosen on the English text, shown in the user's language)
     const hs = T.h.map(x => x[0]), all = [];
     for (let h = 1; h <= 12; h++) { const at = K.pl[K.lordOf(h)].house; all.push([hs.includes(h) ? 0 : 1, C.LP[h][at], LP(h, at)]); }
-    for (const p of ALL) { const h = K.pl[p].house; all.push([hs.includes(h) ? 0 : 1, phRaw(p, h, true), phShow(p, h)]); }
+    for (const p of ALL) { if (idle(p)) continue; const h = K.pl[p].house; all.push([hs.includes(h) ? 0 : 1, phRaw(p, h, true), phShow(p, h)]); }
     const hit = all.filter(x => T.re.test(x[1])).sort((a, b) => a[0] - b[0]).map(x => x[2]), g = c => [...new Set(hit.filter(x => x[0] === c))].slice(0, 3);
     return { p: g('+'), m: g('~'), n: g('-') };
   }
-  const wspan = (w, now) => span(w.start <= now ? t('now') : fm(w.start), fm(w.end));
+  const wspan = (w, from) => span(w.start <= from ? (from > Date.now() ? fm(from) : t('now')) : fm(w.start), fm(w.end));
   function vTopic(k) {
     if (k === 'you') return vYou(); if (!C.T[k]) return vAnswers();
-    const T = TT(k), now = Date.now(), r = J.topic(K, T), Q = pool(T), W = J.windows(K, T, now, now + 15 * 365.25 * J.DAY), g = W.filter(w => w.tone > 0).slice(0, 3), c = W.filter(w => w.tone < 0).slice(0, 2);
+    const T = TT(k), now = Date.now(), r = J.topic(K, T), Q = pool(T), from = k === 'marriage' || k === 'job' ? Math.max(now, age(B, 18)) : now, W = J.windows(K, T, from, from + 15 * 365.25 * J.DAY), g = W.filter(w => w.tone > 0).slice(0, 3), c = W.filter(w => w.tone < 0).slice(0, 2);
     const blk = (n, a) => a.length ? `<h3>${n}</h3><ul class="say">${a.map(x => say(x)).join('')}</ul>` : ''; let extra = '';
     if (k === 'job') {
       const wl = J.LORD[K.pl[K.lordOf(10)].d9], su = J.strength(K, 'Su') + ([1, 3, 6, 10, 11].includes(K.pl.Su.house) ? 1.5 : [8, 12].includes(K.pl.Su.house) ? -1 : 0) + (K.lordOf(10) === 'Su' || K.aspecting(10).includes('Su') ? 1 : 0);
@@ -223,13 +230,17 @@
     if (k === 'family') extra = `<h2>${t('persons')}</h2><div class="list">${[4, 9, 3, 5].map(h => row('#area/' + h, t('fam' + h), '', VW(K.areas[h - 1].verdict))).join('')}</div>`;
     if (k === 'marriage') { const y = K.yogas.find(x => x.id === 'mangal'); extra = `<div class="list">${topic('#match', 'match', t('mName'), t('mSub'))}</div><h2>${t('mdQ')}</h2><p>${t(!y ? 'md0' : y.why.length ? 'md1' : 'md2')}</p>${y ? `<p>${t('mdNote')}</p>` : ''}${foot('nLater')}`; }
     return top(`<h1>${T.t}</h1><p class="big"><b>${T[r.v][0]}${X ? '।' : '.'}</b> ${T[r.v][1]}</p>`, 'answers') + `<main><h2>${t('says')}</h2>${blk(t('favour'), Q.p)}${blk(t('both'), Q.m)}${blk(t('careful'), Q.n)}${[].concat(Q.p, Q.m, Q.n).some(x => x.endsWith(STAR)) ? foot('nTaught') : ''}
-      <h2>${t('when')}</h2>${B.unk ? `<p><small>${t('unkDates')}</small></p>` : ''}${g.length ? `<h3>${t('better')}</h3><ul class="when">${g.map(w => `<li class="good">${wspan(w, now)}</li>`).join('')}</ul>` : `<p>${t('noBetter')}</p>`}${c.length ? `<h3>${t('slow')}</h3><ul class="when">${c.map(w => `<li class="bad">${wspan(w, now)}</li>`).join('')}</ul>` : ''}
+      <h2>${t('when')}</h2>${B.unk ? `<p><small>${t('unkDates')}</small></p>` : ''}${from > now ? `<p>${t('from18')}</p>` : ''}${g.length ? `<h3>${t('better')}</h3><ul class="when">${g.map(w => `<li class="good">${wspan(w, from)}</li>`).join('')}</ul>` : `<p>${t('noBetter')}</p>`}${c.length ? `<h3>${t('slow')}</h3><ul class="when">${c.map(w => `<li class="bad">${wspan(w, from)}</li>`).join('')}</ul>` : ''}
       ${foot('nTimes')}${extra}<h2>${t('canDo')}</h2><ul class="tips">${T.tips.map(x => `<li>${x}</li>`).join('')}</ul>${T.note ? note(T.note) : ''}
       ${fold(t('why'), t('forAst'), null, T.h.map(([h]) => `<h3>${t('house', h)}: ${AREA(h).t}</h3><ul class="say">${houseSays(h)}</ul>`).join('') + `<p>${t('karaka', T.k.map(p => `${the(p)} (${LV(level(p))[0]})`).join(', '))}</p>`)}</main>`;
   }
+  function birthTable() {
+    const kn = K.lagLon !== null, n = K.pl.Mo.nak, w = k => t(k).split(', '), L = t('letters').split('|')[n.i].split(' '), tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+    return `<table class="tbl"><tbody>${tr(t('bRashi'), S(K.signs.Mo))}${tr(t('bRashiL'), P(J.LORD[K.signs.Mo]))}${tr(t('nakshatra'), N(n.i) + (kn ? ', ' + t('pada', n.pada) : ''))}${tr(t('bNakL'), P(J.NAK_LORD[n.i % 9]))}${kn ? tr(t('lagna'), S(K.ref)) + tr(t('bLagL'), P(J.LORD[K.ref])) : ''}${tr(t('bName') + STAR, kn ? L[n.pada - 1] : L.join(', '))}${tr(t('bGana'), w('ganas')[MT.GANA[n.i]])}${tr(t('bYoni'), w('yonis')[MT.YONI[n.i]])}${tr(t('bNadi'), w('nadis')[MT.NADI[n.i % 6]])}</tbody></table>${foot(kn ? 'nName' : 'nName4')}`;
+  }
   function vYou() {
     const kn = K.lagLon !== null, Mo = K.pl.Mo, SI = i => X ? X.SIGN[i] : C.SIGN[i], b = (h, p, s) => `<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>`;
-    return top(`<h1>${t('nature')}</h1>`, 'answers') + `<main>${kn ? b(t('seen'), SI(K.ref), t('fLag', sg(K.ref))) : ''}${b(t('inside'), SI(Mo.sign), t('fMoon', sg(Mo.sign)))}${b(t('star'), X ? X.NAK[Mo.nak.i] : C.NAK[Mo.nak.i], t('fNak', N(Mo.nak.i)))}</main>`;
+    return top(`<h1>${t('nature')}</h1>`, 'answers') + `<main>${kn ? b(t('seen'), SI(K.ref), t('fLag', sg(K.ref))) : ''}${b(t('inside'), SI(Mo.sign), t('fMoon', sg(Mo.sign)))}${b(t('star'), X ? X.NAK[Mo.nak.i] : C.NAK[Mo.nak.i], t('fNak', N(Mo.nak.i)))}<h2>${t('bd')}</h2>${birthTable()}</main>`;
   }
   function vArea(h) {
     h = +h; if (!(h >= 1 && h <= 12)) return vAnswers(); const i = C.MORE.findIndex(x => x[0] === h);
@@ -259,13 +270,14 @@
   }
   const YN = { budha: 'nLater', chma: 'nLater', mangal: 'nLater', kaal: 'nModern', neecha: 'nTaught' }, yNote = (y, s) => YN[y.id] ? t(YN[y.id]) : s;
   function yBy(y) { return ['neecha', 'yk'].includes(y.id) || !(y.ps || (y.p && ['harsha', 'sarala', 'vimala', 'laksh'].includes(y.id))) ? '' : ' ' + t('yBy', list((y.ps || [y.p]).map(the))); }
+  const tithiN = i => i % 15 === 14 ? t(i < 15 ? 'purnima' : 'amavasya') : t(i < 15 ? 'shukla' : 'krishna') + ' ' + (X || C).TITHI[i % 15];
   function vChart() {
-    const Q = K.panchang, kn = K.lagLon !== null, dv = kn ? view.div : 1, tn = Q.tithi % 15 === 14 ? t(Q.tithi < 15 ? 'purnima' : 'amavasya') : t(Q.tithi < 15 ? 'shukla' : 'krishna') + ' ' + (X || C).TITHI[Q.tithi % 15], tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`, W = kn ? Q.vara : new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay();
+    const Q = K.panchang, kn = K.lagLon !== null, dv = kn ? view.div : 1, tn = tithiN(Q.tithi), tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`, W = kn ? Q.vara : new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay();
     return top(`<h1>${t('c' + dv)}</h1><p>${t('tapIt')}</p>${svg()}${kn ? seg('div', [[1, t('b1')], [9, t('b9')], [10, t('b10')]], view.div) : ''}`) + `<main>${splitNote()}<p style="margin-top:20px">${t(dv === 1 ? (kn ? 'x1' : 'x1u') : 'x' + dv)} ${t('starN')}</p>${edges()}
       <h2>${t('planets')}</h2><div class="list">${ALL.map(p => row('#chart/p' + p, PN(p), PI(p, 0), p === 'Ra' || p === 'Ke' ? null : LV(level(p)))).join('')}</div>
       <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0] + (YN[y.id] ? STAR : ''), '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'care' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${yNote(y, g[2])}</small>`); }).join('')}
-      <h2>${t('details')}</h2>${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
-      ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), X ? dayN(W) : C.VARA[W])}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise, B.place.tz)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
+      <h2>${t('details')}</h2>${fold(t('bd'), '', null, birthTable())}${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
+      ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), (X ? dayN(W) : C.VARA[W]) + (W !== new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay() ? `<br><small>${t('varaN')}</small>` : ''))}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise, B.place.tz)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
       <h2>${t('style')}</h2><p><small>${t('styleN')}</small></p>${seg('style', ['East', 'North', 'South'].map(s => [s, t(s)]), view.style)}</main>`;
   }
   function edges() { // honest about births that sit on a boundary
@@ -282,7 +294,7 @@
     const L = K.dasha.find(m => m.lord === p && m.end > now); let nx = null; for (const m of K.dasha) for (const a of m.sub) if (!nx && a.lord === p && a.end > now) nx = a;
     const s2 = inDiv(p, dv), h2 = dv === 1 ? 0 : J.houseFrom(s2, dv === 9 ? K.lag9 : K.lag10);
     return `<h2>${PN(p)}</h2><p class="big">${PI(p, 0)}${X ? '।' : '.'}</p><p>${PI(p, 1)}</p>${dv === 1 ? '' : `<h3>${t('c' + dv)}</h3><p>${where(s2, h2)}${s2 === q.sign ? ' ' + t('sameS') : ''}</p>`}
-      <h3>${t('inBirth')}</h3><p>${where(q.sign, q.house)}</p><h3>${t('means')}</h3><ul class="say">${say(phShow(p, q.house), taught(p, q.house) ? t('nTaught') : '')}${q.rules.map(h => say(LP(h, q.house), t('asRuler', h, X ? AREA(h).t : AREA(h).t.toLowerCase()))).join('')}</ul>
+      <h3>${t('inBirth')}</h3><p>${where(q.sign, q.house)}</p><h3>${t('means')}</h3><ul class="say">${idle(p) ? `<li>${t('moRef')}</li>` : say(phShow(p, q.house), taught(p, q.house) ? t('nTaught') : '')}${q.rules.map(h => say(LP(h, q.house), t('asRuler', h, X ? AREA(h).t : AREA(h).t.toLowerCase()))).join('')}</ul>
       ${p === 'Ra' || p === 'Ke' ? '' : `<h3>${t('howS')} <span class="${LV(lv)[1]}">${LV(lv)[0]}</span></h3>`}<p>${why.join(' ')}</p><h3>${t('active')}</h3><p>${L ? t('longP', span(fm(Math.max(L.start, K.o.ms)), fm(L.end))) : t('longX')} ${nx ? t('shortP', span(nx.start <= now ? t('now') : fm(nx.start), fm(nx.end))) : ''}</p>`;
   }
   function sheetHouse(h) {
@@ -300,7 +312,7 @@
   function good(p) { const q = K.pl[p]; if (p === 'Ra' || p === 'Ke') return ![8, 12].includes(q.house) && !(p === 'Ke' && q.house === 2); return J.strength(K, p) + ([6, 8, 12].includes(q.house) ? -1.5 : 1) > 0; }
   const mdFor = (p, x) => MD(p, x ? (x.tone > 0 || (x.tone === 0 && good(p)) ? 0 : 1) : good(p) ? 0 : 1);
   function vTiming() {
-    const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s; if (!sade) sade = J.sadeSati(K.signs.Mo, K.o.ms, 90); let head = `<h1>${t('nTiming')}</h1>`, cur = '';
+    const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s; if (!sade) sade = J.sadeSati(K.signs.Mo, K.o.ms, Math.max(90, (now - K.o.ms) / (365.25 * J.DAY) + 35)); let head = `<h1>${t('nTiming')}</h1><p class="big">${t('dEnd')}</p>`, cur = '';
     if (d) {
       const { m, a } = d, x = J.antarTone(K, m.lord, a.lord), tr = J.transits(K, now).list, ju = tr.find(y => y.p === 'Ju'), sa = tr.find(y => y.p === 'Sa'), pc = (now - m.start) / (m.end - m.start) * 100;
       head = `<h1>${t(x.tone > 0 ? 'ph1' : x.tone < 0 ? 'phm' : 'ph0')}</h1><p class="big">${t('focus', ab(fm(a.end)), themes(a.lord))}</p>`;
@@ -309,19 +321,24 @@
     }
     const nxt = []; for (const m of K.dasha) for (const a of m.sub) if (a.end > now && a.start < now + 12 * 365.25 * J.DAY && !(d && a === d.a)) nxt.push([m, a]);
     const ss = sade.find(r => now >= r.start && now < r.end), nx = sade.find(r => r.start > now);
-    return top(head) + `<main>${splitNote()}${B.unk ? note(t('unkDates')) : ''}${cur}<h2>${t('coming')} *</h2>${foot('nTimes')}${nxt.map(([m, a]) => { const x = J.antarTone(K, m.lord, a.lord); return fold(span(fm(a.start), fm(a.end)), themes(a.lord), TN(x.tone), `<p>${mdFor(a.lord, x)}</p><small>${t('inP', P(a.lord), P(m.lord))}</small>`); }).join('')}
+    return top(head) + `<main>${splitNote()}${B.unk ? note(t('unkDates')) : ''}${cur}${nxt.length ? `<h2>${t('coming')} *</h2>${foot('nTimes')}` : ''}${nxt.map(([m, a]) => { const x = J.antarTone(K, m.lord, a.lord); return fold(span(fm(a.start), fm(a.end)), themes(a.lord), TN(x.tone), `<p>${mdFor(a.lord, x)}</p><small>${t('inP', P(a.lord), P(m.lord))}</small>`); }).join('')}
       <h2>${t('sade')}</h2><p class="big">${ss ? t('ss1', fm(ss.end)) : nx ? t('ss2', fm(nx.start)) : t('ss3')}</p><p>${t('ssT')}</p>${fold(t('ssAll'), '', null, sade.map(r => `<h3>${span(fm(r.start), fm(r.end))}</h3><table class="tbl"><tbody>${r.parts.map(q => `<tr><th>${t('sp' + q.ph)}</th><td>${span(fd(q.start), fd(q.end))}</td></tr>`).join('')}</tbody></table>`).join(''))}
       <h2>${t('allP')}</h2>${K.dasha.map(m => fold(P(m.lord), span(fm(Math.max(m.start, K.o.ms)), fm(m.end)), null, `<p>${mdFor(m.lord)}</p><table class="tbl"><tbody>${m.sub.filter(a => a.end > K.o.ms).map(a => `<tr><th>${P(a.lord)}</th><td>${span(fd(Math.max(a.start, K.o.ms)), fd(a.end))}</td></tr>`).join('')}</tbody></table>`)).join('')}</main>`;
   }
 
   /* ---------- today ---------- */
   function dayWord(off) { const T = J.transits(K, Date.now() + off * J.DAY), mo = T.list.find(x => x.p === 'Mo'), ta = C.TARA[T.tara], n = (mo.good ? 1 : -1) + ta[1]; return [t(n > 1 ? 'dw2' : n === 1 ? 'dw1' : n < -1 ? 'dwm2' : n === -1 ? 'dwm1' : 'dw0'), T, mo, ta]; }
+  function dayTable(base) {
+    const z = B.place.tz, d = new Date(base + offAt(z, base)), w = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()), wd = d.getUTCDay(), a = J.almanac(toUTC(z, w + J.DAY / 2).ms, B.place.lat, B.place.lon, wd); if (!a) return '';
+    const day = ms => Math.floor((ms + offAt(z, ms)) / J.DAY), till = x => `<br><small>${t('until', ft(x.end, z) + (day(x.end) > w / J.DAY ? ` (${t('nextDay')})` : ''))}</small>`, tr = (p, q) => `<tr><th>${p}</th><td>${q}</td></tr>`;
+    return `<h2>${t('dayP')}</h2><p>${t('dayFor', `${d.getUTCDate()} ${shortM(d.getUTCMonth())} ${d.getUTCFullYear()}`, esc(pname(B.place)))}</p><table class="tbl"><tbody>${tr(t('vara'), X ? dayN(wd) : C.VARA[wd])}${tr(t('tithi'), tithiN(a.tithi.v) + till(a.tithi))}${tr(t('nakshatra'), N(a.nak.v) + till(a.nak))}${tr(t('sunR'), ft(a.sr, z))}${tr(t('sunS'), ft(a.ss, z))}${tr(t('rahu') + STAR, span(ft(a.rahu[0], z), ft(a.rahu[1], z)))}</tbody></table>${foot('nRahu')}`;
+  }
   function vToday() {
     const base = Date.now() + view.off * J.DAY, [w, T, mo, ta] = dayWord(view.off), lab = view.off === 0 ? t('today') : view.off === 1 ? t('tomorrow') : view.off === -1 ? t('yesterday') : dayN(ist(base).getUTCDay());
     const ch = []; for (const [p, sp] of [['Ju', 5], ['Sa', 8], ['Ra', 10]]) for (const g of J.ingresses(p, base, base + 900 * J.DAY, sp * J.DAY)) ch.push([p, g]); ch.sort((a, b) => a[1].t - b[1].t);
     return top(`<h1>${w}</h1><p class="big">${lab}, ${fd(base)}</p><div class="day"><button type="button" class="btn" data-day="-1">${t('prevD')}</button>${view.off ? `<button type="button" class="btn" data-day="0">${t('today')}</button>` : ''}<button type="button" class="btn" data-day="1">${t('nextD')}</button></div>`) + `<main>${splitNote()}
       <h2>${t('short')}</h2><ul class="say">${say((mo.good ? '+' : '-') + TR('Mo', mo.h), t('dMoon', S(mo.sign)))}${say((ta[1] > 0 ? '+' : ta[1] < 0 ? '-' : '~') + (X ? part(X.TARA[T.tara], 1) : ta[2]), t('dStar', N(T.nak), X ? part(X.TARA[T.tara], 0) : ta[0]))}</ul>
-      <h2>${t('weeks')}</h2><ul class="say">${T.list.filter(x => x.p !== 'Mo').map(x => say((x.good ? (x.blockedBy.length ? '~' : '+') : '-') + TR(x.p, x.h) + (x.blockedBy.length ? ' ' + t('held') + STAR : ''), t('tFrom', the(x.p), x.h))).join('')}</ul>${T.list.some(x => x.p !== 'Mo' && x.blockedBy.length) ? foot('nTaught') : ''}
+      ${dayTable(base)}<h2>${t('weeks')}</h2><ul class="say">${T.list.filter(x => x.p !== 'Mo').map(x => say((x.good ? (x.blockedBy.length ? '~' : '+') : '-') + TR(x.p, x.h) + (x.blockedBy.length ? ' ' + t('held') + STAR : ''), t('tFrom', the(x.p), x.h))).join('')}</ul>${T.list.some(x => x.p !== 'Mo' && x.blockedBy.length) ? foot('nTaught') : ''}
       <h2>${t('bigCh')}</h2><table class="tbl"><tbody>${ch.slice(0, 6).map(([p, g]) => `<tr><th>${fd(g.t)}</th><td>${TR(p, J.houseFrom(g.to, K.signs.Mo))}<br><small>${t('enters', P(p), S(g.to))}</small></td></tr>`).join('')}</tbody></table></main>`;
   }
 
@@ -333,11 +350,11 @@
   const age = (b, n) => Date.UTC(b.y + n, b.m - 1, b.d) - J.IST;
   function vResult() {
     if (!M.g || !M.b || same(M.g, M.b)) return vMatch(); const now = Date.now(); if (age(M.g, 18) > now || age(M.b, 18) > now) return top(`<h1>${t('mName')}</h1><p class="big">${t('mAdult')}</p>`, 'match') + '<main></main>';
-    const G = build(M.g).c, W = build(M.b).c, r = MT.koota(G, W), s = r.total, f = x => String(Math.round(x * 10) / 10), got = id => r.rows.find(x => x.id === id).got, mg = c => c.yogas.find(y => y.id === 'mangal'), a = mg(G), b = mg(W);
+    const bg = build(M.g), bb = build(M.b), G = bg.c, W = bb.c, r = MT.koota(G, W), s = r.total, f = x => String(Math.round(x * 10) / 10), got = id => r.rows.find(x => x.id === id).got, mg = c => c.yogas.find(y => y.id === 'mangal'), a = mg(G), b = mg(W);
     const one = a && !b ? [a, t('groom')] : b && !a ? [b, t('bride')] : null, low = x => X ? x : x.toLowerCase();
     const chk = [got('nadi') ? '+' + t('nadi1') : r.nadiCancel ? '~' + t('nadiX') : '-' + t('nadi0'), got('bhakoot') ? '+' + t('bh1') : r.bhakootCancel ? '~' + t('bhX') : '-' + t('bh0'), !a && !b ? '+' + t('mg0') : a && b ? '+' + t('mg2') : one[0].why.length ? '~' + t('mg1x', low(one[1])) : '-' + t('mg1', low(one[1]))];
     const from = Math.max(now, age(M.g, 21), age(M.b, 18)), Y = MT.together(G, W, C.T.marriage, from, from + 8 * 365.25 * J.DAY), each = (c, n) => { const T = TT('marriage'), v = J.topic(c, T).v; return `<tr><th>${n}</th><td><b class="${VW(v)[1]}">${VW(v)[0]}</b><br>${T[v][0]}</td></tr>`; };
-    return top(`<h1>${t('mScore', f(s))}</h1><p class="big">${t(s >= 33 ? 'mv3' : s >= 25 ? 'mv2' : s >= 18 ? 'mv1' : 'mv0')}</p><p>${t('groom')}: ${bdate(M.g)}<br>${t('bride')}: ${bdate(M.b)}</p>`, 'match') + `<main>${M.g.unk || M.b.unk ? note(t('mUnk')) : ''}
+    return top(`<h1>${t('mScore', f(s))}</h1><p class="big">${t(s >= 33 ? 'mv3' : s >= 25 ? 'mv2' : s >= 18 ? 'mv1' : 'mv0')}</p><p>${t('groom')}: ${bdate(M.g)}<br>${t('bride')}: ${bdate(M.b)}</p>`, 'match') + `<main>${M.g.unk || M.b.unk ? note(t('mUnk')) : ''}${splitNote(M.g, bg.sp, G, 'partg')}${splitNote(M.b, bb.sp, W, 'partb')}
       <h2>${t('mWatch')}</h2><ul class="say">${chk.map(x => say(x)).join('')}</ul>
       <h2>${t('mParts')}</h2>${r.rows.map(x => { const [n, ...d] = t('k_' + x.id).split(': '), q = x.got / x.max; return `<div class="kt"><div><b>${n}${KS.includes(x.id) ? STAR : ''}</b><span class="v ${q >= 0.6 ? 'good' : q > 0.25 ? 'mid' : 'bad'}">${f(x.got)} / ${x.max}</span></div><div class="bar"><i style="width:${q * 100}%"></i></div><small>${(x => x[0].toUpperCase() + x.slice(1))(d.join(': '))}${KS.includes(x.id) ? ' ' + t('nKoota') : ''}</small></div>`; }).join('')}
       <h2>${t('mYears')}</h2>${Y.length ? `<ul class="when">${Y.map(w => `<li class="good">${span(w.start <= now ? t('now') : fm(w.start), fm(w.end))}</li>`).join('')}</ul>` : `<p>${t('mNoY')}</p>`}
@@ -383,7 +400,8 @@
     window.scrollTo(0, keep || last === key ? y : r === 'answers' ? pos[key] || 0 : 0); last = key; lastY = window.scrollY; if (sh) app.querySelector('.sheet').focus({ preventScroll: true }); if (document.getElementById('dates')) findDates();
   }
   window.addEventListener('scroll', () => { if (last) lastY = window.scrollY; }, { passive: true });
-  const openSheet = s => { if (arg()) { history.replaceState(null, '', '#chart/' + s); render(true); } else location.hash = '#chart/' + s; };
+  let opened = false; const shut = () => { if (opened) { opened = false; history.back(); } else location.replace('#chart'); };
+  const openSheet = s => { if (arg()) { history.replaceState(null, '', '#chart/' + s); render(true); } else { opened = true; location.hash = '#chart/' + s; } };
   app.addEventListener('click', e => {
     const x = e.target, q = s => x.closest(s); let n;
     if ((n = q('[data-lang]'))) { setLang(n.dataset.lang); intro = 2; render(); return; }
@@ -392,15 +410,15 @@
     if (x.id === 'chg') { F = null; location.hash = '#new'; return; }
     if (x.id === 'aa') { size = (size + 1) % 3; putS('size', size); setSize(); render(true); return; }
     if (x.id === 'mgo') { if (M.g && M.b && !same(M.g, M.b)) go('result'); else { const r = document.getElementById('err'); r.textContent = t(M.g && M.b ? 'mSame' : 'mBoth'); r.hidden = false; } return; }
-    if (x.id === 'close' || x.id === 'shade') { history.back(); return; }
+    if (x.id === 'close' || x.id === 'shade') { shut(); return; }
     if ((n = q('[data-open]'))) { use(people()[+n.dataset.open]); return; }
     if ((n = q('[data-del]'))) { const p = people(); p.splice(+n.dataset.del, 1); put('people', p); render(true); return; }
     if ((n = q('[data-p]'))) { openSheet('p' + n.dataset.p); return; }
     if ((n = q('.hit'))) { openSheet('h' + n.dataset.h); return; }
-    if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (id === 'part') { B.part = +v; put('birth', B); remember(B); K = null; } else if (id === 'div') view.div = +v; else if (id === 'size') { size = +v; putS('size', size); setSize(); } else if (id === 'lang') setLang(v); else { view.style = v; putS('style', v); } render(true); return; }
+    if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (id === 'part') { B.part = +v; B.pv = 2; put('birth', B); remember(B); K = null; } else if (id === 'partg' || id === 'partb') { const k = id[4]; M[k] = Object.assign({}, M[k], { part: +v, pv: 2 }); } else if (id === 'div') view.div = +v; else if (id === 'size') { size = +v; putS('size', size); setSize(); } else if (id === 'lang') setLang(v); else { view.style = v; putS('style', v); } render(true); return; }
     if ((n = q('[data-day]'))) { const v = +n.dataset.day; view.off = v ? view.off + v : 0; render(true); }
   });
-  app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('h' + g.dataset.h); } if (e.key === 'Escape' && arg() && route() === 'chart') history.back(); });
-  window.addEventListener('hashchange', () => render());
+  app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('h' + g.dataset.h); } if (e.key === 'Escape' && arg() && route() === 'chart') shut(); });
+  window.addEventListener('hashchange', () => { if (!(route() === 'chart' && arg())) opened = false; render(); });
   setLang(lang); setSize(); if (B) { remember(B); if (!V[route()]) history.replaceState(null, '', '#answers'); } render();
 })();

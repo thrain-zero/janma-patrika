@@ -122,3 +122,4 @@ b{font-weight:600}
 :lang(hi) #tm .row,:lang(or) #tm .row{flex-wrap:wrap}:lang(hi) #ap,:lang(or) #ap{flex:1 0 100%}
 
 .zl{margin:12px 0 0;font-size:.9rem}
+.seg.stack{flex-direction:column}.seg.stack button{border-right:0;border-bottom:2px solid var(--ink)}.seg.stack button:last-child{border-bottom:0}

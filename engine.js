@@ -315,11 +315,20 @@
     const nk = nakOf(lonAt('Mo', ms)).i, tara = mod(nk - c.pl.Mo.nak.i, 9);
     return { list, nak: nk, tara };
   }
-  function moonDay(a, b) { // nakshatra changes across a civil day
-    const out = [a]; let i = nakOf(lonAt('Mo', a)).i;
+  // the day's panchang at a place: values at sunrise and when they end; noon is local midday
+  const RAHU = [8, 2, 7, 5, 6, 4, 3];
+  function almanac(noon, lat, lon, wd) {
+    const sr = sunrise(noon, lat, lon); if (sr === null || noon - sr > DAY * 0.6) return null;
+    const x = A.SearchRiseSet(A.Body.Sun, new A.Observer(lat, lon, 0), -1, toTime(noon), 1), ss = x ? x.date.getTime() : null; if (ss === null || ss - sr > DAY) return null;
+    const ti = t => Math.floor(n360(lonAt('Mo', t) - lonAt('Su', t)) / 12), nk = t => nakOf(lonAt('Mo', t)).i;
+    const ends = f => { const v = f(sr); let t = sr; while (f(t + 3600000) === v) t += 3600000; let lo = t, hi = t + 3600000; while (hi - lo > 15000) { const m = (lo + hi) / 2; f(m) === v ? lo = m : hi = m; } return { v, end: hi }; };
+    const k = (ss - sr) / 8, r = sr + (RAHU[wd] - 1) * k; return { sr, ss, tithi: ends(ti), nak: ends(nk), rahu: [r, r + k] };
+  }
+  function moonDay(a, b) { // birth star or Moon sign changes across a civil day
+    const key = t => { const l = lonAt('Mo', t); return nakOf(l).i * 12 + signOf(l); }, out = [a]; let i = key(a);
     for (let t = a; t < b; t += 3600000) {
-      const u = Math.min(b, t + 3600000), j = nakOf(lonAt('Mo', u)).i;
-      if (j !== i) { let lo = t, hi = u; while (hi - lo > 20000) { const m = (lo + hi) / 2; nakOf(lonAt('Mo', m)).i === i ? lo = m : hi = m; } out.push(hi); i = j; }
+      const u = Math.min(b, t + 3600000), j = key(u);
+      if (j !== i) { let lo = t, hi = u; while (hi - lo > 20000) { const m = (lo + hi) / 2; key(m) === i ? lo = m : hi = m; } out.push(hi); i = j; }
     }
     out.push(b); return out;
   }
@@ -346,5 +355,5 @@
     for (const m of c.dasha) for (const a of m.sub) if (a.end > from && a.start < to && linked(c, a.lord, def)) out.push({ m: m.lord, a: a.lord, start: a.start, end: a.end, tone: antarTone(c, m.lord, a.lord).tone });
     return out;
   }
-  return { topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise };
+  return { almanac, topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise };
 });
