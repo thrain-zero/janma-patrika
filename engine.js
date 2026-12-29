@@ -324,6 +324,15 @@
     const ends = f => { const v = f(sr); let t = sr; while (f(t + 3600000) === v) t += 3600000; let lo = t, hi = t + 3600000; while (hi - lo > 15000) { const m = (lo + hi) / 2; f(m) === v ? lo = m : hi = m; } return { v, end: hi }; };
     const k = (ss - sr) / 8, r = sr + (RAHU[wd] - 1) * k; return { sr, ss, tithi: ends(ti), nak: ends(nk), rahu: [r, r + k] };
   }
+  function lagnaParts(a, b, lat, lon) { // the rising sign through a day
+    const g = t => signOf(lagna(t, lat, lon)), out = []; let st = a, v = g(a);
+    for (let t = a; t < b; t += 240000) { const u = Math.min(b, t + 240000), w = g(u); if (w !== v) { let lo = t, hi = u; while (hi - lo > 1000) { const m = (lo + hi) / 2; g(m) === v ? lo = m : hi = m; } out.push({ sign: v, start: st, end: hi }); st = hi; v = w; } }
+    if (b - st > 1000) out.push({ sign: v, start: st, end: b }); return out;
+  }
+  function sky(ms, lat, lon) { // where each body stood above or below the horizon
+    const t = toTime(ms), o = new A.Observer(lat, lon, 0);
+    return SEVEN.map(p => { const e = A.Equator(p === 'Mo' ? A.Body.Moon : A.Body[BODY[p]], t, o, true, true), h = A.Horizon(t, o, e.ra, e.dec, 'normal'); return { p, az: h.azimuth, alt: h.altitude }; });
+  }
   function moonDay(a, b) { // birth star or Moon sign changes across a civil day
     const key = t => { const l = lonAt('Mo', t); return nakOf(l).i * 12 + signOf(l); }, out = [a]; let i = key(a);
     for (let t = a; t < b; t += 3600000) {
@@ -355,5 +364,5 @@
     for (const m of c.dasha) for (const a of m.sub) if (a.end > from && a.start < to && linked(c, a.lord, def)) out.push({ m: m.lord, a: a.lord, start: a.start, end: a.end, tone: antarTone(c, m.lord, a.lord).tone });
     return out;
   }
-  return { almanac, topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise };
+  return { lagnaParts, sky, almanac, topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise };
 });

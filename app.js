@@ -103,19 +103,20 @@
   }
 
   /* ---------- first opening ---------- */
+  const LOGO = `<svg class="logo" viewBox="25 25 58 58" aria-hidden="true"><path class="lh" pathLength="1" d="M36.5,54a17.5,17.5 0,0 0,35 0Z"/><path class="la" pathLength="1" d="M54,29.5a24.5,24.5 0,1 0,0.01 0Z"/><g class="ld"><circle cx="35.79" cy="37.61" r="6.6"/></g></svg>`;
   const LANGS = [['en', 'English'], ['or', 'ଓଡ଼ିଆ'], ['hi', 'हिन्दी']];
   function vIntro() {
-    const body = intro === 1 ? `<h1>${t('app')}</h1><h2 style="margin-top:28px">Language / ଭାଷା / भाषा</h2><div class="langs">${LANGS.map(([k, n]) => `<button type="button" class="cta" data-lang="${k}">${n}</button>`).join('')}</div>`
+    const body = intro === 1 ? `${LOGO}<h1>${t('app')}</h1><h2 style="margin-top:28px">Language / ଭାଷା / भाषा</h2><div class="langs">${LANGS.map(([k, n]) => `<button type="button" class="cta" data-lang="${k}">${n}</button>`).join('')}</div>`
       : intro === 2 ? `<h1>${t('dTitle')}</h1><p class="big">${t('d1')}</p><p class="big"><b>${t('d2')}</b></p><p class="big">${t('d3')}</p><button type="button" class="cta" id="inext">${t('dOk')}</button>`
         : `<h1>${t('fTitle')}</h1><p class="big">${t('f1')}</p><p class="big"><b>${t('f2')}</b></p><p class="big">${t('f3')}</p><button type="button" class="cta" id="inext">${t('start')}</button>`;
-    app.innerHTML = `<div class="formpage"><main>${body}</main></div>`; window.scrollTo(0, 0);
+    app.className = 'go'; app.innerHTML = `<div class="formpage"><main>${body}</main></div>`; window.scrollTo(0, 0);
   }
 
   /* ---------- form ---------- */
   function form() {
     F = F || { d: '', m: '', y: '', h: '', mi: '', s: '', ap: 'am', unk: false, place: null };
     const opt = (arr, v) => arr.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join(''), ps = adding ? [] : people(); // saved charts are never offered for matching
-    app.innerHTML = `<div class="formpage"><main>${adding || B ? `<a class="btn" href="#${adding ? 'match' : 'answers'}">${t('back')}</a>` : ''}
+    app.innerHTML = `<div class="formpage"><main>${adding || B ? `<a class="btn" href="#${adding ? 'match' : 'answers'}">${t('back')}</a>` : LOGO}
       <h1${adding || B ? ' style="margin-top:18px"' : ''}>${adding ? t(adding === 'g' ? 'fG' : 'fB') : t('app')}</h1>${adding ? '' : `<p class="big">${t('fIntro')}</p>${seg('lang', LANGS, lang)}`}
       ${ps.length ? `<fieldset><legend>${t('saved')}</legend><ul class="ppl">${ps.map((b, i) => `<li><button type="button" data-open="${i}">${bdate(b)}<small>${esc(pname(b.place))}, ${when(b)}</small></button>${`<button type="button" class="del" data-del="${i}" aria-label="${t('remove')} ${bdate(b)}">${t('remove')}</button>`}</li>`).join('')}</ul></fieldset><h2>${t('newC')}</h2>` : ''}
       <form id="f" novalidate>
@@ -190,7 +191,7 @@
   function top(inner, back) {
     return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
   }
-  const nav = a => `<nav class="nav" aria-label="${t('nHelp')}">${NAV.map(([k, n]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>`;
+  const nav = a => `<nav class="nav" aria-label="${t('nHelp')}"><i class="ind"></i>${NAV.map(([k, n]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>`;
   const say = (raw, cite) => `<li class="${raw[0] === '+' ? 'p' : raw[0] === '-' ? 'n' : ''}">${esc(raw.slice(1))}${cite ? `<cite>${cite}</cite>` : ''}</li>`;
   const row = (href, title, sub, v) => `<a class="rowl" href="${href}"><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
   const fold = (title, sub, v, body) => `<details><summary><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</summary><div class="in">${body}</div></details>`;
@@ -219,12 +220,39 @@
   }
 
   /* ---------- answers ---------- */
-  const IC = { health: 'M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11Z', money: 'M7 5h10M7 9h10M8 5c7 0 7 8 0 8H7l8 7', marriage: 'M9 9a5 5 0 1 0 .1 0ZM15 9a5 5 0 1 0 .1 0ZM7 5l2 3 2-3', job: 'M4 8h16v11H4ZM9 8V5h6v3M4 13h16', family: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6', study: 'M12 7C9 5 6 5 3 6v12c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1ZM12 7v12', match: 'M4 6h7v12H4ZM13 6h7v12h-7ZM11 12h2M6.5 10h2M15.5 10h2' };
+  const IC = { health: 'M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11Z', money: 'M4 7a8 3 0 1 0 16 0A8 3 0 1 0 4 7ZM4 7v5c0 1.7 3.6 3 8 3s8-1.300 8-3V7M4 12v5c0 1.700 3.600 3 8 3s8-1.300 8-3v-5', marriage: 'M9 9a5 5 0 1 0 .1 0ZM15 9a5 5 0 1 0 .1 0ZM7 5l2 3 2-3', job: 'M4 8h16v11H4ZM9 8V5h6v3M4 13h16', family: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6', study: 'M12 7C9 5 6 5 3 6v12c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1ZM12 7v12', day: 'M12 4a8 8 0 1 0 .1 0ZM12 8v4l3 2', match: 'M4 6h7v12H4ZM13 6h7v12h-7ZM11 12h2M6.5 10h2M15.5 10h2' };
   const topic = (href, k, title, sub, v) => `<a class="rowl topic" href="${href}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span class="t"><b>${title}</b><small>${sub}</small></span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
-  const rough = () => B.unk ? note(`<b>${t('rough')}</b>`) : '';
+  const rough = () => B.unk ? `<div class="note warn"><p><b>${t('rough')}</b></p></div>` : '';
+  let dayC = null; // the birth day cut where the rising sign changes, each part with its own chart
+  function dayParts() {
+    const key = JSON.stringify(B); if (dayC && dayC.key === key) return dayC; const z = B.place.tz, w = Date.UTC(B.y, B.m - 1, B.d), a = toUTC(z, w).ms, b = toUTC(z, w + J.DAY).ms, at = K.o.ms;
+    const L = J.lagnaParts(a, b, B.place.lat, B.place.lon).map(x => { const own = !B.unk && at >= x.start && at < x.end; return Object.assign(x, { own, c: own ? K : J.chart({ ms: (x.start + x.end) / 2, lat: B.place.lat, lon: B.place.lon, timeKnown: true, off: offAt(z, x.start) }) }); });
+    return (dayC = { key, a, b, L, moon: J.moonDay(a, b) });
+  }
+  function vDay() {
+    const D = dayParts(), z = B.place.tz, len = D.b - D.a, pc = x => (100 * x / len).toFixed(2), M2 = D.moon.slice(0, -1).map((x, i) => { const l = J.lonAt('Mo', (x + D.moon[i + 1]) / 2); return [x, D.moon[i + 1], l]; });
+    const strip = `<div class="strip" aria-hidden="true"><div class="sb">${D.L.map(x => `<i style="width:${pc(x.end - x.start)}%"${x.own ? ' class="own"' : ''}></i>`).join('')}${B.unk ? '' : `<u style="left:${pc(K.o.ms - D.a)}%"></u>`}</div><div class="sh">${[0, 6, 12, 18, 24].map(h => `<span>${clock(h % 24, '')}</span>`).join('')}</div></div>`;
+    return top(`<h1>${t('dayDiv')}</h1><p class="big">${bdate(B)}, ${esc(pname(B.place))}</p>${strip}`, 'answers') + `<main><p style="margin-top:20px">${t(B.unk ? 'dayU' : 'dayK')}</p>${D.L.map(x => {
+      const v = TK.map(k => [k, VW(J.topic(x.c, C.T[k]).v)]), n = c => v.filter(q => q[1][1] === c).length, sub = [['good', t('good')], ['mid', t('mixed')], ['bad', t('care')]].filter(q => n(q[0])).map(q => `${n(q[0])} ${q[1]}`).join(', ');
+      return `<details class="part${x.own ? ' own' : ''}"${x.own ? ' open' : ''}><summary><span class="t"><b>${span(ft(x.start, z), ft(x.end, z))}</b><small>${t('rising', S(x.sign))}${X ? '।' : '.'} ${sub}</small></span>${x.own ? `<span class="v">${t('yourT')}</span>` : ''}</summary><div class="in"><table class="tbl"><tbody>${v.map(([k, q]) => `<tr><th>${TT(k).t}</th><td class="${q[1]}"><b>${q[0]}</b></td></tr>`).join('')}</tbody></table></div></details>`; }).join('')}
+      <h2>${t('moonD')}</h2><table class="tbl"><tbody>${M2.map(([p, q, l]) => `<tr><th>${span(ft(p, z), ft(q, z))}</th><td>${N(J.nakOf(l).i)}<br><small>${t('moonIn', S(J.signOf(l)))}</small></td></tr>`).join('')}</tbody></table>${foot('dayN')}</main>`;
+  }
+  // the sky over the birthplace at the birth moment, drawn from the real altitudes and directions
+  const SKC = { Su: '#FFD27A', Mo: '#F4F6F8', Ma: '#F08A6B', Me: '#B9D3C4', Ju: '#F3D9B1', Ve: '#FFFFFF', Sa: '#D9C48F' }, SKR = { Su: 11, Mo: 9, Ma: 4.5, Me: 4, Ju: 6, Ve: 5.5, Sa: 5 };
+  function skyCard() {
+    const L = J.sky(K.o.ms, B.place.lat, B.place.lon), sun = L[0].alt, sc = sun > 0 ? 'dayt' : sun > -12 ? 'dusk' : 'night', so = B.place.lat < 0, W = 340, R0 = 150, cy = 172, up = L.filter(x => x.alt > 0), dn = L.filter(x => x.alt <= 0), G = { dayt: ['#5E9CC4', '#CFE3EE'], dusk: ['#2E4A6B', '#E7B79A'], night: ['#14202E', '#34506B'] }[sc], D2 = Math.PI / 180;
+    const pt = x => { const e = Math.sin(x.az * D2) * Math.cos(x.alt * D2); return [170 + (so ? e : -e) * R0, cy - Math.sin(x.alt * D2) * R0]; };
+    const box = up.map(x => { const [a, b] = pt(x), r = SKR[x.p]; return [a - r, b - r, a + r, b + r]; }), hit = q => q[0] < 4 || q[2] > W - 4 || q[1] < 4 || q[3] > cy - 2 || box.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]);
+    const lab = up.map(x => { const [a, b] = pt(x), r = SKR[x.p], w = P(x.p).length * (X ? 7.4 : 6.9) + 4; let best = null;
+      for (const d of [5, 14, 26, 40, 56]) { for (const [ux, uy] of [[1, 0], [-1, 0], [0, -1], [0, 1], [.8, -.8], [-.8, -.8], [.8, .8], [-.8, .8]]) { const cx = a + ux * (r + d + (ux ? w / 2 : 0)), y = b + uy * (r + d + 5), q = [cx - w / 2, y - 7, cx + w / 2, y + 7]; if (!hit(q)) { best = [cx, y, q, d]; break; } } if (best) break; }
+      if (!best) return ''; box.push(best[2]); return (best[3] > 5 ? `<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${best[0].toFixed(1)}" y2="${best[1].toFixed(1)}"/>` : '') + `<text x="${best[0].toFixed(1)}" y="${(best[1] + 4.5).toFixed(1)}">${P(x.p)}</text>`; }).join('');
+    let sd = B.d * 31 + B.m * 7 + B.y; const rnd = () => (sd = (sd * 16807 + 11) % 2147483647) / 2147483647, st = sun > -6 ? '' : Array.from({ length: 46 }, (_, i) => { const a = Math.PI * rnd(), q = R0 * Math.sqrt(rnd()) * 1.05; return `<circle class="st${i % 5 ? '' : ' tw'}" style="animation-delay:${(i % 7) * .6}s" cx="${(170 + Math.cos(a) * q).toFixed(1)}" cy="${(cy - 6 - Math.sin(a) * q * .97).toFixed(1)}" r="${(.5 + rnd() * .8).toFixed(1)}"/>`; }).join('');
+    return `<h2>${t('skyT')}</h2><p>${t(so ? 'skyN' : 'skyS', esc(pname(B.place)))}</p><svg class="sky ${sc}" viewBox="0 0 340 206" role="group" aria-label="${t('skyT')}: ${up.map(x => P(x.p)).join(', ')}"><defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${G[0]}"/><stop offset="1" stop-color="${G[1]}"/></linearGradient></defs><rect width="340" height="206" fill="url(#skg)"/>${st}<path class="dm" d="M20 ${cy}A150 150 0 0 1 320 ${cy}"/>${up.map((x, i) => { const [a, b] = pt(x); return `<g class="bd" style="animation-delay:${.15 + i * .09}s" data-p="${x.p}" role="button" tabindex="0" aria-label="${P(x.p)}"><circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="16" fill="transparent"/><circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${SKR[x.p]}" fill="${SKC[x.p]}"/></g>`; }).join('')}<g class="lb">${lab}</g><rect class="gr" y="${cy}" width="340" height="34"/><g class="ew"><text x="20" y="${cy + 22}">${t(so ? 'west' : 'east')}</text><text x="170" y="${cy + 22}">${t(so ? 'north' : 'south')}</text><text x="320" y="${cy + 22}">${t(so ? 'east' : 'west')}</text></g></svg>
+      ${dn.length ? `<p style="margin-top:12px">${t('skyB', list(dn.map(x => P(x.p))))}</p>` : ''}<p><small>${t('skyR')}</small></p>`;
+  }
   function vAnswers() {
     const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s;
-    return top(`<h1>${t('ask')}</h1>`) + `<main>${splitNote()}${rough()}<div class="list">${TK.map(k => { const T = TT(k), v = J.topic(K, T).v; return topic('#topic/' + k, k, T.t, T[v][0], VW(v)); }).join('')}${topic('#match', 'match', t('mName'), t('mSub'))}</div>
+    return top(`<h1>${t('ask')}</h1>`) + `<main>${splitNote()}${rough()}<div class="list">${TK.map(k => { const T = TT(k), v = J.topic(K, T).v; return topic('#topic/' + k, k, T.t, T[v][0], VW(v)); }).join('')}${topic('#match', 'match', t('mName'), t('mSub'))}${topic('#day', 'day', t('dayDiv'), t(B.unk ? 'daySu' : 'daySk'))}</div>
       <h2>${t('lifeNow')}</h2><div class="list">${d ? row('#timing', t('phase'), t('until', ab(fm(d.a.end))), TN(J.antarTone(K, d.m.lord, d.a.lord).tone)) : ''}${row('#today', t('today'), dayWord(0)[0])}${row('#topic/you', t('nature'), t('natSub', S(K.signs.Mo), N(K.pl.Mo.nak.i)))}</div>
       <h2>${t('more')}</h2><div class="list">${C.MORE.map(([h, n], i) => row('#area/' + h, X ? X.MORE[i] : n, '', VW(K.areas[h - 1].verdict))).join('')}</div>${note(t('nOwn') + '</p><p>' + t('belief'))}</main>`;
   }
@@ -251,9 +279,10 @@
       ${foot('nTimes')}${extra}<h2>${t('canDo')}</h2><ul class="tips">${T.tips.map(x => `<li>${x}</li>`).join('')}</ul>${T.note ? note(T.note) : ''}
       ${fold(t('why'), t('forAst'), null, T.h.map(([h]) => `<h3>${t('house', h)}: ${AREA(h).t}</h3><ul class="say">${houseSays(h)}</ul>`).join('') + `<p>${t('karaka', T.k.map(p => `${the(p)} (${LV(level(p))[0]})`).join(', '))}</p>`)}</main>`;
   }
+  const istAt = ms => { const d = new Date(ms + J.IST); return `${d.getUTCDate()} ${shortM(d.getUTCMonth())} ${d.getUTCFullYear()}, ${ft(ms)}`; };
   function birthTable() {
     const kn = K.lagLon !== null, n = K.pl.Mo.nak, w = k => t(k).split(', '), L = t('letters').split('|')[n.i].split(' '), tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
-    return `<table class="tbl"><tbody>${tr(t('bRashi'), S(K.signs.Mo))}${tr(t('bRashiL'), P(J.LORD[K.signs.Mo]))}${tr(t('nakshatra'), N(n.i) + (kn ? ', ' + t('pada', n.pada) : ''))}${tr(t('bNakL'), P(J.NAK_LORD[n.i % 9]))}${kn ? tr(t('lagna'), S(K.ref)) + tr(t('bLagL'), P(J.LORD[K.ref])) : ''}${tr(t('bName') + STAR, kn ? L[n.pada - 1] : L.join(', '))}${tr(t('bGana'), w('ganas')[MT.GANA[n.i]])}${tr(t('bYoni'), w('yonis')[MT.YONI[n.i]])}${tr(t('bNadi'), w('nadis')[MT.NADI[n.i % 6]])}</tbody></table>${foot(kn ? 'nName' : 'nName4')}`;
+    return `<table class="tbl"><tbody>${tr(t('bRashi'), S(K.signs.Mo))}${tr(t('bRashiL'), P(J.LORD[K.signs.Mo]))}${tr(t('nakshatra'), N(n.i) + (kn ? ', ' + t('pada', n.pada) : ''))}${tr(t('bNakL'), P(J.NAK_LORD[n.i % 9]))}${kn ? tr(t('lagna'), S(K.ref)) + tr(t('bLagL'), P(J.LORD[K.ref])) : ''}${kn && B.place.tz ? tr(t('sameI'), istAt(K.o.ms)) : ''}${tr(t('bName') + STAR, kn ? L[n.pada - 1] : L.join(', '))}${tr(t('bGana'), w('ganas')[MT.GANA[n.i]])}${tr(t('bYoni'), w('yonis')[MT.YONI[n.i]])}${tr(t('bNadi'), w('nadis')[MT.NADI[n.i % 6]])}</tbody></table>${foot(kn ? 'nName' : 'nName4')}`;
   }
   function vYou() {
     const kn = K.lagLon !== null, Mo = K.pl.Mo, SI = i => X ? X.SIGN[i] : C.SIGN[i], b = (h, p, s) => `<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>`;
@@ -290,7 +319,7 @@
   const tithiN = i => i % 15 === 14 ? t(i < 15 ? 'purnima' : 'amavasya') : t(i < 15 ? 'shukla' : 'krishna') + ' ' + (X || C).TITHI[i % 15];
   function vChart() {
     const Q = K.panchang, kn = K.lagLon !== null, dv = kn ? view.div : 1, tn = tithiN(Q.tithi), tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`, W = kn ? Q.vara : new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay();
-    return top(`<h1>${t('c' + dv)}</h1><p>${t('tapIt')}</p>${svg()}${kn ? seg('div', [[1, t('b1')], [9, t('b9')], [10, t('b10')]], view.div) : ''}`) + `<main>${splitNote()}<p style="margin-top:20px">${t(dv === 1 ? (kn ? 'x1' : 'x1u') : 'x' + dv)} ${t('starN')}</p>${edges()}
+    return top(`<h1>${t('c' + dv)}</h1><p>${t('tapIt')}</p>${svg()}${kn ? seg('div', [[1, t('b1')], [9, t('b9')], [10, t('b10')]], view.div) : ''}`) + `<main>${splitNote()}<p style="margin-top:20px">${t(dv === 1 ? (kn ? 'x1' : 'x1u') : 'x' + dv)} ${t('starN')}</p>${edges()}${kn ? skyCard() : ''}
       <h2>${t('planets')}</h2><div class="list">${ALL.map(p => row('#chart/p' + p, PN(p), PI(p, 0), p === 'Ra' || p === 'Ke' ? null : LV(level(p)))).join('')}</div>
       <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0] + (YN[y.id] ? STAR : ''), '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'care' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${yNote(y, g[2])}</small>`); }).join('')}
       <h2>${t('details')}</h2>${fold(t('bd'), '', null, birthTable())}${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
@@ -375,7 +404,7 @@
       <h2>${t('mWatch')}</h2><ul class="say">${chk.map(x => say(x)).join('')}</ul>
       <h2>${t('mParts')}</h2>${r.rows.map(x => { const [n, ...d] = t('k_' + x.id).split(': '), q = x.got / x.max; return `<div class="kt"><div><b>${n}${KS.includes(x.id) ? STAR : ''}</b><span class="v ${q >= 0.6 ? 'good' : q > 0.25 ? 'mid' : 'bad'}">${f(x.got)} / ${x.max}</span></div><div class="bar"><i style="width:${q * 100}%"></i></div><small>${(x => x[0].toUpperCase() + x.slice(1))(d.join(': '))}${KS.includes(x.id) ? ' ' + t('nKoota') : ''}</small></div>`; }).join('')}
       <h2>${t('mYears')}</h2>${Y.length ? `<ul class="when">${Y.map(w => `<li class="good">${span(w.start <= now ? t('now') : fm(w.start), fm(w.end))}</li>`).join('')}</ul>` : `<p>${t('mNoY')}</p>`}
-      <h2>${t('mDates')}</h2><div id="dates" aria-live="polite"><p>${t('mFind')}</p></div>
+      <h2>${t('mDates')}</h2><div id="dates" aria-live="polite"><p class="find"><i class="orb"></i>${t('mFind')}</p></div>
       <h2>${t('mEach')}</h2><table class="tbl"><tbody>${each(G, t('groom'))}${each(W, t('bride'))}</tbody></table>${note(t('mNote'))}</main>`;
   }
   const KS = ['vashya', 'yoni', 'gana'];
@@ -406,17 +435,30 @@
   }
 
   /* ---------- router ---------- */
-  const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, help: vHelp, match: vMatch, result: vResult }, TAB = { topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
+  const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, help: vHelp, match: vMatch, result: vResult, day: vDay }, TAB = { day: 'answers', topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
   const route = () => (location.hash || '').slice(1).split('/')[0], arg = () => (location.hash || '').split('/')[1] || '';
   function render(keep) {
     if (intro) return vIntro();
     const r = route(), a = arg(), key = r === 'chart' ? r : r + '/' + a, y = window.scrollY; if (last && last !== key) pos[last] = lastY; job++;
     if (r === 'pick') { const n = a === 'b' ? 'b' : 'g'; if (adding !== n) F = M[n] ? Object.assign({}, M[n]) : null; adding = n; } else { if (adding) F = null; adding = null; }
-    if (!V[r] || !B) { last = null; document.body.classList.remove('lock'); form(); if (!keep) window.scrollTo(0, 0); return; }
-    make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + nav(TAB[r] || r) + sh; document.body.classList.toggle('lock', !!sh);
+    if (!V[r] || !B) { last = null; document.body.classList.remove('lock'); app.className = keep ? '' : 'go fwd'; form(); if (!keep) window.scrollTo(0, 0); return; }
+    const ORD = ['answers', 'chart', 'timing', 'today', 'help'], was = last && last.split('/')[0], deep = x => (x in TAB ? 1 : 0), moved = last !== key;
+    app.className = !moved || keep ? '' : was && deep(was) !== deep(r) ? (deep(r) ? 'go fwd' : 'go bwd') : was && !deep(r) ? (ORD.indexOf(r) > ORD.indexOf(was) ? 'go fwd' : 'go bwd') : 'go';
+    const oldA = app.querySelector('.nav [aria-current]'), ox = oldA ? oldA.offsetLeft : null, ow = oldA ? oldA.offsetWidth : 0;
+    make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + nav(TAB[r] || r) + sh; if (sh && keep) app.classList.add('still');
+    const cur = app.querySelector('.nav [aria-current]'), ind = app.querySelector('.ind'); if (cur && ind) { ind.style.width = cur.offsetWidth + 'px'; ind.style.transform = `translateX(${cur.offsetLeft}px)`; if (ox !== null && ox !== cur.offsetLeft && ind.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) ind.animate([{ transform: `translateX(${ox}px)`, width: ow + 'px' }, { transform: `translateX(${cur.offsetLeft}px)`, width: cur.offsetWidth + 'px' }], { duration: 320, easing: 'cubic-bezier(.3,.9,.3,1)' }); } document.body.classList.toggle('lock', !!sh);
     window.scrollTo(0, keep || last === key ? y : r === 'answers' ? pos[key] || 0 : 0); last = key; lastY = window.scrollY; if (sh) app.querySelector('.sheet').focus({ preventScroll: true }); if (document.getElementById('dates')) findDates();
   }
+  window.addEventListener('resize', () => { const c = app.querySelector('.nav [aria-current]'), i = app.querySelector('.ind'); if (c && i) { i.style.width = c.offsetWidth + 'px'; i.style.transform = `translateX(${c.offsetLeft}px)`; } });
   window.addEventListener('scroll', () => { if (last) lastY = window.scrollY; }, { passive: true });
+  // a small question before anything that swaps or removes a chart
+  function ask(title, text, yes, fn) {
+    const from = document.activeElement, el = document.createElement('div'); el.className = 'shade ask'; el.innerHTML = `<div class="dlg" role="alertdialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2><p>${text}</p><button type="button" class="cta" data-y>${yes}</button><button type="button" class="cta quiet" data-n>${t('keep')}</button></div>`;
+    const end = ok => { el.remove(); document.removeEventListener('keydown', key, true); if (ok) fn(); else if (from && from.isConnected) from.focus({ preventScroll: true }); };
+    const key = e => { if (e.key === 'Escape') { e.stopPropagation(); end(false); } if (e.key === 'Tab') { e.preventDefault(); const b = [...el.querySelectorAll('button')]; b[document.activeElement === b[0] ? 1 : 0].focus(); } };
+    el.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-y]')) end(true); else if (e.target === el || e.target.closest('[data-n]')) end(false); });
+    document.addEventListener('keydown', key, true); app.appendChild(el); el.querySelector('[data-n]').focus({ preventScroll: true });
+  }
   let opened = false; const shut = () => { if (opened) { opened = false; history.back(); } else location.replace('#chart'); };
   const openSheet = s => { if (arg()) { history.replaceState(null, '', '#chart/' + s); render(true); } else { opened = true; location.hash = '#chart/' + s; } };
   app.addEventListener('click', e => {
@@ -428,14 +470,16 @@
     if (x.id === 'aa') { size = (size + 1) % 3; putS('size', size); setSize(); render(true); return; }
     if (x.id === 'mgo') { if (M.g && M.b && !same(M.g, M.b)) go('result'); else { const r = document.getElementById('err'); r.textContent = t(M.g && M.b ? 'mSame' : 'mBoth'); r.hidden = false; } return; }
     if (x.id === 'close' || x.id === 'shade') { shut(); return; }
-    if ((n = q('[data-open]'))) { use(people()[+n.dataset.open]); return; }
-    if ((n = q('[data-del]'))) { const p = people(); p.splice(+n.dataset.del, 1); put('people', p); render(true); return; }
+    if ((n = q('[data-open]'))) { const b = people()[+n.dataset.open]; if (B && same(b, B)) use(b); else ask(t('askO'), `${bdate(b)}, ${when(b)}<br>${esc(pname(b.place))}`, t('open'), () => use(b)); return; }
+    if ((n = q('[data-del]'))) { const i = +n.dataset.del, b = people()[i]; ask(t('askD'), `${bdate(b)}, ${esc(pname(b.place))}<br>${t('askD2')}`, t('remove'), () => { const p = people(); p.splice(i, 1); put('people', p); render(true); }); return; }
     if ((n = q('[data-p]'))) { openSheet('p' + n.dataset.p); return; }
     if ((n = q('.hit'))) { openSheet('h' + n.dataset.h); return; }
-    if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (id === 'part') { B.part = +v; B.pv = 2; put('birth', B); remember(B); K = null; } else if (id === 'partg' || id === 'partb') { const k = id[4]; M[k] = Object.assign({}, M[k], { part: +v, pv: 2 }); } else if (id === 'div') view.div = +v; else if (id === 'size') { size = +v; putS('size', size); setSize(); } else if (id === 'lang') setLang(v); else { view.style = v; putS('style', v); } render(true); return; }
+    if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (n.getAttribute('aria-pressed') === 'true') return;
+      if (id.startsWith('part') && !n.dataset.sure) { ask(t('askP'), `<b>${n.textContent}</b><br>${t(id === 'part' ? 'askP2' : 'askP3')}`, t('switch'), () => { n.dataset.sure = 1; n.click(); }); return; }
+      if (id === 'part') { B.part = +v; B.pv = 2; put('birth', B); remember(B); K = null; } else if (id === 'partg' || id === 'partb') { const k = id[4]; M[k] = Object.assign({}, M[k], { part: +v, pv: 2 }); } else if (id === 'div') view.div = +v; else if (id === 'size') { size = +v; putS('size', size); setSize(); } else if (id === 'lang') setLang(v); else { view.style = v; putS('style', v); } render(true); return; }
     if ((n = q('[data-day]'))) { const v = +n.dataset.day; view.off = v ? view.off + v : 0; render(true); }
   });
-  app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('h' + g.dataset.h); } if (e.key === 'Escape' && arg() && route() === 'chart') shut(); });
+  app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit, .bd'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(g.dataset.h ? 'h' + g.dataset.h : 'p' + g.dataset.p); } if (e.key === 'Escape' && arg() && route() === 'chart') shut(); });
   window.addEventListener('hashchange', () => { if (!(route() === 'chart' && arg())) opened = false; render(); });
   setLang(lang); setSize(); if (B) { remember(B); if (!V[route()]) history.replaceState(null, '', '#answers'); } render();
 })();

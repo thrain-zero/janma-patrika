@@ -51,6 +51,35 @@ loadT || Looking through more towns… || और शहरों में ख�
 moreT || More places match. Type more letters, or add a comma and the country or state. || और भी जगहें मिलती हैं। कुछ और अक्षर लिखें, या अल्पविराम लगाकर देश या राज्य लिखें। || ଆହୁରି ସ୍ଥାନ ମିଳୁଛି। ଆଉ କିଛି ଅକ୍ଷର ଲେଖନ୍ତୁ, କିମ୍ବା କମା ଦେଇ ଦେଶ ବା ରାଜ୍ୟ ଲେଖନ୍ତୁ।
 nearT || near {0} || {0} के पास || {0} ପାଖରେ
 rough || Rough guide only. The birth time can change these. || यह केवल मोटा अंदाज़ा है। जन्म समय से ये बदल सकते हैं। || ଏହା କେବଳ ମୋଟାମୋଟି ଅନୁମାନ। ଜନ୍ମ ସମୟ ଅନୁସାରେ ଏଗୁଡ଼ିକ ବଦଳିପାରେ।
+dayDiv || The day in parts || दिन के हिस्से || ଦିନର ଭାଗ
+daySk || See which part holds your birth time || देखें कि आपका जन्म समय किस हिस्से में है || ଆପଣଙ୍କ ଜନ୍ମ ସମୟ କେଉଁ ଭାଗରେ ଅଛି ଦେଖନ୍ତୁ
+daySu || See how the birth time would change the answers || देखें कि जन्म समय से उत्तर कैसे बदलेंगे || ଜନ୍ମ ସମୟରେ ଉତ୍ତର କିପରି ବଦଳିବ ଦେଖନ୍ତୁ
+dayK || The sign rising in the east, the Lagna, changes about every two hours. Each part of the day gives a different chart. Yours is marked. || पूर्व में उगती राशि, यानी लग्न, लगभग हर दो घंटे में बदलती है। दिन का हर हिस्सा अलग कुंडली देता है। आपका हिस्सा चिह्नित है। || ପୂର୍ବରେ ଉଦୟ ହେଉଥିବା ରାଶି, ଅର୍ଥାତ୍ ଲଗ୍ନ, ପ୍ରାୟ ପ୍ରତି ଦୁଇ ଘଣ୍ଟାରେ ବଦଳେ। ଦିନର ପ୍ରତ୍ୟେକ ଭାଗ ଅଲଗା କୁଣ୍ଡଳୀ ଦିଏ। ଆପଣଙ୍କ ଭାଗ ଚିହ୍ନିତ ହୋଇଛି।
+dayU || The sign rising in the east, the Lagna, changes about every two hours. Your birth time is not known, so any of these could be yours. If someone remembers roughly when, look at that part. || पूर्व में उगती राशि, यानी लग्न, लगभग हर दो घंटे में बदलती है। जन्म समय पता नहीं है, इसलिए इनमें से कोई भी आपका हो सकता है। किसी को मोटा समय याद हो तो वह हिस्सा देखें। || ପୂର୍ବରେ ଉଦୟ ହେଉଥିବା ରାଶି, ଅର୍ଥାତ୍ ଲଗ୍ନ, ପ୍ରାୟ ପ୍ରତି ଦୁଇ ଘଣ୍ଟାରେ ବଦଳେ। ଜନ୍ମ ସମୟ ଜଣା ନାହିଁ, ତେଣୁ ଏଥିରୁ ଯେକୌଣସିଟି ଆପଣଙ୍କର ହୋଇପାରେ। କାହାର ମୋଟାମୋଟି ସମୟ ମନେ ଥିଲେ ସେହି ଭାଗ ଦେଖନ୍ତୁ।
+rising || {0} rising || लग्न {0} || ଲଗ୍ନ {0}
+yourT || Your time || आपका समय || ଆପଣଙ୍କ ସମୟ
+moonD || The Moon that day || उस दिन का चंद्र || ସେହି ଦିନର ଚନ୍ଦ୍ର
+moonIn || Moon in {0} || चंद्र राशि {0} || ଚନ୍ଦ୍ର ରାଶି {0}
+dayN || * Except for your own part, each is worked out for its middle. Near an edge, a few minutes can change the result. || * आपके अपने हिस्से को छोड़कर हर हिस्सा उसके बीच के समय से निकाला गया है। किनारे के पास कुछ मिनट से नतीजा बदल सकता है। || * ଆପଣଙ୍କ ନିଜ ଭାଗ ଛଡ଼ା ପ୍ରତ୍ୟେକ ଭାଗ ତାହାର ମଝି ସମୟରୁ ଗଣାଯାଇଛି। ଧାର ପାଖରେ କିଛି ମିନିଟ୍‌ରେ ଫଳ ବଦଳିପାରେ।
+sameI || Same moment in India || भारत में वही क्षण || ଭାରତରେ ସେହି ମୁହୂର୍ତ୍ତ
+skyT || The sky at your birth || आपके जन्म का आकाश || ଆପଣଙ୍କ ଜନ୍ମର ଆକାଶ
+skyS || Looking south from {0}, at that exact moment. || ठीक उसी क्षण, {0} से दक्षिण की ओर देखते हुए। || ଠିକ୍ ସେହି ମୁହୂର୍ତ୍ତରେ, {0}ରୁ ଦକ୍ଷିଣ ଦିଗକୁ ଚାହିଁଲେ।
+skyN || Looking north from {0}, at that exact moment. || ठीक उसी क्षण, {0} से उत्तर की ओर देखते हुए। || ଠିକ୍ ସେହି ମୁହୂର୍ତ୍ତରେ, {0}ରୁ ଉତ୍ତର ଦିଗକୁ ଚାହିଁଲେ।
+skyB || Below the horizon: {0}. || क्षितिज के नीचे: {0}। || ଦିଗବଳୟ ତଳେ: {0}।
+skyR || Sun, Moon and planets are placed from their real positions. The background stars are only decoration. Rahu and Ketu are points, not bodies, so they are not drawn. || सूर्य, चंद्र और ग्रह अपनी असली जगह पर बनाए गए हैं। पीछे के तारे केवल सजावट हैं। राहु और केतु पिंड नहीं, बिंदु हैं, इसलिए नहीं बनाए गए। || ସୂର୍ଯ୍ୟ, ଚନ୍ଦ୍ର ଓ ଗ୍ରହମାନେ ନିଜ ପ୍ରକୃତ ସ୍ଥାନରେ ଅଙ୍କା ଯାଇଛନ୍ତି। ପଛର ତାରା କେବଳ ସାଜସଜ୍ଜା। ରାହୁ ଓ କେତୁ ପିଣ୍ଡ ନୁହଁନ୍ତି, ବିନ୍ଦୁ, ତେଣୁ ଅଙ୍କା ଯାଇନାହାନ୍ତି।
+east || East || पूर्व || ପୂର୍ବ
+west || West || पश्चिम || ପଶ୍ଚିମ
+north || North || उत्तर || ଉତ୍ତର
+south || South || दक्षिण || ଦକ୍ଷିଣ
+askP || Switch the chart? || कुंडली बदलें? || କୁଣ୍ଡଳୀ ବଦଳାଇବେ?
+askP2 || The birth star, life periods and better times will change. || जन्म नक्षत्र, दशाएँ और बेहतर समय बदल जाएँगे। || ଜନ୍ମ ନକ୍ଷତ୍ର, ଦଶା ଓ ଭଲ ସମୟ ବଦଳିଯିବ।
+askP3 || The matching score and dates can change. || मिलान के अंक और तारीख़ें बदल सकती हैं। || ମିଳାଣ ଅଙ୍କ ଓ ତାରିଖ ବଦଳିପାରେ।
+askO || Open this chart? || यह कुंडली खोलें? || ଏହି କୁଣ୍ଡଳୀ ଖୋଲିବେ?
+askD || Remove this chart? || यह कुंडली हटाएँ? || ଏହି କୁଣ୍ଡଳୀ ହଟାଇବେ?
+askD2 || You would have to enter it again. || इसे फिर से भरना पड़ेगा। || ଏହାକୁ ପୁଣି ଭରିବାକୁ ପଡ଼ିବ।
+switch || Yes, switch || हाँ, बदलें || ହଁ, ବଦଳାନ୍ତୁ
+open || Yes, open || हाँ, खोलें || ହଁ, ଖୋଲନ୍ତୁ
+keep || No, go back || नहीं, रहने दें || ନାହିଁ, ଥାଉ
 useLL || Enter latitude and longitude instead || इसके बदले अक्षांश और देशांतर भरें || ଏହା ବଦଳରେ ଅକ୍ଷାଂଶ ଓ ଦ୍ରାଘିମା ଦିଅନ୍ତୁ
 useTown || Search for a town instead || इसके बदले शहर खोजें || ଏହା ବଦଳରେ ସହର ଖୋଜନ୍ତୁ
 lat || Latitude, 21.21 || अक्षांश, 21.21 || ଅକ୍ଷାଂଶ, 21.21
