@@ -77,8 +77,8 @@
     }
     if (cur) out.push(cur); return out.filter(w => w.end - w.start >= DAY / 16);
   }
-  function days(from, to, lat, lon, a, b, max) { // a groom, b bride (optional): adds their Moon and star strength
-    const out = []; let d = Math.floor((from + J.IST) / DAY) * DAY - J.IST;
+  function days(from, to, lat, lon, a, b, max, off = J.IST) { // a groom, b bride (optional): adds their Moon and star strength
+    const out = []; let d = Math.floor((from + off) / DAY) * DAY - off;
     for (; d < to && out.length < (max || 1e9); d += DAY) {
       if (season(d + DAY / 2)) continue; const sr = J.sunrise(d + DAY / 2, lat, lon); if (sr === null) continue;
       let W = dayWindows(sr, lat, lon); if (!W.length) continue;

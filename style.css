@@ -120,3 +120,5 @@ b{font-weight:600}
 .foot{margin:8px 0 12px}.chart .r{font-size:.62em;fill:var(--kumkum)}
 
 :lang(hi) #tm .row,:lang(or) #tm .row{flex-wrap:wrap}:lang(hi) #ap,:lang(or) #ap{flex:1 0 100%}
+
+.zl{margin:12px 0 0;font-size:.9rem}

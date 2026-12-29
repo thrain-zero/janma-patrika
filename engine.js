@@ -101,13 +101,13 @@
     const r = A.SearchRiseSet(A.Body.Sun, o, +1, toTime(ms), -1.5);
     return r ? r.date.getTime() : null;
   }
-  function panchang(ms, lat, lon) {
+  function panchang(ms, lat, lon, off) {
     const s = lonAt('Su', ms), m = lonAt('Mo', ms), el = n360(m - s);
     const k = Math.floor(el / 6); // 0..59
     const kar = k === 0 ? 10 : k >= 57 ? k - 50 : (k - 1) % 7; // 0-6 movable, 7 Shakuni 8 Chatushpada 9 Naga 10 Kimstughna
     const sr = sunrise(ms, lat, lon);
     const ref = sr === null ? ms : sr;
-    return { tithi: Math.floor(el / 12), nak: nakOf(m), yoga: Math.floor(n360(s + m) / (360 / 27)) % 27, karana: kar, vara: new Date(ref + IST).getUTCDay(), sunrise: sr, elong: el };
+    return { tithi: Math.floor(el / 12), nak: nakOf(m), yoga: Math.floor(n360(s + m) / (360 / 27)) % 27, karana: kar, vara: new Date(ref + (off === undefined ? IST : off)).getUTCDay(), sunrise: sr, elong: el };
   }
 
   const YR = 365.25 * DAY, ORDER = NAK_LORD;
@@ -187,7 +187,7 @@
     c.inHouse = h => PL.filter(p => pl[p].house === h);
     c.aspecting = h => PL.filter(p => aspectsHouse(p).some(a => mod(pl[p].house + a - 2, 12) + 1 === h));
     c.av = o.timeKnown ? ashtakavarga(signs, ref) : null;
-    c.panchang = o.fixed ? null : panchang(o.ms, o.lat, o.lon);
+    c.panchang = o.fixed ? null : panchang(o.ms, o.lat, o.lon, o.off);
     c.dasha = vimshottari(pl.Mo.lon, o.ms);
     c.yogas = yogas(c); c.areas = []; for (let h = 1; h <= 12; h++) c.areas.push(judge(c, h));
     return c;
@@ -315,10 +315,10 @@
     const nk = nakOf(lonAt('Mo', ms)).i, tara = mod(nk - c.pl.Mo.nak.i, 9);
     return { list, nak: nk, tara };
   }
-  function moonDay(y, mo, d) { // nakshatra changes across an IST civil day
-    const a = Date.UTC(y, mo - 1, d) - IST, b = a + DAY, out = [a]; let i = nakOf(lonAt('Mo', a)).i;
+  function moonDay(a, b) { // nakshatra changes across a civil day
+    const out = [a]; let i = nakOf(lonAt('Mo', a)).i;
     for (let t = a; t < b; t += 3600000) {
-      const u = t + 3600000, j = nakOf(lonAt('Mo', u)).i;
+      const u = Math.min(b, t + 3600000), j = nakOf(lonAt('Mo', u)).i;
       if (j !== i) { let lo = t, hi = u; while (hi - lo > 20000) { const m = (lo + hi) / 2; nakOf(lonAt('Mo', m)).i === i ? lo = m : hi = m; } out.push(hi); i = j; }
     }
     out.push(b); return out;

@@ -33,15 +33,29 @@
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + a[a.length - 1];
   const HT = h => t('h' + h);
 
+  /* ---------- clocks: births in India use IST; elsewhere the birthplace's own clock, past changes included ---------- */
+  const OLDZ = { 'America/Ciudad_Juarez': 'America/Ojinaga', 'Asia/Qostanay': 'Asia/Almaty', 'America/Punta_Arenas': 'America/Santiago', 'America/Coyhaique': 'America/Santiago', 'Asia/Atyrau': 'Asia/Aqtobe', 'Asia/Barnaul': 'Asia/Novosibirsk', 'Asia/Tomsk': 'Asia/Novosibirsk', 'Asia/Famagusta': 'Asia/Nicosia', 'Europe/Saratov': 'Europe/Samara', 'Pacific/Bougainville': 'Pacific/Guadalcanal' }, DTF = {};
+  const dtf = z => { const mk = x => new Intl.DateTimeFormat('en-US', { timeZone: x, hour12: false, era: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); if (!DTF[z]) { try { DTF[z] = mk(z); } catch (e) { DTF[z] = mk(OLDZ[z]); } } return DTF[z]; };
+  function offAt(z, ms) { // clock minus UTC at an instant; no zone means India
+    if (!z) return J.IST; const o = {}, s = Math.floor(ms / 1000) * 1000; dtf(z).formatToParts(new Date(s)).forEach(p => { o[p.type] = p.value; });
+    return Date.UTC(+o.year, o.month - 1, +o.day, o.hour % 24, +o.minute, +o.second) - s;
+  }
+  function toUTC(z, w) { // w is the wall clock written as if it were UTC
+    const a = offAt(z, w - J.DAY), b = offAt(z, w + J.DAY), ok = [...new Set([a, b])].map(o => w - o).filter(u => offAt(z, u) === w - u).sort((p, q) => p - q);
+    return ok.length ? { ms: ok[0], flag: ok.length > 1 ? 'nTwice' : '' } : { ms: w - a, flag: 'nGap' };
+  }
+  const utcName = o => { const m = Math.round(Math.abs(o) / 60000); return 'UTC' + (o < 0 ? '\u2212' : '+') + Math.floor(m / 60) + (m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''); };
+  const HERE = (() => { try { const z = Intl.DateTimeFormat().resolvedOptions().timeZone; return !z || /Kolkata|Calcutta/.test(z) ? undefined : (offAt(z, Date.now()), z); } catch (e) { return undefined; } })();
+
   /* ---------- dates ---------- */
-  const ist = ms => new Date(ms + J.IST);
+  const ist = (ms, z = HERE) => new Date(ms + offAt(z, ms)); // the viewer's own date unless a place is given
   const shortM = i => X ? X.MON[i] : MON[i].slice(0, 3);
-  const fd = ms => { const d = ist(ms); return d.getUTCDate() + ' ' + shortM(d.getUTCMonth()) + ' ' + d.getUTCFullYear(); };
+  const fd = (ms, z) => { const d = ist(ms, z); return d.getUTCDate() + ' ' + shortM(d.getUTCMonth()) + ' ' + d.getUTCFullYear(); };
   const fm = ms => { const d = ist(ms); return shortM(d.getUTCMonth()) + ' ' + d.getUTCFullYear(); };
   // Hindi and Odia say the part of the day instead of am / pm
   const DP = { hi: ['रात', 'सुबह', 'दोपहर', 'शाम'], or: ['ରାତି', 'ସକାଳ', 'ଦିନ', 'ସନ୍ଧ୍ୟା'] };
   const clock = (h, rest) => X ? DP[lang][h < 4 || h >= 20 ? 0 : h < 12 ? 1 : h < 16 ? 2 : 3] + '\u00A0' + (h % 12 || 12) + rest : (h % 12 || 12) + rest + '\u00A0' + (h < 12 ? 'am' : 'pm');
-  const ft = ms => { const d = ist(ms), h = d.getUTCHours(); return clock(h, ':' + String(d.getUTCMinutes()).padStart(2, '0')); };
+  const ft = (ms, z) => { const d = new Date(ms + offAt(z, ms)), h = d.getUTCHours(); return clock(h, ':' + String(d.getUTCMinutes()).padStart(2, '0')); };
   const span = (a, b) => t('to', a, b);
   const dms = x => { const m = Math.floor(x * 60 + 1e-6); return Math.floor(m / 60) + '\u00B0' + String(m % 60).padStart(2, '0') + "'"; };
 
@@ -51,13 +65,14 @@
   const remember = b => put('people', [b].concat(people().filter(x => !same(x, b))).slice(0, 12));
   let size = +(getS('size') || 0);
   const setSize = () => { document.documentElement.style.fontSize = [20, 23, 26][size] + 'px'; };
-  const when = b => b.unk ? t('unkT') : clock((b.h % 12) + (b.ap === 'pm' ? 12 : 0), ':' + String(b.mi).padStart(2, '0') + (b.s !== '' ? ':' + String(b.s).padStart(2, '0') : '')) + (X ? '' : '\u00A0IST');
+  const when = b => b.unk ? t('unkT') : clock((b.h % 12) + (b.ap === 'pm' ? 12 : 0), ':' + String(b.mi).padStart(2, '0') + (b.s !== '' ? ':' + String(b.s).padStart(2, '0') : '')) + (b.place.tz ? ' (' + utcName(offAt(b.place.tz, msOf(b))) + ')' : X ? '' : '\u00A0IST');
   const bdate = b => b.d + ' ' + mon(b.m - 1) + ' ' + b.y;
   let B = get('birth', null), K = null, sade = null, split = null, F = null, adding = null, pos = {}, last = null, lastY = 0, intro = getS('intro') === '1' ? 0 : 1;
   let view = { div: 1, style: getS('style') || 'East', off: 0 }, M = {}; try { localStorage.removeItem('jp.' + 'match'); } catch (e) { }
 
   /* ---------- places ---------- */
-  const PLC = PLACES.split('\n').map(l => { const a = l.split('|'); return { n: a[0], r: a[1], lat: +a[2], lon: +a[3], al: a[4] ? a[4].split(',') : [], k: a[0].toLowerCase() }; });
+  const ZN = ZONES.split(' '), WR = WREG.split('\n').map(r => r.split('|')); WR.forEach(r => { REGION[r[0]] = { hi: r[1], or: r[2] }; });
+  const PLC = PLACES.split('\n').map(l => { const a = l.split('|'); return { n: a[0], r: a[5] ? WR[a[1]][0] : a[1], z: a[5] ? ZN[a[5]] : undefined, lat: +a[2], lon: +a[3], al: a[4] ? a[4].split(',') : [], k: a[0].toLowerCase() }; });
   const PMAP = {}; PLC.forEach(p => { const k = p.lat + ',' + p.lon; if (!PMAP[k]) PMAP[k] = p; });
   const region = r => X && REGION[r] ? REGION[r][lang] : r;
   const native = p => X ? p.al.find(a => (lang === 'hi' ? /[\u0900-\u097f]/ : /[\u0b00-\u0b7f]/).test(a)) : null;
@@ -65,9 +80,13 @@
     const p = PMAP[pl.lat + ',' + pl.lon]; if (!p) return pl.t; const typed = pl.t.split(', ')[0];
     return (native(p) || (/^[\x20-\x7e]+$/.test(typed) ? typed : p.n)) + ', ' + region(p.r);
   }
+  const LET = { 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i', 'ə': 'a', 'þ': 'th', 'ð': 'd', '’': '', "'": '' };
+  const plain = q => q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[łøđßæœıəþð’']/g, c => LET[c]);
+  const mk = (p, m) => { const o = { t: (m || p.n) + ', ' + p.r, lat: p.lat, lon: p.lon }; if (p.z) o.tz = p.z; return o; };
+  function nearest(la, lo) { const k = Math.cos(la * Math.PI / 180); let b = null, bd = 1e9; for (const p of PLC) { const dx = (Math.abs(p.lon - lo + 540) % 360 - 180) * k, dy = p.lat - la, q = dx * dx + dy * dy; if (q < bd) { bd = q; b = p; } } return b; }
   function findPlace(q) {
-    q = q.trim().toLowerCase().split(',')[0]; if (q.length < 2) return []; const a = [], b = [], c = [], d = [];
-    for (const p of PLC) { if (p.k === q) a.push([p]); else if (p.k.startsWith(q)) c.push([p]); else { const m = p.al.find(x => x.toLowerCase().startsWith(q)); if (m) (m.toLowerCase() === q ? b : d).push([p, m]); } }
+    const Q = plain(q).split(','), rq = (Q[1] || '').trim(); q = Q[0].trim(); if (q.length < 2) return []; const a = [], b = [], c = [], d = [];
+    for (const p of PLC) { if (rq && !p.r.toLowerCase().split(', ').some(x => x.startsWith(rq)) && !region(p.r).startsWith(rq)) continue; if (p.k === q) a.push([p]); else if (p.k.startsWith(q)) c.push([p]); else { const m = p.al.find(x => x.toLowerCase().startsWith(q)); if (m) (m.toLowerCase() === q ? b : d).push([p, m]); } }
     return a.concat(b, c, d).slice(0, 12);
   }
 
@@ -91,25 +110,33 @@
       <fieldset><legend>${t('dob')}</legend><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="d" aria-label="${t('day')}" placeholder="${t('day')}" value="${esc(F.d)}"><select id="m" aria-label="${t('month')}" style="flex:1.8 1 0">${opt([['', t('month')]].concat(MON.map((x, i) => [i + 1, mon(i)])), F.m)}</select><input type="text" inputmode="numeric" maxlength="4" id="y" aria-label="${t('year')}" placeholder="${t('year')}" value="${esc(F.y)}" style="flex:1.2 1 0"></div></fieldset>
       <fieldset><legend>${t('pob')}</legend><input type="text" id="pl" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="${t('pob')}" placeholder="${t('town')}" value="${F.place ? esc(pname(F.place)) : ''}"><ul class="sug" id="sug" hidden></ul>
         <button type="button" class="link" id="co">${t('useLL')}</button><div class="row" id="cor" hidden><input type="text" id="la" aria-label="${t('lat')}" placeholder="${t('lat')}"><input type="text" id="lo" aria-label="${t('lon')}" placeholder="${t('lon')}"></div></fieldset>
-      <fieldset style="margin-top:12px"><legend>${t('tob')}</legend><div id="tm"><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="h" aria-label="${t('hour')}" placeholder="${t('hour')}" value="${esc(F.h)}"><input type="text" inputmode="numeric" maxlength="2" id="mi" aria-label="${t('min')}" placeholder="${t('min')}" value="${esc(F.mi)}"><input type="text" inputmode="numeric" maxlength="2" id="s" aria-label="${t('sec')}" placeholder="${t('sec')}" value="${esc(F.s)}"><select id="ap" aria-label="${t('amL')} / ${t('pmL')}">${opt([['am', t('amL')], ['pm', t('pmL')]], F.ap)}</select></div><small>${t('tHint')}</small></div>
+      <fieldset style="margin-top:12px"><legend>${t('tob')}</legend><div id="tm"><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="h" aria-label="${t('hour')}" placeholder="${t('hour')}" value="${esc(F.h)}"><input type="text" inputmode="numeric" maxlength="2" id="mi" aria-label="${t('min')}" placeholder="${t('min')}" value="${esc(F.mi)}"><input type="text" inputmode="numeric" maxlength="2" id="s" aria-label="${t('sec')}" placeholder="${t('sec')}" value="${esc(F.s)}"><select id="ap" aria-label="${t('amL')} / ${t('pmL')}">${opt([['am', t('amL')], ['pm', t('pmL')]], F.ap)}</select></div><small>${t('tHint')}</small></div><p id="zl" class="zl" aria-live="polite" hidden></p>
         <label class="chk"><input type="checkbox" id="unk"${F.unk ? ' checked' : ''}> ${t('noTime')}</label></fieldset>
       <div id="err" class="err" role="alert" hidden></div><button class="cta" type="submit">${t(adding ? 'addP' : 'make')}</button></form>${adding ? '' : `<p style="margin-top:18px"><small>${t('offline')}</small></p>`}</main></div>`;
     const $ = id => document.getElementById(id), sug = $('sug'), unk = () => { $('tm').hidden = $('unk').checked; }; $('unk').onchange = unk; unk();
+    const llOf = () => { const la = parseFloat($('la').value), lo = parseFloat($('lo').value); if (!(Math.abs(la) <= 89 && Math.abs(lo) <= 180)) return null; const o = { t: la.toFixed(2) + ', ' + lo.toFixed(2), lat: la, lon: lo }, n = nearest(la, lo); if (n.z) o.tz = n.z; o.n = n; return o; };
+    function zone() { // says which clock the birth time is read in
+      const el = $('zl'), pl = $('cor').hidden ? F.place : llOf(), un = $('unk').checked, v = id => +$(id).value; el.hidden = !pl || un; if (el.hidden) return;
+      const nm = pl.n ? pname(mk(pl.n)) : pname(pl); let s = pl.tz ? t('zAt', esc(nm)) : t('zIn');
+      if (pl.tz && v('y') >= 1900 && v('m') && v('d')) { const h = v('h') ? v('h') % 12 + ($('ap').value === 'pm' ? 12 : 0) : 12, r = toUTC(pl.tz, Date.UTC(v('y'), v('m') - 1, v('d'), h, v('mi'))); s += ' ' + t('zOff', utcName(offAt(pl.tz, r.ms))) + (r.flag ? ' ' + t(r.flag) : ''); }
+      el.innerHTML = s;
+    }
+    $('unk').addEventListener('change', zone); zone();
     $('pl').oninput = () => {
       F.place = null; const r = findPlace($('pl').value); sug.hidden = $('pl').value.trim().length < 2;
       sug.innerHTML = r.map(([p, m], i) => `<li><button type="button" data-i="${i}">${esc(native(p) || p.n)}${(x => x && x !== (native(p) || p.n) ? ' (' + esc(x) + ')' : '')(m || (native(p) ? p.n : ''))}<small>${esc(region(p.r))}, ${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</small></button></li>`).join('') || `<li style="padding:10px 12px">${t('noTown')}</li>`;
-      sug.onclick = e => { const b = e.target.closest('button'); if (!b) return; const [p, m] = r[+b.dataset.i]; F.place = { t: (m || p.n) + ', ' + p.r, lat: p.lat, lon: p.lon }; $('pl').value = pname(F.place); sug.hidden = true; };
+      sug.onclick = e => { const b = e.target.closest('button'); if (!b) return; const [p, m] = r[+b.dataset.i]; F.place = mk(p, m); $('pl').value = pname(F.place); sug.hidden = true; zone(); };
     };
-    $('co').onclick = () => { const o = $('cor'); o.hidden = !o.hidden; $('pl').hidden = !o.hidden; sug.hidden = true; $('co').textContent = t(o.hidden ? 'useLL' : 'useTown'); };
-    $('f').oninput = () => { $('err').hidden = true; };
+    $('co').onclick = () => { const o = $('cor'); o.hidden = !o.hidden; $('pl').hidden = !o.hidden; sug.hidden = true; $('co').textContent = t(o.hidden ? 'useLL' : 'useTown'); zone(); };
+    $('f').oninput = () => { $('err').hidden = true; zone(); };
     $('f').onsubmit = e => {
       e.preventDefault(); const fail = k => { $('err').textContent = t(k); $('err').hidden = false; $('err').scrollIntoView({ block: 'center' }); }, int = id => /^\d+$/.test($(id).value.trim()) ? +$(id).value : NaN;
       const d = int('d'), m = +$('m').value, y = int('y'), T = new Date(Date.UTC(y, m - 1, d));
       if (!m || !(y >= 1900 && y <= ist(Date.now()).getUTCFullYear()) || T.getUTCDate() !== d || T.getUTCMonth() !== m - 1) return fail('eDate');
       let pl = F.place;
-      if (!$('cor').hidden) { const la = parseFloat($('la').value), lo = parseFloat($('lo').value); if (!(Math.abs(la) <= 66 && Math.abs(lo) <= 180)) return fail('eLL'); pl = { t: la.toFixed(2) + ', ' + lo.toFixed(2), lat: la, lon: lo }; }
-      if (!pl) { const r = findPlace($('pl').value)[0]; if (r && (r[1] || r[0].n).toLowerCase() === $('pl').value.trim().toLowerCase()) pl = { t: (r[1] || r[0].n) + ', ' + r[0].r, lat: r[0].lat, lon: r[0].lon }; }
-      if (!pl || Math.abs(pl.lat) > 66) return fail(pl ? 'eLL' : 'ePlace');
+      if (!$('cor').hidden) { pl = llOf(); if (!pl) return fail('eLL'); delete pl.n; }
+      if (!pl) { const q = plain($('pl').value).trim(), R = findPlace(q).filter(r => plain(r[1] || r[0].n) === q); if (R.length && (R.length === 1 || !R[0][0].z)) pl = mk(...R[0]); } // the same name in several countries must be chosen from the list
+      if (!pl) return fail('ePlace');
       const un = $('unk').checked, h = int('h'), mi = int('mi'), s = $('s').value.trim() === '' ? 0 : int('s');
       if (!un && !(h >= 1 && h <= 12 && mi >= 0 && mi <= 59 && s >= 0 && s <= 59)) return fail('eTime');
       const b = { d, m, y, h: un ? '' : h, mi: un ? '' : mi, s: un || $('s').value.trim() === '' ? '' : s, ap: $('ap').value, unk: un, place: pl };
@@ -123,11 +150,12 @@
     B = b; put('birth', B); K = null; view.div = 1; view.off = 0; pos = {}; go('answers');
   }
   const go = h => { if (location.hash === '#' + h) render(); else location.hash = '#' + h; };
-  function msOf(b) { const h = b.unk ? 12 : (b.h % 12) + (b.ap === 'pm' ? 12 : 0); return Date.UTC(b.y, b.m - 1, b.d, h, b.unk ? 0 : b.mi, b.unk ? 0 : (b.s || 0)) - J.IST; }
+  const msOf = b => born(b).ms;
+  function born(b) { const h = b.unk ? 12 : (b.h % 12) + (b.ap === 'pm' ? 12 : 0); const w = Date.UTC(b.y, b.m - 1, b.d, h, b.unk ? 0 : b.mi, b.unk ? 0 : (b.s || 0)); return b.place.tz ? toUTC(b.place.tz, w) : { ms: w - J.IST, flag: '' }; }
   function build(b) {
     let ms = msOf(b), sp = null;
-    if (b.unk) { const e = J.moonDay(b.y, b.m, b.d); if (e.length > 2) { const i = Math.min(b.part || 0, e.length - 2); sp = { e, i }; ms = (e[i] + e[i + 1]) / 2; } }
-    return { c: J.chart({ ms, lat: b.place.lat, lon: b.place.lon, timeKnown: !b.unk }), sp };
+    if (b.unk) { const z = b.place.tz, w = Date.UTC(b.y, b.m - 1, b.d), e = J.moonDay(toUTC(z, w).ms, toUTC(z, w + J.DAY).ms); if (e.length > 2) { const i = Math.min(b.part || 0, e.length - 2); sp = { e, i }; ms = (e[i] + e[i + 1]) / 2; } }
+    return { c: J.chart({ ms, lat: b.place.lat, lon: b.place.lon, timeKnown: !b.unk, off: offAt(b.place.tz, ms) }), sp };
   }
   function make() { if (K) return; const r = build(B); K = r.c; split = r.sp; sade = null; }
 
@@ -147,8 +175,8 @@
   const fold = (title, sub, v, body) => `<details><summary><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</summary><div class="in">${body}</div></details>`;
   const note = s => `<div class="note"><p>${s}</p></div>`;
   function splitNote() {
-    if (!split) return ''; const { e, i } = split, L = [];
-    for (let k = 0; k < e.length - 1; k++) L.push([k, k === 0 ? t('before', ft(e[1])) : k === e.length - 2 ? t('after', ft(e[k])) : span(ft(e[k]), ft(e[k + 1]))]);
+    if (!split) return ''; const z = B.place.tz, { e, i } = split, L = [];
+    for (let k = 0; k < e.length - 1; k++) L.push([k, k === 0 ? t('before', ft(e[1], z)) : k === e.length - 2 ? t('after', ft(e[k], z)) : span(ft(e[k], z), ft(e[k + 1], z))]);
     return `<div class="note"><p>${t('split')}</p>${seg('part', L, i)}</div>`;
   }
   // Statements that depend on the chart are settled here, never left as "it depends".
@@ -237,12 +265,13 @@
       <h2>${t('planets')}</h2><div class="list">${ALL.map(p => row('#chart/p' + p, PN(p), PI(p, 0), p === 'Ra' || p === 'Ke' ? null : LV(level(p)))).join('')}</div>
       <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0] + (YN[y.id] ? STAR : ''), '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'care' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${yNote(y, g[2])}</small>`); }).join('')}
       <h2>${t('details')}</h2>${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
-      ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), X ? dayN(W) : C.VARA[W])}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
+      ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), X ? dayN(W) : C.VARA[W])}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise, B.place.tz)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
       <h2>${t('style')}</h2><p><small>${t('styleN')}</small></p>${seg('style', ['East', 'North', 'South'].map(s => [s, t(s)]), view.style)}</main>`;
   }
   function edges() { // honest about births that sit on a boundary
     const near = (l, w) => { const x = l % w; return Math.min(x, w - x); }, o = [];
     if (K.lagLon !== null && near(K.lagLon, 30) < 0.75) o.push('nEdgeL'); if (K.lagLon !== null && near(K.pl.Mo.lon, 360 / 27) < 0.05) o.push('nEdgeM');
+    if (!B.unk && born(B).flag) o.push(born(B).flag); if (B.place.tz && B.y < 1970) o.push('nOldZ'); if (Math.abs(B.place.lat) > 66) o.push('nPolar');
     return o.map(k => note(t(k))).join('');
   }
   const inDiv = (p, dv) => dv === 9 ? K.pl[p].d9 : dv === 10 ? K.pl[p].d10 : K.pl[p].sign;
@@ -318,7 +347,7 @@
   const KS = ['vashya', 'yoni', 'gana'];
   // days on the published 2027 list used for comparison (March was not available)
   const PUB = { 1: [15, 18, 19, 20, 24, 26, 27, 30, 31], 2: [2, 3, 9, 10, 11, 14, 15, 21, 22, 25, 26, 27, 28], 4: [18, 19, 21, 23, 24, 25, 26, 27, 28], 5: [4, 7, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 30, 31], 6: [1, 5, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20, 21, 26, 27, 28], 7: [7, 8, 9, 11, 12], 8: [], 9: [], 10: [], 11: [10, 11, 15, 16, 20, 21, 23, 24, 25, 26, 29], 12: [2, 7, 9, 12, 13, 14] };
-  function unlisted(ms) { const d = ist(ms), m = d.getUTCMonth() + 1; return d.getUTCFullYear() === 2027 && !!PUB[m] && !PUB[m].includes(d.getUTCDate()); }
+  function unlisted(ms, z) { const d = new Date(ms + offAt(z, ms)), m = d.getUTCMonth() + 1; return d.getUTCFullYear() === 2027 && !!PUB[m] && !PUB[m].includes(d.getUTCDate()); }
   let job = 0, cache = {};
   function joined(L) { // one entry per clean stretch, even when it runs past a sunrise
     const out = []; for (const x of L) { const p = out[out.length - 1]; if (p && x.day === p.day) continue; if (p && p.w.n === x.w.n && p.w.sign === x.w.sign && Math.abs(x.w.start - p.w.end) < J.DAY / 36) { p.w = Object.assign({}, p.w, { end: x.w.end }); p.lagnas = p.lagnas.concat(x.lagnas); p.v = Math.max(p.v, x.v); p.day = x.day; } else out.push(Object.assign({}, x)); }
@@ -327,11 +356,11 @@
   function findDates() { // worked out in slices so the screen never freezes
     const id = ++job, now = Date.now(), G = build(M.g).c, W = build(M.b).c, from = Math.max(now, age(M.g, 21), age(M.b, 18)), pl = M.b.place, key = JSON.stringify([M.g, M.b, Math.floor(now / J.DAY)]);
     const show = L => {
-      const box = document.getElementById('dates'); if (!box) return; const end = (s, e) => ft(e) + (Math.floor((e + J.IST) / J.DAY) > Math.floor((s + J.IST) / J.DAY) ? ` (${t('nextDay')})` : '');
-      box.innerHTML = L.length ? `<p>${t('mDateT', esc(pname(pl)))}</p><ul class="mdates">${L.map(x => { const wd = ist(x.w.start).getUTCDay(), best = !unlisted(x.w.start) && x.v >= 1 && x.lagnas.length && [1, 3, 4, 5].includes(wd); return `<li><b>${dayN(wd)}, ${fd(x.w.start)}${unlisted(x.w.start) ? STAR : ''}</b>${best ? `<span class="v good">${t('mBest')}</span>` : ''}<span>${span(ft(x.w.start), end(x.w.start, x.w.end))}, ${N(x.w.n)}</span>${x.lagnas.length ? `<small>${t('mLagna', S(x.lagnas[0].g), span(ft(x.lagnas[0].start), ft(x.lagnas[0].end)))}</small>` : ''}${unlisted(x.w.start) ? `<small>${t('nDate')}</small>` : ''}</li>`; }).join('')}</ul><p><small>${t('mPriest')} ${t('nDateC')}</small></p>` : `<p>${t('mNoD')}</p>`;
+      const box = document.getElementById('dates'); if (!box) return; const z = pl.tz, end = (s, e) => ft(e, z) + (Math.floor((e + offAt(z, e)) / J.DAY) > Math.floor((s + offAt(z, s)) / J.DAY) ? ` (${t('nextDay')})` : '');
+      box.innerHTML = L.length ? `<p>${t('mDateT', esc(pname(pl)))}</p><ul class="mdates">${L.map(x => { const wd = new Date(x.w.start + offAt(z, x.w.start)).getUTCDay(), best = !unlisted(x.w.start, z) && x.v >= 1 && x.lagnas.length && [1, 3, 4, 5].includes(wd); return `<li><b>${dayN(wd)}, ${fd(x.w.start, z)}${unlisted(x.w.start, z) ? STAR : ''}</b>${best ? `<span class="v good">${t('mBest')}</span>` : ''}<span>${span(ft(x.w.start, z), end(x.w.start, x.w.end))}, ${N(x.w.n)}</span>${x.lagnas.length ? `<small>${t('mLagna', S(x.lagnas[0].g), span(ft(x.lagnas[0].start, z), ft(x.lagnas[0].end, z)))}</small>` : ''}${unlisted(x.w.start, z) ? `<small>${t('nDate')}</small>` : ''}</li>`; }).join('')}</ul><p><small>${t('mPriest')} ${t('nDateC')}</small></p>` : `<p>${t('mNoD')}</p>`;
     };
     if (cache.key === key) { show(cache.L); return; } const L = []; let d = from;
-    const step = () => { if (id !== job || route() !== 'result') return; L.push(...MT.days(d, Math.min(d + 30 * J.DAY, from + 1096 * J.DAY), pl.lat, pl.lon, G, W)); d += 30 * J.DAY; if (joined(L).length < 13 && d < from + 1096 * J.DAY) setTimeout(step, 0); else { cache = { key, L: joined(L).slice(0, 12) }; show(cache.L); } };
+    const step = () => { if (id !== job || route() !== 'result') return; L.push(...MT.days(d, Math.min(d + 30 * J.DAY, from + 1096 * J.DAY), pl.lat, pl.lon, G, W, 0, offAt(pl.tz, from))); d += 30 * J.DAY; if (joined(L).length < 13 && d < from + 1096 * J.DAY) setTimeout(step, 0); else { cache = { key, L: joined(L).slice(0, 12) }; show(cache.L); } };
     setTimeout(step, 30);
   }
 
