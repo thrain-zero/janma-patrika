@@ -4,7 +4,7 @@ A Vedic (Jyotish) birth chart and reading in English, Odia and Hindi: chart, pla
 
 **This was made completely using AI, with astrology information found on the internet. It is not based on any scientific fact or evidence. Treat it only as leisure and fun, and do not use it to make decisions about health, money, marriage or anything important.**
 
-Births anywhere in the world are supported. The birth time is read in the birthplace's own clock, with past daylight-saving changes included.
+Births anywhere in the world are supported: about 235,000 cities, towns and villages, or any latitude and longitude. The birth time is read in the birthplace's own clock, with past daylight-saving changes included.
 
 It is a static site. Everything is calculated in the browser, and birth details are kept only in that browser.
 

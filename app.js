@@ -72,22 +72,34 @@
 
   /* ---------- places ---------- */
   const ZN = ZONES.split(' '), WR = WREG.split('\n').map(r => r.split('|')); WR.forEach(r => { REGION[r[0]] = { hi: r[1], or: r[2] }; });
-  const PLC = PLACES.split('\n').map(l => { const a = l.split('|'); return { n: a[0], r: a[5] ? WR[a[1]][0] : a[1], z: a[5] ? ZN[a[5]] : undefined, lat: +a[2], lon: +a[3], al: a[4] ? a[4].split(',') : [], k: a[0].toLowerCase() }; });
+  const PLC = PLACES.split('\n').map(l => { const a = l.split('|'); return { n: a[0], r: a[5] ? WR[a[1]][0] : a[1], z: a[5] ? ZN[a[5]] : undefined, lat: +a[2], lon: +a[3], al: a[4] ? a[4].split(',') : [], k: a[0].toLowerCase().replace(/'/g, '') }; });
   const PMAP = {}; PLC.forEach(p => { const k = p.lat + ',' + p.lon; if (!PMAP[k]) PMAP[k] = p; });
   const region = r => X && REGION[r] ? REGION[r][lang] : r;
   const native = p => X ? p.al.find(a => (lang === 'hi' ? /[\u0900-\u097f]/ : /[\u0b00-\u0b7f]/).test(a)) : null;
   function pname(pl) { // the birthplace in the language on screen, whatever it was typed in
-    const p = PMAP[pl.lat + ',' + pl.lon]; if (!p) return pl.t; const typed = pl.t.split(', ')[0];
+    const p = pl.sm ? null : PMAP[pl.lat + ',' + pl.lon], cut = pl.t.indexOf(', '), typed = pl.t.split(', ')[0]; if (!p) return cut < 0 ? pl.t : typed + ', ' + region(pl.t.slice(cut + 2));
     return (native(p) || (/^[\x20-\x7e]+$/.test(typed) ? typed : p.n)) + ', ' + region(p.r);
   }
   const LET = { 'ł': 'l', 'ø': 'o', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i', 'ə': 'a', 'þ': 'th', 'ð': 'd', '’': '', "'": '' };
   const plain = q => q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[łøđßæœıəþð’']/g, c => LET[c]);
-  const mk = (p, m) => { const o = { t: (m || p.n) + ', ' + p.r, lat: p.lat, lon: p.lon }; if (p.z) o.tz = p.z; return o; };
-  function nearest(la, lo) { const k = Math.cos(la * Math.PI / 180); let b = null, bd = 1e9; for (const p of PLC) { const dx = (Math.abs(p.lon - lo + 540) % 360 - 180) * k, dy = p.lat - la, q = dx * dx + dy * dy; if (q < bd) { bd = q; b = p; } } return b; }
+  const mk = (p, m) => { const o = { t: (m || p.n) + ', ' + p.r, lat: p.lat, lon: p.lon }; if (p.z) o.tz = p.z; if (p.sm) o.sm = 1; return o; };
+  function nearest(la, lo, not) { const k = Math.cos(la * Math.PI / 180); let b = null, bd = 1e9; for (const p of PLC) { if (not && (p === not || p.n === not.n)) continue; const dx = (Math.abs(p.lon - lo + 540) % 360 - 180) * k, dy = p.lat - la, q = dx * dx + dy * dy; if (q < bd) { bd = q; b = p; } } return b; }
+  // the smaller towns of the world are a second, larger list, fetched only when a birthplace is being typed
+  let more = 0, SN = [], SL = [], SP = []; // 0 not asked, 1 loading, 2 finished
+  function loadMore(then) {
+    if (more) return; more = 1; const tag = document.querySelector('script[src^="places.js"]'), el = document.createElement('script');
+    el.src = 'places-all.js' + (tag ? tag.getAttribute('src').slice(9) : '');
+    el.onload = () => { SN = window.PLACES2.split('\n'); SL = window.PLACES2.toLowerCase().replace(/'/g, '').split('\n'); SP = window.PAIRS.split(' ').map(x => x.split(',')); window.PLACES2 = null; more = 2; then(); };
+    el.onerror = () => { more = 2; then(); }; document.head.appendChild(el);
+  }
+  const small = i => { const a = SN[i].split('|'), g = SP[a[3]]; return { n: a[0], r: WR[g[0]][0], z: ZN[g[1]], lat: +a[1], lon: +a[2], al: [], sm: 1 }; };
+  const MAXP = 40;
   function findPlace(q) {
-    const Q = plain(q).split(','), rq = (Q[1] || '').trim(); q = Q[0].trim(); if (q.length < 2) return []; const a = [], b = [], c = [], d = [];
-    for (const p of PLC) { if (rq && !p.r.toLowerCase().split(', ').some(x => x.startsWith(rq)) && !region(p.r).startsWith(rq)) continue; if (p.k === q) a.push([p]); else if (p.k.startsWith(q)) c.push([p]); else { const m = p.al.find(x => x.toLowerCase().startsWith(q)); if (m) (m.toLowerCase() === q ? b : d).push([p, m]); } }
-    return a.concat(b, c, d).slice(0, 12);
+    const Q = plain(q).split(','), rq = (Q[1] || '').trim(); q = Q[0].trim(); if (q.length < 2) return []; const a = [], b = [], c = [], d = [], e = [], f = [];
+    const okR = {}, inR = x => !rq || (x in okR ? okR[x] : (okR[x] = x.toLowerCase().split(', ').some(y => y.startsWith(rq)) || region(x).split(', ').some(y => y.startsWith(rq))));
+    for (const p of PLC) { if (!inR(p.r)) continue; if (p.k === q) a.push([p]); else if (p.k.startsWith(q)) c.push([p]); else { const m = p.al.find(x => x.toLowerCase().startsWith(q)); if (m) (m.toLowerCase() === q ? b : d).push([p, m]); } }
+    for (let i = 0; i < SL.length; i++) if (SL[i].startsWith(q)) { const ex = SL[i][q.length] === '|', to = ex ? e : f; if (to.length < MAXP + 1) { const p = small(i); if (inR(p.r)) to.push([p]); } }
+    return a.concat(b, e, c, d, f).slice(0, MAXP + 1);
   }
 
   /* ---------- first opening ---------- */
@@ -122,9 +134,13 @@
       el.innerHTML = s;
     }
     $('unk').addEventListener('change', zone); zone();
+    $('pl').onfocus = () => loadMore(() => { const el = document.getElementById('pl'); if (el && F && !F.place && el.value.trim().length > 1) el.oninput(); });
     $('pl').oninput = () => {
-      F.place = null; const r = findPlace($('pl').value); sug.hidden = $('pl').value.trim().length < 2;
-      sug.innerHTML = r.map(([p, m], i) => `<li><button type="button" data-i="${i}">${esc(native(p) || p.n)}${(x => x && x !== (native(p) || p.n) ? ' (' + esc(x) + ')' : '')(m || (native(p) ? p.n : ''))}<small>${esc(region(p.r))}, ${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</small></button></li>`).join('') || `<li style="padding:10px 12px">${t('noTown')}</li>`;
+      F.place = null; loadMore(() => { const el = document.getElementById('pl'); if (el && F && !F.place && el.value.trim().length > 1) el.oninput(); });
+      const all = findPlace($('pl').value), r = all.slice(0, MAXP), twin = {}; r.forEach(([p]) => { const k = p.n + p.r; twin[k] = (twin[k] || 0) + 1; }); sug.hidden = $('pl').value.trim().length < 2;
+      const by = p => { if (twin[p.n + p.r] < 2) return ''; const n = nearest(p.lat, p.lon, p); return ', ' + t('nearT', native(n) || n.n); }; // tells apart towns with the same name
+      sug.innerHTML = r.map(([p, m], i) => `<li><button type="button" data-i="${i}">${esc(native(p) || p.n)}${(x => x && x !== (native(p) || p.n) ? ' (' + esc(x) + ')' : '')(m || (native(p) ? p.n : ''))}<small>${esc(region(p.r) + by(p))}, ${p.lat.toFixed(2)}, ${p.lon.toFixed(2)}</small></button></li>`).join('') || `<li style="padding:10px 12px">${t(more === 1 ? 'loadT' : 'noTown')}</li>`;
+      if (all.length > MAXP) sug.insertAdjacentHTML('beforeend', `<li style="padding:10px 12px">${t('moreT')}</li>`);
       sug.onclick = e => { const b = e.target.closest('button'); if (!b) return; const [p, m] = r[+b.dataset.i]; F.place = mk(p, m); $('pl').value = pname(F.place); sug.hidden = true; zone(); };
     };
     $('co').onclick = () => { const o = $('cor'); o.hidden = !o.hidden; $('pl').hidden = !o.hidden; sug.hidden = true; $('co').textContent = t(o.hidden ? 'useLL' : 'useTown'); zone(); };
@@ -135,7 +151,7 @@
       if (!m || !(y >= 1900 && y <= ist(Date.now()).getUTCFullYear()) || T.getUTCDate() !== d || T.getUTCMonth() !== m - 1) return fail('eDate');
       let pl = F.place;
       if (!$('cor').hidden) { pl = llOf(); if (!pl) return fail('eLL'); delete pl.n; }
-      if (!pl) { const q = plain($('pl').value).trim(), R = findPlace(q).filter(r => plain(r[1] || r[0].n) === q); if (R.length && (R.length === 1 || !R[0][0].z)) pl = mk(...R[0]); } // the same name in several countries must be chosen from the list
+      if (!pl) { const q = plain($('pl').value).trim(), R = findPlace(q).filter(r => plain(r[1] || r[0].n) === q); if (R.length && (!R[0][0].z || (R.length === 1 && more === 2))) pl = mk(...R[0]); } // the same name in several countries must be chosen from the list
       if (!pl) return fail('ePlace');
       const un = $('unk').checked, h = int('h'), mi = int('mi'), s = $('s').value.trim() === '' ? 0 : int('s');
       if (!un && !(h >= 1 && h <= 12 && mi >= 0 && mi <= 59 && s >= 0 && s <= 59)) return fail('eTime');
@@ -205,9 +221,10 @@
   /* ---------- answers ---------- */
   const IC = { health: 'M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11Z', money: 'M7 5h10M7 9h10M8 5c7 0 7 8 0 8H7l8 7', marriage: 'M9 9a5 5 0 1 0 .1 0ZM15 9a5 5 0 1 0 .1 0ZM7 5l2 3 2-3', job: 'M4 8h16v11H4ZM9 8V5h6v3M4 13h16', family: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6', study: 'M12 7C9 5 6 5 3 6v12c3-1 6-1 9 1 3-2 6-2 9-1V6c-3-1-6-1-9 1ZM12 7v12', match: 'M4 6h7v12H4ZM13 6h7v12h-7ZM11 12h2M6.5 10h2M15.5 10h2' };
   const topic = (href, k, title, sub, v) => `<a class="rowl topic" href="${href}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span class="t"><b>${title}</b><small>${sub}</small></span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
+  const rough = () => B.unk ? note(`<b>${t('rough')}</b>`) : '';
   function vAnswers() {
     const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s;
-    return top(`<h1>${t('ask')}</h1>`) + `<main>${splitNote()}<div class="list">${TK.map(k => { const T = TT(k), v = J.topic(K, T).v; return topic('#topic/' + k, k, T.t, T[v][0], VW(v)); }).join('')}${topic('#match', 'match', t('mName'), t('mSub'))}</div>
+    return top(`<h1>${t('ask')}</h1>`) + `<main>${splitNote()}${rough()}<div class="list">${TK.map(k => { const T = TT(k), v = J.topic(K, T).v; return topic('#topic/' + k, k, T.t, T[v][0], VW(v)); }).join('')}${topic('#match', 'match', t('mName'), t('mSub'))}</div>
       <h2>${t('lifeNow')}</h2><div class="list">${d ? row('#timing', t('phase'), t('until', ab(fm(d.a.end))), TN(J.antarTone(K, d.m.lord, d.a.lord).tone)) : ''}${row('#today', t('today'), dayWord(0)[0])}${row('#topic/you', t('nature'), t('natSub', S(K.signs.Mo), N(K.pl.Mo.nak.i)))}</div>
       <h2>${t('more')}</h2><div class="list">${C.MORE.map(([h, n], i) => row('#area/' + h, X ? X.MORE[i] : n, '', VW(K.areas[h - 1].verdict))).join('')}</div>${note(t('nOwn') + '</p><p>' + t('belief'))}</main>`;
   }
@@ -229,7 +246,7 @@
     }
     if (k === 'family') extra = `<h2>${t('persons')}</h2><div class="list">${[4, 9, 3, 5].map(h => row('#area/' + h, t('fam' + h), '', VW(K.areas[h - 1].verdict))).join('')}</div>`;
     if (k === 'marriage') { const y = K.yogas.find(x => x.id === 'mangal'); extra = `<div class="list">${topic('#match', 'match', t('mName'), t('mSub'))}</div><h2>${t('mdQ')}</h2><p>${t(!y ? 'md0' : y.why.length ? 'md1' : 'md2')}</p>${y ? `<p>${t('mdNote')}</p>` : ''}${foot('nLater')}`; }
-    return top(`<h1>${T.t}</h1><p class="big"><b>${T[r.v][0]}${X ? '।' : '.'}</b> ${T[r.v][1]}</p>`, 'answers') + `<main><h2>${t('says')}</h2>${blk(t('favour'), Q.p)}${blk(t('both'), Q.m)}${blk(t('careful'), Q.n)}${[].concat(Q.p, Q.m, Q.n).some(x => x.endsWith(STAR)) ? foot('nTaught') : ''}
+    return top(`<h1>${T.t}</h1><p class="big"><b>${T[r.v][0]}${X ? '।' : '.'}</b> ${T[r.v][1]}</p>`, 'answers') + `<main>${rough()}<h2>${t('says')}</h2>${blk(t('favour'), Q.p)}${blk(t('both'), Q.m)}${blk(t('careful'), Q.n)}${[].concat(Q.p, Q.m, Q.n).some(x => x.endsWith(STAR)) ? foot('nTaught') : ''}
       <h2>${t('when')}</h2>${B.unk ? `<p><small>${t('unkDates')}</small></p>` : ''}${from > now ? `<p>${t('from18')}</p>` : ''}${g.length ? `<h3>${t('better')}</h3><ul class="when">${g.map(w => `<li class="good">${wspan(w, from)}</li>`).join('')}</ul>` : `<p>${t('noBetter')}</p>`}${c.length ? `<h3>${t('slow')}</h3><ul class="when">${c.map(w => `<li class="bad">${wspan(w, from)}</li>`).join('')}</ul>` : ''}
       ${foot('nTimes')}${extra}<h2>${t('canDo')}</h2><ul class="tips">${T.tips.map(x => `<li>${x}</li>`).join('')}</ul>${T.note ? note(T.note) : ''}
       ${fold(t('why'), t('forAst'), null, T.h.map(([h]) => `<h3>${t('house', h)}: ${AREA(h).t}</h3><ul class="say">${houseSays(h)}</ul>`).join('') + `<p>${t('karaka', T.k.map(p => `${the(p)} (${LV(level(p))[0]})`).join(', '))}</p>`)}</main>`;
@@ -244,7 +261,7 @@
   }
   function vArea(h) {
     h = +h; if (!(h >= 1 && h <= 12)) return vAnswers(); const i = C.MORE.findIndex(x => x[0] === h);
-    return top(`<h1>${i >= 0 ? (X ? X.MORE[i] : C.MORE[i][1]) : AREA(h).t}</h1><p class="big">${areaV(K.areas[h - 1])}</p>`, 'answers') + `<main><h2>${t('says')}</h2><ul class="say">${houseSays(h)}</ul><p><small>${t('house', h)}: ${AREA(h).c}</small></p></main>`;
+    return top(`<h1>${i >= 0 ? (X ? X.MORE[i] : C.MORE[i][1]) : AREA(h).t}</h1><p class="big">${areaV(K.areas[h - 1])}</p>`, 'answers') + `<main>${rough()}<h2>${t('says')}</h2><ul class="say">${houseSays(h)}</ul><p><small>${t('house', h)}: ${AREA(h).c}</small></p></main>`;
   }
 
   /* ---------- chart ---------- */

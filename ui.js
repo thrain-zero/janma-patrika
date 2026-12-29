@@ -47,6 +47,10 @@ year || Year || साल || ବର୍ଷ
 pob || Place of birth || जन्म स्थान || ଜନ୍ମ ସ୍ଥାନ
 town || Town or city || शहर या क़स्बा || ସହର ବା ଗାଁ
 noTown || No match. Try the nearest town; a few kilometres change almost nothing. || नहीं मिला। पास का शहर लिखें; कुछ किलोमीटर से लगभग कोई फ़र्क नहीं पड़ता। || ମିଳିଲା ନାହିଁ। ପାଖ ସହର ଲେଖନ୍ତୁ; କିଛି କିଲୋମିଟରରେ ପ୍ରାୟ କିଛି ଫରକ ପଡ଼େ ନାହିଁ।
+loadT || Looking through more towns… || और शहरों में खोज रहे हैं… || ଅଧିକ ସହରରେ ଖୋଜୁଛି…
+moreT || More places match. Type more letters, or add a comma and the country or state. || और भी जगहें मिलती हैं। कुछ और अक्षर लिखें, या अल्पविराम लगाकर देश या राज्य लिखें। || ଆହୁରି ସ୍ଥାନ ମିଳୁଛି। ଆଉ କିଛି ଅକ୍ଷର ଲେଖନ୍ତୁ, କିମ୍ବା କମା ଦେଇ ଦେଶ ବା ରାଜ୍ୟ ଲେଖନ୍ତୁ।
+nearT || near {0} || {0} के पास || {0} ପାଖରେ
+rough || Rough guide only. The birth time can change these. || यह केवल मोटा अंदाज़ा है। जन्म समय से ये बदल सकते हैं। || ଏହା କେବଳ ମୋଟାମୋଟି ଅନୁମାନ। ଜନ୍ମ ସମୟ ଅନୁସାରେ ଏଗୁଡ଼ିକ ବଦଳିପାରେ।
 useLL || Enter latitude and longitude instead || इसके बदले अक्षांश और देशांतर भरें || ଏହା ବଦଳରେ ଅକ୍ଷାଂଶ ଓ ଦ୍ରାଘିମା ଦିଅନ୍ତୁ
 useTown || Search for a town instead || इसके बदले शहर खोजें || ଏହା ବଦଳରେ ସହର ଖୋଜନ୍ତୁ
 lat || Latitude, 21.21 || अक्षांश, 21.21 || ଅକ୍ଷାଂଶ, 21.21
