@@ -22,4 +22,5 @@ Open `index.html`, or serve the folder with `python3 -m http.server`.
 - [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Place names from [GeoNames](https://www.geonames.org), CC BY 4.0
 - Source Serif 4, Noto Serif Devanagari and Noto Serif Oriya, SIL Open Font Licence
+- The coloured nebula on the homepage is painted, in the style of James Webb telescope pictures; only the stars, Moon and planets are real
 - Star positions from the Hipparcos catalogue through [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3 licence

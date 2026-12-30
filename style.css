@@ -179,12 +179,12 @@ details[open]>.in{animation:open .24s ease-out}@keyframes open{from{opacity:0;tr
 html.night,html.night body{background:#04070D}
 .home{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;color:#EEF3F8;background:#04070D;--gap:max(24px,calc(50vw - 520px))}
 .hs{position:absolute;inset:0;opacity:0}.hs.lit{opacity:1}.hs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.home header{position:relative;padding:max(34px,7vh) var(--gap) 0;text-shadow:0 1px 14px rgba(5,9,22,.7)}.home h1{font-size:2.3rem;color:#fff;margin:0}.home header p{margin:6px 0 0;font-size:1.05rem;color:#E2E9F1;max-width:19em;text-wrap:balance}
+.home header{position:relative;padding:max(34px,7vh) var(--gap) 0;text-shadow:0 0 3px rgba(4,5,18,.75),0 1px 16px rgba(4,5,18,.95)}.home header::before{content:"";position:absolute;inset:0 0 -170px;background:radial-gradient(ellipse 420px 200px at var(--gap) 45%,rgba(4,5,18,.5),rgba(4,5,18,0));z-index:-1}.home header{z-index:0}.home h1{font-size:2.3rem;color:#fff;margin:0}.home header p{margin:6px 0 0;font-size:1.05rem;color:#E2E9F1;max-width:19em;text-wrap:balance}
 .home .logo{width:46px;height:46px;margin:0 0 14px -2px}.home .logo .la{stroke:#EEF3F8}.home .logo .lh{fill:#EEF3F8}.home .logo circle{stroke:none}
 .home .hg{position:relative;margin:auto 0 0;width:auto;max-width:none;padding:0 var(--gap) 18px;background:#04070D}
 .home .hg::before{content:"";display:block;height:0}
-.hill{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:64px;fill:#04070D;display:block}
-.kid{position:absolute;bottom:calc(100% + 44px);right:clamp(16px,14vw,24vw);width:clamp(132px,36vw,210px);height:auto;overflow:visible;fill:#04070D;stroke:#04070D}
+.hill{position:absolute;left:50%;bottom:calc(100% - 1px);width:2600px;max-width:none;height:48px;margin-left:-1300px;fill:#04070D;display:block}.hill .pb{fill:#121826}
+.kid{position:absolute;bottom:calc(100% + 32px);right:clamp(16px,12vw,24vw);width:clamp(132px,36vw,210px);height:auto;overflow:visible;fill:#04070D;stroke:#04070D}
 .home header{margin-bottom:clamp(250px,40vh,430px)}
 .hb{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;max-width:560px}.hbtn{flex:1 1 8.4em;min-width:0}.hbtn.pri,.hbtn.dl{flex-basis:100%}
 .hbtn{display:flex;align-items:center;gap:12px;min-height:54px;padding:9px 18px;border-radius:14px;border:1px solid rgba(214,226,238,.3);color:#EEF3F8;text-decoration:none;line-height:1.3}.hbtn b{font-weight:600;display:block}.hbtn small{display:block;color:#B4C2D0;font-size:.82rem}
@@ -195,6 +195,6 @@ html.night,html.night body{background:#04070D}
 .getapp{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--edge);border-radius:14px;color:var(--ink);text-decoration:none}.getapp small{display:block;color:var(--ink2)}.getapp svg{stroke:var(--ink)}.steps{padding-left:1.3em}.steps li{margin:6px 0}
 .meta .hm{flex:none;width:40px;height:40px;display:block;margin:-2px 0 0 -4px}.mark{width:40px;height:40px;display:block;overflow:visible}.mark .la{fill:none;stroke:var(--deep);stroke-width:3.6;animation:none!important}.mark .lh{fill:var(--deep);animation:none!important}.mark .ld{animation:none!important}.mark circle{fill:var(--warm);stroke:var(--mist);stroke-width:4.4;paint-order:stroke}
 .meta>.hm+span{flex:1 1 7em;min-width:0}
-@media (min-width:760px){.hb{max-width:none}.hbtn,.hbtn.pri,.hbtn.dl{flex:0 1 auto}.kid{right:24vw}.hill{height:84px}.kid{bottom:calc(100% + 60px)}.home header{margin-bottom:clamp(230px,44vh,520px)}.home h1{font-size:3rem}}
+@media (min-width:760px){.hb{max-width:none}.hbtn,.hbtn.pri,.hbtn.dl{flex:0 1 auto}.kid{right:24vw}.home header{margin-bottom:clamp(230px,44vh,520px)}.home h1{font-size:3rem}}
 @media (prefers-reduced-motion:no-preference){.hs{transition:opacity 1.6s ease-out}.home header>*,.hb>*{animation:rise .7s .25s cubic-bezier(.2,.8,.3,1) both}.hb>*:nth-child(2){animation-delay:.33s}.hb>*:nth-child(3){animation-delay:.41s}.hb>*:nth-child(4){animation-delay:.49s}.still .home header>*,.still .hb>*,.still .home .logo *{animation:none}.hbtn{transition:transform .12s ease-out,background-color .2s,border-color .2s}.hbtn:active{transform:scale(.98)}}
 @media (hover:hover){.hbtn:hover{border-color:rgba(214,226,238,.65)}.hbtn.pri:hover{background:#fff}}
