@@ -11,7 +11,7 @@ It is a static site. Everything is calculated in the browser, and birth details 
 ## Get it
 
 - Website: https://thrain-zero.github.io/janma-patrika/
-- Android app (Android 7 or newer): [Janma-Patrika.apk](Janma-Patrika.apk)
+- Android app (Android 7 or newer): [Janma-Patrika.apk](Janma-Patrika.apk). Version 2.1 has a new signing key: uninstall 2.0 or older first, which removes charts saved in the app
 
 ## Run it
 
