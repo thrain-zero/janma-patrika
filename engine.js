@@ -235,10 +235,10 @@
       add(saved ? 'kemx' : 'kema', saved ? 'Kemadruma, cancelled' : 'Kemadruma yoga', saved ? 0 : -1, {});
     }
     const fs = p => houseFrom(pl[p].sign, pl.Su.sign), s2 = star.filter(p => fs(p) === 2), s12 = star.filter(p => fs(p) === 12);
-    if (s2.length && s12.length) add('ubha', 'Ubhayachari yoga', 1, { ps: s2.concat(s12) });
+    if (s2.length && s12.length) { const ps = s2.concat(s12), x = ps.every(p => !c.benefic(p)); add(x ? 'ubham' : 'ubha', x ? 'Ubhayachari yoga, malefic' : 'Ubhayachari yoga', x ? -1 : 1, { ps }); }
     else if (s2.length) { const x = s2.every(p => !c.benefic(p)); add(x ? 'vesim' : 'vesi', x ? 'Vesi yoga, malefic' : 'Vesi yoga', x ? -1 : 1, { ps: s2 }); }
     else if (s12.length) { const x = s12.every(p => !c.benefic(p)); add(x ? 'vasim' : 'vasi', x ? 'Vasi yoga, malefic' : 'Vasi yoga', x ? -1 : 1, { ps: s12 }); }
-    if (pl.Su.sign === pl.Me.sign) add('budha', 'Budha-Aditya yoga', pl.Me.combust ? 0 : 1, {});
+    if (pl.Su.sign === pl.Me.sign) add('budha', 'Budha-Aditya yoga', 1, {});
     if (pl.Mo.sign === pl.Ma.sign) add('chma', 'Chandra-Mangala yoga', 0, {});
     const ben = ['Me', 'Ju', 'Ve'];
     if (ben.every(p => [6, 7, 8].includes(pl[p].fromMoon))) add('adhi', 'Adhi yoga', 1, {});
@@ -271,7 +271,7 @@
       const ds = {};
       for (const [x, y] of [[2, 11], [2, 5], [2, 9], [11, 5], [11, 9]]) {
         const a = c.lordOf(x), b = c.lordOf(y), key = [a, b].sort(); if (a === b || ds[key]) continue;
-        const how = link(a, b); if (how) { ds[key] = 1; add('dhana', 'Dhana yoga', 1, { ps: [a, b], hs: [x, y], how }); }
+        const how = link(a, b); if (how) { ds[key] = 1; const v = [5, 9].some(n => c.lordOf(n) === a || c.lordOf(n) === b); add(v ? 'dhana' : 'dhanat', v ? 'Dhana yoga' : 'Dhana yoga (2nd and 11th)', v ? 1 : 0, { ps: [a, b], hs: [x, y], how }); }
       }
       [[6, 'Harsha'], [8, 'Sarala'], [12, 'Vimala']].forEach(([x, n]) => { if ([6, 8, 12].includes(pl[c.lordOf(x)].house)) add(n.toLowerCase(), n + ' yoga', 1, { p: c.lordOf(x) }); });
       const done = {};
@@ -288,11 +288,9 @@
     }
     // Mangal dosha
     const dh = [1, 2, 4, 7, 8, 12], fromL = known && dh.includes(pl.Ma.house), fromM = dh.includes(pl.Ma.fromMoon);
-    if (fromL || fromM) {
-      const why = [];
-      if (['exalted', 'moola', 'own'].includes(pl.Ma.dig)) why.push('Mars is in its own or exaltation sign');
-      if (pl.Ju.sign === pl.Ma.sign || aspectsHouse('Ju').includes(houseFrom(pl.Ma.sign, pl.Ju.sign))) why.push('Jupiter joins or aspects Mars');
-      add('mangal', why.length ? 'Mangal dosha, softened' : 'Mangal dosha', why.length ? 0 : -1, { fromL, fromM, why });
+    if (fromL || fromM) { // BPHS 80.47-49 counts from the Lagna only, without the 2nd, and a benefic joining or aspecting lifts it
+      const by = fromL && pl.Ma.house !== 2, ben = SEVEN.some(p => p !== 'Ma' && c.benefic(p) && (pl[p].sign === pl.Ma.sign || aspectsHouse(p).includes(houseFrom(pl.Ma.sign, pl[p].sign))));
+      const k = !by ? 't' : ben ? 'c' : ''; add('mangal' + k, 'Mangal dosha' + { t: ', by later custom', c: ', cancelled', '': '' }[k], k ? 0 : -1, { fromL, fromM });
     }
     // Kaal Sarpa: all seven strictly on one side of the node axis
     const side = SEVEN.map(p => n360(pl[p].lon - pl.Ra.lon) < 180);
