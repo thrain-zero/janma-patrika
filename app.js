@@ -125,11 +125,11 @@
     const p = PLC.find(x => x.z === HERE); if (p && (HERE || /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''))) return p;
     return { lat: 30, lon: offAt(HERE || 'UTC', Date.now()) / 240000 };
   };
-  const dlBtn = c => `<a class="${c}" href="${APK}?v=26" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
+  const dlBtn = c => `<a class="${c}" href="${APK}?v=27" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
   function home(keep) {
     const P0 = stand(), many = people().length;
     app.className = keep ? 'still' : ''; app.innerHTML = `<div class="home"><div class="hs${keep ? ' lit' : ''}" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
-      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=26" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
+      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=27" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
       <main class="hg"><svg class="hill" viewBox="-1300 0 2600 48" aria-hidden="true">${GROUND}</svg><svg class="kid" viewBox="0 0 160 124" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">${CHILD}</g></svg>
       <div class="hb">${B ? `<a class="hbtn pri" href="#answers"><span><b>${t('openMine')}</b><small>${bdate(B)}, ${esc(pname(B.place))}</small></span></a><a class="hbtn" href="#new"><span><b>${t('newC')}</b></span></a>` : `<a class="hbtn pri" href="#new"><span><b>${t('makeC')}</b></span></a>${many ? `<a class="hbtn" href="#new"><span><b>${t('saved')}</b></span></a>` : ''}`}<a class="hbtn" href="#match"><span><b>${t('mName')}</b></span></a></div>
       <div class="hl" role="group" aria-label="${t('lang')}">${LANGS.map(([k, n]) => `<button type="button" data-hl="${k}" aria-pressed="${k === lang}">${n}</button>`).join('')}</div>
@@ -419,7 +419,7 @@
   const cap = s => s[0].toUpperCase() + s.slice(1), src = s => `<p class="src"><b>${t('pSrc')}:</b> ${s.replace(/ (?=\d)/g, '\u00A0')}</p>`, why = s => `<p class="why"><b>${t('pWhy')}:</b> ${s}</p>`;
   const ph = (...a) => src(t('pSrcP', a.map(([c, ...v]) => t(v.length > 1 || String(v[0]).includes(' ') ? 'pV2' : 'pV1', c, list(v))).join('; '))); // [chapter, verse, verse]
   function pastStory(q) { // one of the 108 lives, what followed it, and what the book asks
-    const [after, now, mend, hard, gift, more] = PT.codes[q], [n, p] = Q0(q), s = src(t('pSrcK', q + 4)), li = l => `<ul class="tips">${l.map(x => `<li>${x}</li>`).join('')}</ul>`, has = c => more.includes(c);
+    const [after, now, mend, hard, gift, more] = PT.codes[q], [n, p] = Q0(q), s = src(t('pSrcK', q > 3 ? q + 4 : ['2–3', 4, 5, 6][q])), li = l => `<ul class="tips">${l.map(x => `<li>${x}</li>`).join('')}</ul>`, has = c => more.includes(c);
     const made = gift.map(g => g.match(/^([gsmn])(\d+):(\w+)$/)).filter(Boolean), give = gift.filter(g => !g.includes(':')), weigh = made.some(m => +m[2]) || give.some(g => /^(coins|gold)\d/.test(g));
     const todo = [...mend.map(c => pw('mend', c)), ...(give.length ? [t('bGive', list(give.map(c => pw('gift', c))))] : []), ...made.map(m => t('pMake_' + m[1] + (+m[2] ? '' : '0'), pw('shape', m[3]), m[2]))];
     return `<p>${t('pLead', N(n), p)}</p><p class="big">${[PT[lang][q], ...more.filter(c => c !== 'seven').map(c => pw('extra', c))].join(' ')}</p>${has('sati') ? `<p class="foot"><small>${t('pSati')}</small></p>` : ''}${s}<h3>${t('pThen')}</h3><p>${t('pThenI')}</p><ol class="path">${after.map(c => `<li>${pw('after', c)}</li>`).join('')}<li class="now"><b>${t('pNow')}</b>${now.length ? `<small>${t('pGift', list(now.map(c => pw('now', c))))}</small>` : ''}</li></ol>${s}
