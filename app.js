@@ -133,11 +133,11 @@
     const p = PLC.find(x => x.z === HERE); if (p && (HERE || /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''))) return p;
     return { lat: 30, lon: offAt(HERE || 'UTC', Date.now()) / 240000 };
   };
-  const dlBtn = c => `<a class="${c}" href="${APK}?v=29" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
+  const dlBtn = c => `<a class="${c}" href="${APK}?v=30" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
   function home(keep) {
     const P0 = stand(), many = people().length;
     app.className = keep ? 'still' : ''; app.innerHTML = `<div class="home"><div class="hs${keep ? ' lit' : ''}" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
-      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=29" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
+      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=30" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
       <main class="hg"><svg class="hill" viewBox="-1300 0 2600 48" aria-hidden="true">${GROUND}</svg><svg class="kid" viewBox="0 0 160 124" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">${CHILD}</g></svg>
       <div class="hb">${B ? `<a class="hbtn pri" href="#answers"><span><b>${t('openMine')}</b><small>${bdate(B)}, ${esc(pname(B.place))}</small></span></a><a class="hbtn" href="#new"><span><b>${t('newC')}</b></span></a>` : `<a class="hbtn pri" href="#new"><span><b>${t('makeC')}</b></span></a>${many ? `<a class="hbtn" href="#new"><span><b>${t('saved')}</b></span></a>` : ''}`}<a class="hbtn" href="#match"><span><b>${t('mName')}</b></span></a></div>
       <div class="hl" role="group" aria-label="${t('lang')}">${LANGS.map(([k, n]) => `<button type="button" data-hl="${k}" aria-pressed="${k === lang}">${n}</button>`).join('')}</div>
@@ -226,7 +226,12 @@
     return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<a class="hm" href="#home" aria-label="${t('homeL')}">${LOGO.replace('class="logo"', 'class="mark"')}</a><span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
   }
   const nav = a => `<nav class="nav" aria-label="${t('nHelp')}"><i class="ind"></i>${NAV.map(([k, n]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>`;
-  const say = (raw, cite) => `<li class="${raw[0] === '+' ? 'p' : raw[0] === '-' ? 'n' : ''}">${esc(raw.slice(1))}${cite ? `<cite>${cite}</cite>` : ''}</li>`;
+  const pln = (...c) => `<span class="pw"><b>${t('pw')}</b> ${c.map(x => t('w_' + x)).join(' ')}</span>`;
+  // the meaning line for a harsh verse: at most n points, nothing already said in the same list, the page's own subject first
+  const mean = (id, seen = new Set(), n = 2, pref = '') => { const q = pref.split(' '), c = (C.W[id] || '').split(' ').filter(x => x && !seen.has(x)).sort((a, b) => q.includes(b) - q.includes(a)).slice(0, n); c.forEach(x => seen.add(x)); return c.length ? pln(...c) : ''; };
+  const lpId = (h, at) => { const i = lpx(h, at); return i < 0 ? h + '-' + at : 'X' + i; }, phId = (p, h) => p + h + (h !== 1 ? '' : p === 'Mo' && !K.waxing ? 'w' : p === 'Sa' && ['exalted', 'moola', 'own'].includes(K.pl.Sa.dig) ? 'o' : '');
+  const mTr = x => !x.good && (C.WT[x.p] || []).includes(x.h) ? pln(x.p) : '';
+  const say = (raw, cite, m) => `<li class="${raw[0] === '+' ? 'p' : raw[0] === '-' ? 'n' : ''}">${esc(raw.slice(1))}${cite ? `<cite>${cite}</cite>` : ''}${m || ''}</li>`;
   const row = (href, title, sub, v) => `<a class="rowl" href="${href}"><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</a>`;
   const fold = (title, sub, v, body) => `<details><summary><span class="t"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v ? `<span class="v ${v[1]}">${v[0]}</span>` : ''}</summary><div class="in">${body}</div></details>`;
   const note = s => `<div class="note"><p>${s}</p></div>`;
@@ -247,8 +252,8 @@
   const idle = p => p === 'Mo' && K.lagLon === null; // houses are counted from the Moon, so its own house says nothing
   function level(p) { const s = J.strength(K, p); return s >= 2 ? 2 : s <= -1 ? 0 : 1; }
   function houseSays(h) {
-    const L = K.lordOf(h), q = K.pl[L], out = [say(LP(h, q.house), `${t('fromL', the(L), q.house)} ${t('lv' + level(L))} ${srcB(h, q.house)}`)];
-    for (const p of K.inHouse(h)) if (!idle(p)) out.push(say(phRaw(p, h), `${t('fromP', the(p))} ${srcP(p, h)}`));
+    const L = K.lordOf(h), q = K.pl[L], seen = new Set(), out = [say(LP(h, q.house), `${t('fromL', the(L), q.house)} ${t('lv' + level(L))} ${srcB(h, q.house)}`, mean(lpId(h, q.house), seen))];
+    for (const p of K.inHouse(h)) if (!idle(p)) out.push(say(phRaw(p, h), `${t('fromP', the(p))} ${srcP(p, h)}`, mean(phId(p, h), seen)));
     for (const p of K.aspecting(h)) { const g = p === L || K.benefic(p); out.push(say((g ? '+' : '-') + t(g ? 'lookG' : 'lookB', The(p)))); }
     return out.join('');
   }
@@ -292,22 +297,22 @@
   }
   function pool(T) { // classical statements in this chart that speak about the topic (chosen on the English text, shown in the user's language)
     const hs = T.h.map(x => x[0]), all = [];
-    for (let h = 1; h <= 12; h++) { const at = K.pl[K.lordOf(h)].house; all.push([hs.includes(h) ? 0 : 1, LPE(h, at), LP(h, at), srcB(h, at)]); }
-    for (const p of ALL) { if (idle(p)) continue; const h = K.pl[p].house; all.push([hs.includes(h) ? 0 : 1, phRaw(p, h, true), phRaw(p, h), srcP(p, h)]); }
-    const hit = all.filter(x => T.re.test(x[1])).sort((a, b) => a[0] - b[0]).map(x => [x[2], x[3]]), g = c => hit.filter((x, i) => x[0][0] === c && hit.findIndex(y => y[0] === x[0]) === i).slice(0, 3);
+    for (let h = 1; h <= 12; h++) { const at = K.pl[K.lordOf(h)].house; all.push([hs.includes(h) ? 0 : 1, LPE(h, at), LP(h, at), srcB(h, at), lpId(h, at)]); }
+    for (const p of ALL) { if (idle(p)) continue; const h = K.pl[p].house; all.push([hs.includes(h) ? 0 : 1, phRaw(p, h, true), phRaw(p, h), srcP(p, h), phId(p, h)]); }
+    const hit = all.filter(x => T.re.test(x[1])).sort((a, b) => a[0] - b[0]).map(x => [x[2], x[3], x[4]]), g = c => hit.filter((x, i) => x[0][0] === c && hit.findIndex(y => y[0] === x[0]) === i).slice(0, 3);
     return { p: g('+'), m: g('~'), n: g('-') };
   }
   const wspan = (w, from) => span(w.start <= from ? (from > Date.now() ? fm(from) : t('now')) : fm(w.start), fm(w.end));
   function vTopic(k) {
     if (k === 'you') return vYou(); if (!C.T[k]) return vAnswers();
     const T = TT(k), now = Date.now(), r = J.topic(K, T), Q = pool(T), from = k === 'marriage' || k === 'job' ? Math.max(now, age(B, 18)) : now, W = J.windows(K, T, from, from + 15 * 365.25 * J.DAY), g = W.filter(w => w.tone > 0).slice(0, 3), c = W.filter(w => w.tone < 0).slice(0, 2);
-    const blk = (n, a) => a.length ? `<h3>${n}</h3><ul class="say">${a.map(x => say(...x)).join('')}</ul>` : ''; let extra = '';
+    const seen = new Set(), blk = (n, a) => a.length ? `<h3>${n}</h3><ul class="say">${a.map(x => say(x[0], x[1], mean(x[2], seen, 1, C.WP[k]))).join('')}</ul>` : ''; let extra = '';
     if (k === 'job') {
       const wl = J.LORD[K.pl[K.lordOf(10)].d9], su = J.strength(K, 'Su') + ([1, 3, 6, 10, 11].includes(K.pl.Su.house) ? 1.5 : [8, 12].includes(K.pl.Su.house) ? -1 : 0) + (K.lordOf(10) === 'Su' || K.aspecting(10).includes('Su') ? 1 : 0);
       extra = `<h2>${t('work')}</h2><p>${X ? X.WORK[J.SEVEN.indexOf(wl)] : C.WORK[wl]} *</p>${foot('nTaught')}<h2>${t('govt')}</h2><p>${t(su >= 2 ? 'gov2' : su <= -0.5 ? 'gov0' : 'gov1')}</p>`;
     }
     if (k === 'family') extra = `<h2>${t('persons')}</h2><div class="list">${[4, 9, 3, 5].map(h => row('#area/' + h, t('fam' + h), '', VW(K.areas[h - 1].verdict))).join('')}</div>`;
-    if (k === 'marriage') { const y = K.yogas.find(x => x.id.startsWith('mangal')); extra = `<div class="list">${topic('#match', 'match', t('mName'), t('mSub'))}</div><h2>${t('mdQ')}</h2><p>${t(!y ? 'md0' : y.id === 'mangal' ? 'md2' : y.id === 'mangalc' ? 'md1' : 'md3')} ${t('srcYB', 80, '47-49')}</p>`; }
+    if (k === 'marriage') { const y = K.yogas.find(x => x.id.startsWith('mangal')); extra = `<div class="list">${topic('#match', 'match', t('mName'), t('mSub'))}</div><h2>${t('mdQ')}</h2><p>${t(!y ? 'md0' : y.id === 'mangal' ? 'md2' : y.id === 'mangalc' ? 'md1' : 'md3')} ${t('srcYB', 80, '47-49')}</p>${y && y.id === 'mangal' ? pln('mangal') : ''}`; }
     return top(`<h1>${T.t}</h1><p class="big"><b>${T[r.v][0]}${X ? '।' : '.'}</b> ${T[r.v][1]}</p>`, 'answers') + `<main>${rough()}<h2>${t('says')}</h2>${blk(t('favour'), Q.p)}${blk(t('both'), Q.m)}${blk(t('careful'), Q.n)}
       <h2>${t('when')}</h2>${B.unk ? `<p><small>${t('unkDates')}</small></p>` : ''}${from > now ? `<p>${t('from18')}</p>` : ''}${g.length ? `<h3>${t('better')}</h3><ul class="when">${g.map(w => `<li class="good">${wspan(w, from)}</li>`).join('')}</ul>` : `<p>${t('noBetter')}</p>`}${c.length ? `<h3>${t('slow')}</h3><ul class="when">${c.map(w => `<li class="bad">${wspan(w, from)}</li>`).join('')}</ul>` : ''}
       ${foot('nTimes')}${extra}<h2>${t('canDo')}</h2><ul class="tips">${T.tips.map(x => `<li>${x}</li>`).join('')}</ul>${T.note ? note(T.note) : ''}
@@ -319,8 +324,8 @@
     return `<table class="tbl"><tbody>${tr(t('bRashi'), S(K.signs.Mo))}${tr(t('bRashiL'), P(J.LORD[K.signs.Mo]))}${tr(t('nakshatra'), N(n.i) + (kn ? ', ' + t('pada', n.pada) : ''))}${tr(t('bNakL'), P(J.NAK_LORD[n.i % 9]))}${kn ? tr(t('lagna'), S(K.ref)) + tr(t('bLagL'), P(J.LORD[K.ref])) : ''}${kn && B.place.tz ? tr(t('sameI'), istAt(K.o.ms)) : ''}${tr(t('bName') + STAR, kn ? L[n.pada - 1] : L.join(', '))}${tr(t('bGana'), w('ganas')[MT.GANA[n.i]])}${tr(t('bYoni'), w('yonis')[MT.YONI[n.i]])}${tr(t('bNadi'), w('nadis')[MT.NADI[n.i % 6]])}</tbody></table>${foot(kn ? 'nName' : 'nName4')}`;
   }
   function vYou() {
-    const kn = K.lagLon !== null, Mo = K.pl.Mo, SI = i => X ? X.SIGN[i] : C.SIGN[i], b = (h, p, s) => `<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>`;
-    return top(`<h1>${t('nature')}</h1>`, 'answers') + `<main>${kn ? b(t('seen'), SI(K.ref), t('fLag', sg(K.ref), K.ref + 1)) : ''}${b(t('inside'), SI(Mo.sign), t('fMoon', sg(Mo.sign), Mo.sign + 1))}${b(t('star'), X ? X.NAK[Mo.nak.i] : C.NAK[Mo.nak.i], t('fNak', N(Mo.nak.i)))}<h2>${t('bd')}</h2>${birthTable()}</main>`;
+    const kn = K.lagLon !== null, Mo = K.pl.Mo, SI = i => X ? X.SIGN[i] : C.SIGN[i], b = (h, p, s, m) => `<h2>${h}</h2><p>${p}</p><p><small>${s}</small></p>${m ? pln('nature') : ''}`;
+    return top(`<h1>${t('nature')}</h1>`, 'answers') + `<main>${kn ? b(t('seen'), SI(K.ref), t('fLag', sg(K.ref), K.ref + 1), C.WS.includes(K.ref)) : ''}${b(t('inside'), SI(Mo.sign), t('fMoon', sg(Mo.sign), Mo.sign + 1), C.WS.includes(Mo.sign))}${b(t('star'), X ? X.NAK[Mo.nak.i] : C.NAK[Mo.nak.i], t('fNak', N(Mo.nak.i)), C.WN.includes(Mo.nak.i))}<h2>${t('bd')}</h2>${birthTable()}</main>`;
   }
   function vArea(h) {
     h = +h; if (!(h >= 1 && h <= 12)) return vAnswers(); const i = C.MORE.findIndex(x => x[0] === h);
@@ -355,7 +360,7 @@
     const Q = K.panchang, kn = K.lagLon !== null, dv = kn ? view.div : 1, tn = tithiN(Q.tithi), tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`, W = kn ? Q.vara : new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay();
     return top(`<h1>${t('c' + dv)}</h1><p>${t('tapIt')}</p>${svg()}${kn ? seg('div', [[1, t('b1')], [9, t('b9')], [10, t('b10')]], view.div) : ''}`) + `<main>${splitNote()}<p style="margin-top:20px">${t(dv === 1 ? (kn ? 'x1' : 'x1u') : 'x' + dv)} ${t('starN')}</p>${edges()}${kn ? skyCard() : ''}
       <h2>${t('planets')}</h2><div class="list">${ALL.map(p => row('#chart/p' + p, PN(p), PI(p, 0), p === 'Ra' || p === 'Ke' ? null : LV(level(p)))).join('')}</div>
-      <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0], '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'harms' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${ySrc(y.id)}</small>`); }).join('')}
+      <h2>${t('yogas')}</h2><p><small>${t('yNote')}</small></p>${K.yogas.slice().sort((a, b) => b.tone - a.tone).map(y => { const g = YG(y); return fold(g[0], '', [t(y.tone > 0 ? 'helps' : y.tone < 0 ? 'harms' : 'mild'), y.tone > 0 ? 'good' : y.tone < 0 ? 'bad' : 'mid'], `<p>${g[1]}${yBy(y)}</p><small>${ySrc(y.id)}</small>${mean('y' + y.id)}`); }).join('')}
       <h2>${t('details')}</h2>${fold(t('bd'), '', null, birthTable())}${fold(t('exact'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('lagna'), `${S(K.ref)} ${dms(K.lagLon % 30)}<br><small>${N(J.nakOf(K.lagLon).i)}, ${t('pada', J.nakOf(K.lagLon).pada)}</small>`) : ''}${ALL.map(p => { const q = K.pl[p], ok = kn || p !== 'Mo'; return tr(P(p), `${S(q.sign)} ${ok ? dms(q.deg) : ''}<br><small>${[N(q.nak.i), ok ? t('pada', q.nak.pada) : '', q.dig === 'node' ? '' : DIG(q.dig), q.retro ? t('retro') : '', q.combust ? t('combust') : '', q.vargottama && ok ? t('vargo') : ''].filter(Boolean).join(', ')}</small>`); }).join('')}</tbody></table>`)}
       ${fold(t('panch'), '', null, `<table class="tbl"><tbody>${kn ? tr(t('tithi'), tn) : ''}${tr(t('nakshatra'), N(Q.nak.i))}${kn ? tr(t('yoga'), (X || C).YOGA[Q.yoga]) + tr(t('karana'), (X || C).KARANA[Q.karana]) : ''}${tr(t('vara'), (X ? dayN(W) : C.VARA[W]) + (W !== new Date(Date.UTC(B.y, B.m - 1, B.d)).getUTCDay() ? `<br><small>${t('varaN')}</small>` : ''))}${Q.sunrise && kn ? tr(t('sunrise'), ft(Q.sunrise, B.place.tz)) : ''}${tr(t('ayan'), dms(J.ayanamsa(J.toTime(K.o.ms))))}</tbody></table>`)}
       <h2>${t('style')}</h2><p><small>${t('styleN')}</small></p>${seg('style', ['East', 'North', 'South'].map(s => [s, t(s)]), view.style)}</main>`;
@@ -369,12 +374,12 @@
   const inDiv = (p, dv) => dv === 9 ? K.pl[p].d9 : dv === 10 ? K.pl[p].d10 : K.pl[p].sign;
   const chips = a => `<div class="chips">${a.map(p => `<button type="button" data-p="${p}">${P(p)}</button>`).join('')}</div>`;
   function sheetPlanet(p) {
-    const q = K.pl[p], kn = K.lagLon !== null, dv = kn ? view.div : 1, lv = level(p), why = [DW(q.dig)], now = Date.now(), where = (s, h) => t('pIn', The(p), sg(s), h, X ? AREA(h).c : AREA(h).c.toLowerCase());
+    const seen = new Set(), q = K.pl[p], kn = K.lagLon !== null, dv = kn ? view.div : 1, lv = level(p), why = [DW(q.dig)], now = Date.now(), where = (s, h) => t('pIn', The(p), sg(s), h, X ? AREA(h).c : AREA(h).c.toLowerCase());
     if (q.retro) why.push(t('wRetro')); if (q.combust) why.push(t('wComb')); if (q.vargottama && (kn || p !== 'Mo')) why.push(t('wVar')); if (q.dig_bala) why.push(t('wDig')); if (K.yogas.some(y => y.id === 'neecha' && y.p === p)) why.push(t('wNb') + ' ' + t('srcYP', 7, '26-30'));
     const L = K.dasha.find(m => m.lord === p && m.end > now); let nx = null; for (const m of K.dasha) for (const a of m.sub) if (!nx && a.lord === p && a.end > now) nx = a;
     const s2 = inDiv(p, dv), h2 = dv === 1 ? 0 : J.houseFrom(s2, dv === 9 ? K.lag9 : K.lag10);
     return `<h2>${PN(p)}</h2><p class="big">${PI(p, 0)}${X ? '।' : '.'}</p><p>${PI(p, 1)}</p>${dv === 1 ? '' : `<h3>${t('c' + dv)}</h3><p>${where(s2, h2)}${s2 === q.sign ? ' ' + t('sameS') : ''}</p>`}
-      <h3>${t('inBirth')}</h3><p>${where(q.sign, q.house)}</p><h3>${t('means')}</h3><ul class="say">${idle(p) ? `<li>${t('moRef')}</li>` : say(phRaw(p, q.house), srcP(p, q.house))}${q.rules.map(h => say(LP(h, q.house), t('asRuler', h, X ? AREA(h).t : AREA(h).t.toLowerCase()) + ' ' + srcB(h, q.house))).join('')}</ul>
+      <h3>${t('inBirth')}</h3><p>${where(q.sign, q.house)}</p><h3>${t('means')}</h3><ul class="say">${idle(p) ? `<li>${t('moRef')}</li>` : say(phRaw(p, q.house), srcP(p, q.house), mean(phId(p, q.house), seen))}${q.rules.map(h => say(LP(h, q.house), t('asRuler', h, X ? AREA(h).t : AREA(h).t.toLowerCase()) + ' ' + srcB(h, q.house), mean(lpId(h, q.house), seen))).join('')}</ul>
       ${p === 'Ra' || p === 'Ke' ? '' : `<h3>${t('howS')} <span class="${LV(lv)[1]}">${LV(lv)[0]}</span></h3>`}<p>${why.join(' ')}</p><h3>${t('active')}</h3><p>${L ? t('longP', span(fm(Math.max(L.start, K.o.ms)), fm(L.end))) : t('longX')} ${nx ? t('shortP', span(nx.start <= now ? t('now') : fm(nx.start), fm(nx.end))) : ''}</p>`;
   }
   function sheetHouse(h) {
@@ -390,20 +395,20 @@
   /* ---------- timing ---------- */
   const themes = p => list([...new Set(K.pl[p].rules.concat(K.pl[p].house))].map(HT));
   function good(p) { const q = K.pl[p]; if (p === 'Ra' || p === 'Ke') return ![8, 12].includes(q.house) && !(p === 'Ke' && q.house === 2); return J.strength(K, p) + ([6, 8, 12].includes(q.house) ? -1.5 : 1) > 0; }
-  const mdFor = (p, x) => MD(p, x ? (x.tone > 0 || (x.tone === 0 && good(p)) ? 0 : 1) : good(p) ? 0 : 1);
+  const mdI = (p, x) => x ? (x.tone > 0 || (x.tone === 0 && good(p)) ? 0 : 1) : good(p) ? 0 : 1, mdFor = (p, x) => MD(p, mdI(p, x)), mdM = b => b ? pln('md') : '';
   function vTiming() {
     const now = Date.now(), d = J.dashaAt(K.dasha, now), ab = s => B.unk ? t('abt', s) : s; if (!sade) sade = J.sadeSati(K.signs.Mo, K.o.ms, Math.max(90, (now - K.o.ms) / (365.25 * J.DAY) + 35)); let head = `<h1>${t('nTiming')}</h1><p class="big">${t('dEnd')}</p>`, cur = '';
     if (d) {
       const { m, a } = d, x = J.antarTone(K, m.lord, a.lord), tr = J.transits(K, now).list, ju = tr.find(y => y.p === 'Ju'), sa = tr.find(y => y.p === 'Sa'), pc = (now - m.start) / (m.end - m.start) * 100;
       head = `<h1>${t(x.tone > 0 ? 'ph1' : x.tone < 0 ? 'phm' : 'ph0')}</h1><p class="big">${t('focus', ab(fm(a.end)), themes(a.lord))}</p>`;
       cur = `<h2>${t('bigger')}</h2><p>${t('bigT', the(m.lord), span(ab(fm(Math.max(m.start, K.o.ms))), ab(fm(m.end))), themes(m.lord))}</p><div class="bar" role="img" aria-label="${Math.round(pc)}%"><i style="width:${pc.toFixed(1)}%"></i></div>
-        <p style="margin-top:12px">${t('bookS', the(m.lord))} ${mdFor(m.lord)}</p>${a.lord === m.lord ? '' : `<p>${t('within', the(a.lord))} ${mdFor(a.lord, x)}</p>`}<h2>${t('slowNow')}</h2><ul class="say">${say((ju.good ? '+' : '-') + TR('Ju', ju.h), t('fJu'))}${say((sa.good ? '+' : '-') + TR('Sa', sa.h), t('fSa'))}</ul>${foot('srcT')}`;
+        <p style="margin-top:12px">${t('bookS', the(m.lord))} ${mdFor(m.lord)}</p>${mdM(mdI(m.lord))}${a.lord === m.lord ? '' : `<p>${t('within', the(a.lord))} ${mdFor(a.lord, x)}</p>`}${mdM(!mdI(m.lord) && a.lord !== m.lord && mdI(a.lord, x))}<h2>${t('slowNow')}</h2><ul class="say">${say((ju.good ? '+' : '-') + TR('Ju', ju.h), t('fJu'), mTr(ju))}${say((sa.good ? '+' : '-') + TR('Sa', sa.h), t('fSa'), mTr(sa))}</ul>${foot('srcT')}`;
     }
     const nxt = []; for (const m of K.dasha) for (const a of m.sub) if (a.end > now && a.start < now + 12 * 365.25 * J.DAY && !(d && a === d.a)) nxt.push([m, a]);
     const ss = sade.find(r => now >= r.start && now < r.end), nx = sade.find(r => r.start > now);
-    return top(head) + `<main>${splitNote()}${B.unk ? note(t('unkDates')) : ''}${cur}${nxt.length ? `<h2>${t('coming')} *</h2>${foot('nTimes')}` : ''}${nxt.map(([m, a]) => { const x = J.antarTone(K, m.lord, a.lord); return fold(span(fm(a.start), fm(a.end)), themes(a.lord), TN(x.tone), `<p>${mdFor(a.lord, x)}</p><small>${t('inP', P(a.lord), P(m.lord))} ${t('srcD')}</small>`); }).join('')}
+    return top(head) + `<main>${splitNote()}${B.unk ? note(t('unkDates')) : ''}${cur}${nxt.length ? `<h2>${t('coming')} *</h2>${foot('nTimes')}` : ''}${nxt.map(([m, a]) => { const x = J.antarTone(K, m.lord, a.lord); return fold(span(fm(a.start), fm(a.end)), themes(a.lord), TN(x.tone), `<p>${mdFor(a.lord, x)}</p><small>${t('inP', P(a.lord), P(m.lord))} ${t('srcD')}</small>${mdM(mdI(a.lord, x))}`); }).join('')}
       <h2>${t('sade')}</h2><p class="big">${ss ? t('ss1', fm(ss.end)) : nx ? t('ss2', fm(nx.start)) : t('ss3')}</p><p>${t('ssT')}</p>${fold(t('ssAll'), '', null, sade.map(r => `<h3>${span(fm(r.start), fm(r.end))}</h3><table class="tbl"><tbody>${r.parts.map(q => `<tr><th>${t('sp' + q.ph)}</th><td>${span(fd(q.start), fd(q.end))}</td></tr>`).join('')}</tbody></table>`).join(''))}
-      <h2>${t('allP')}</h2>${K.dasha.map(m => fold(P(m.lord), span(fm(Math.max(m.start, K.o.ms)), fm(m.end)), null, `<p>${mdFor(m.lord)}</p><p><small>${t('srcD')}</small></p><table class="tbl"><tbody>${m.sub.filter(a => a.end > K.o.ms).map(a => `<tr><th>${P(a.lord)}</th><td>${span(fd(Math.max(a.start, K.o.ms)), fd(a.end))}</td></tr>`).join('')}</tbody></table>`)).join('')}</main>`;
+      <h2>${t('allP')}</h2>${K.dasha.map(m => fold(P(m.lord), span(fm(Math.max(m.start, K.o.ms)), fm(m.end)), null, `<p>${mdFor(m.lord)}</p><p><small>${t('srcD')}</small></p>${mdM(mdI(m.lord))}<table class="tbl"><tbody>${m.sub.filter(a => a.end > K.o.ms).map(a => `<tr><th>${P(a.lord)}</th><td>${span(fd(Math.max(a.start, K.o.ms)), fd(a.end))}</td></tr>`).join('')}</tbody></table>`)).join('')}</main>`;
   }
 
   /* ---------- today ---------- */
@@ -418,8 +423,8 @@
     const ch = []; for (const [p, sp] of [['Ju', 5], ['Sa', 8], ['Ra', 10]]) for (const g of J.ingresses(p, base, base + 900 * J.DAY, sp * J.DAY)) ch.push([p, g]); ch.sort((a, b) => a[1].t - b[1].t);
     return top(`<h1>${w}</h1><p class="big">${lab}, ${fd(base)}</p><div class="day"><button type="button" class="btn" data-day="-1">${t('prevD')}</button>${view.off ? `<button type="button" class="btn" data-day="0">${t('today')}</button>` : ''}<button type="button" class="btn" data-day="1">${t('nextD')}</button></div>`) + `<main>${splitNote()}
       <h2>${t('short')}</h2><ul class="say">${say((mo.good ? '+' : '-') + TR('Mo', mo.h), t('dMoon', S(mo.sign)))}${say((ta[1] > 0 ? '+' : ta[1] < 0 ? '-' : '~') + (X ? part(X.TARA[T.tara], 1) : ta[2]), t('dStar', N(T.nak), X ? part(X.TARA[T.tara], 0) : ta[0]))}</ul>
-      ${dayTable(base)}<h2>${t('weeks')}</h2><ul class="say">${T.list.filter(x => x.p !== 'Mo').map(x => say((x.good ? (x.blockedBy.length ? '~' : '+') : '-') + TR(x.p, x.h) + (x.blockedBy.length ? ' ' + t('held') + STAR : ''), t('tFrom', the(x.p), x.h))).join('')}</ul>${T.list.some(x => x.p !== 'Mo' && x.blockedBy.length) ? foot('nTaught') : ''}${foot('srcT')}
-      <h2>${t('bigCh')}</h2><table class="tbl"><tbody>${ch.slice(0, 6).map(([p, g]) => `<tr><th>${fd(g.t)}</th><td>${TR(p, J.houseFrom(g.to, K.signs.Mo))}<br><small>${t('enters', P(p), S(g.to))}</small></td></tr>`).join('')}</tbody></table></main>`;
+      ${dayTable(base)}<h2>${t('weeks')}</h2><ul class="say">${T.list.filter(x => x.p !== 'Mo').map(x => say((x.good ? (x.blockedBy.length ? '~' : '+') : '-') + TR(x.p, x.h) + (x.blockedBy.length ? ' ' + t('held') + STAR : ''), t('tFrom', the(x.p), x.h), mTr(x))).join('')}</ul>${T.list.some(x => x.p !== 'Mo' && x.blockedBy.length) ? foot('nTaught') : ''}${foot('srcT')}
+      <h2>${t('bigCh')}</h2><table class="tbl"><tbody>${ch.slice(0, 6).map(([p, g]) => `<tr><th>${fd(g.t)}</th><td>${TR(p, J.houseFrom(g.to, K.signs.Mo))}<br><small>${t('enters', P(p), S(g.to))}</small></td></tr>`).join('')}</tbody></table>${ch.slice(0, 6).some(([p, g]) => (C.WT[p] || []).includes(J.houseFrom(g.to, K.signs.Mo))) ? pln('turn') : ''}</main>`;
   }
 
   /* ---------- past life ---------- */
@@ -513,7 +518,7 @@
     const chk = [got('nadi') ? '+' + t('nadi1') : r.nadiCancel ? '~' + t('nadiX') : '-' + t('nadi0'), got('bhakoot') ? '+' + t('bh1') : r.bhakootCancel ? '~' + t('bhX') : '-' + t('bh0'), !a && !b ? '+' + t('mg0') : sa && sb ? '+' + t('mg2') : sa || sb ? '-' + t('mg1', low(t(sa ? 'groom' : 'bride'))) : '~' + t('mg1x')];
     const from = Math.max(now, age(M.g, 21), age(M.b, 18)), Y = MT.together(G, W, C.T.marriage, from, from + 8 * 365.25 * J.DAY), each = (c, n) => { const T = TT('marriage'), v = J.topic(c, T).v; return `<tr><th>${n}</th><td><b class="${VW(v)[1]}">${VW(v)[0]}</b><br>${T[v][0]}</td></tr>`; };
     return top(`<h1>${t('mScore', f(s))}</h1><p class="big">${t(s >= 33 ? 'mv3' : s >= 25 ? 'mv2' : s >= 18 ? 'mv1' : 'mv0')}</p><p>${t('groom')}: ${bdate(M.g)}<br>${t('bride')}: ${bdate(M.b)}</p>`, 'match') + `<main>${M.g.unk || M.b.unk ? note(t('mUnk')) : ''}${splitNote(M.g, bg.sp, G, 'partg')}${splitNote(M.b, bb.sp, W, 'partb')}
-      <h2>${t('mWatch')}</h2><ul class="say">${chk.map(x => say(x)).join('')}</ul>
+      <h2>${t('mWatch')}</h2><ul class="say">${chk.map((x, i) => say(x, '', i === 2 && sa !== sb ? pln('mangal') : '')).join('')}</ul>
       <h2>${t('mParts')}</h2>${r.rows.map(x => { const [n, ...d] = t('k_' + x.id).split(': '), q = x.got / x.max; return `<div class="kt"><div><b>${n}${KS.includes(x.id) ? STAR : ''}</b><span class="v ${q >= 0.6 ? 'good' : q > 0.25 ? 'mid' : 'bad'}">${f(x.got)} / ${x.max}</span></div><div class="bar"><i style="width:${q * 100}%"></i></div><small>${(x => x[0].toUpperCase() + x.slice(1))(d.join(': '))}${KS.includes(x.id) ? ' ' + t('nKoota') : ''}</small></div>`; }).join('')}
       <h2>${t('mYears')}</h2>${Y.length ? `<ul class="when">${Y.map(w => `<li class="good">${span(w.start <= now ? t('now') : fm(w.start), fm(w.end))}</li>`).join('')}</ul>` : `<p>${t('mNoY')}</p>`}
       <h2>${t('mDates')}</h2><div id="dates" aria-live="polite"><p class="find"><i class="orb"></i>${t('mFind')}</p></div>
