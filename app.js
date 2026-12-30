@@ -125,7 +125,7 @@
     const p = PLC.find(x => x.z === HERE); if (p && (HERE || /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''))) return p;
     return { lat: 30, lon: offAt(HERE || 'UTC', Date.now()) / 240000 };
   };
-  const dlBtn = c => `<a class="${c}" href="${APK}?v=22" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
+  const dlBtn = c => `<a class="${c}" href="${APK}?v=23" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
   function home(keep) {
     const P0 = stand(), many = people().length;
     app.className = keep ? 'still' : ''; app.innerHTML = `<div class="home"><div class="hs${keep ? ' lit' : ''}" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
@@ -212,7 +212,7 @@
   const VW = v => ({ good: [t('good'), 'good'], strong: [t('good'), 'good'], mixed: [t('mixed'), 'mid'], care: [t('care'), 'bad'], strain: [t('care'), 'bad'] }[v]);
   const TN = x => VW(x > 0 ? 'good' : x < 0 ? 'care' : 'mixed');
   const LV = i => [[t('weak'), 'bad'], [t('average'), 'mid'], [t('strong'), 'good']][i];
-  const NAV = [['answers', 'nAnswers'], ['chart', 'nChart'], ['timing', 'nTiming'], ['today', 'nToday'], ['help', 'nHelp']];
+  const NAV = [['answers', 'nAnswers'], ['chart', 'nChart'], ['timing', 'nTiming'], ['today', 'nToday'], ['past', 'nPast'], ['help', 'nHelp']];
   const aa = () => `<button type="button" class="btn" id="aa" aria-label="${t('size')}: ${t('s' + size)}">${lang === 'hi' ? 'अआ' : lang === 'or' ? 'ଅଆ' : 'Aa'}</button>`;
   function top(inner, back) {
     return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<a class="hm" href="#home" aria-label="${t('homeL')}">${LOGO.replace('class="logo"', 'class="mark"')}</a><span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
@@ -414,6 +414,30 @@
       <h2>${t('bigCh')}</h2><table class="tbl"><tbody>${ch.slice(0, 6).map(([p, g]) => `<tr><th>${fd(g.t)}</th><td>${TR(p, J.houseFrom(g.to, K.signs.Mo))}<br><small>${t('enters', P(p), S(g.to))}</small></td></tr>`).join('')}</tbody></table></main>`;
   }
 
+  /* ---------- past life ---------- */
+  const PT = PastText, pw = (k, c) => PT[k][lang][c], Q0 = q => [Math.floor(q / 4), q % 4 + 1];
+  function pastStory(q) { // one of the 108 lives, what followed it, and what the book asks
+    const [after, now, mend] = PT.codes[q], [n, p] = Q0(q);
+    return `<p class="big">${PT[lang][q]}</p><h3>${t('pThen')}</h3><ol class="path">${after.map(c => `<li>${pw('after', c)}</li>`).join('')}<li class="now"><b>${t('pNow')}</b>${now.length ? `<small>${t('pGift', list(now.map(c => pw('now', c))))}</small>` : ''}</li></ol>
+      <h3>${t('pMend')}</h3><ul class="tips">${mend.map(c => `<li>${pw('mend', c)}</li>`).join('')}</ul><p class="foot"><small>${t('pMendN')}</small></p><p><small>${t('pFor', N(n), p)} ${t('pSrcK', q + 4)}${X ? '।' : '.'}</small></p>`;
+  }
+  function pastWorlds() { // with no birth time, every answer the day allows
+    if (!B.unk) return { L: Past.world(K), any: false };
+    const [a, b] = dayRange(), L = [], n = Math.max(2, Math.ceil((b - a) / 2700000));
+    for (let i = 0; i <= n; i++) { const ms = Math.min(b - 1000, a + (b - a) * i / n); for (const w of Past.world(J.chart({ ms, lat: B.place.lat, lon: B.place.lon, timeKnown: true, off: offAt(B.place.tz, ms) }))) if (!L.some(x => x.world === w.world && x.rank === w.rank)) L.push(w); }
+    return { L, any: L.length > 1 };
+  }
+  const dayRange = () => { if (split) return [split.e[split.i], split.e[split.i + 1]]; const z = B.place.tz, w = Date.UTC(B.y, B.m - 1, B.d); return [toUTC(z, w).ms, toUTC(z, w + J.DAY).ms]; };
+  function vPast() {
+    const z = B.place.tz, l = K.pl.Mo.lon, W = pastWorlds(), H = Past.ninth(K), nx = B.unk ? null : Past.beside(l), name = q => `${N(Q0(q)[0])}, ${t('pada', Q0(q)[1])}`, tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+    const story = B.unk ? `${splitNote()}<h2>${t('pStory')}</h2><p>${t('pUnk')}</p>${Past.quarters(...dayRange()).map(x => fold(span(ft(x.start, z), ft(x.end, z)), name(x.q), null, pastStory(x.q))).join('')}`
+      : `<h2>${t('pStory')}</h2>${pastStory(Past.quarter(l))}${nx === null ? '' : `<p>${t('pEdge')}</p>${fold(name(nx), '', null, pastStory(nx))}`}`;
+    return top(`<h1>${t('nPast')}</h1><p class="big">${t('pSub')}</p>`) + `<main>${story}
+      <h2>${t('pWorld')}</h2>${W.any ? `<p>${t('pSome')}</p>` : W.L.length > 1 ? `<p>${t('pTwo')}</p>` : ''}${W.L.map(w => `<p class="big"><b>${t('pw_' + w.world)}</b></p><p>${t('pr_' + w.rank)}<br><small>${t(W.L.length > 1 ? 'pSrcB1' : 'pSrcB', the(w.by))}${X ? '।' : '.'}</small></p>`).join('')}
+      <h2>${t('pHow')}</h2>${H ? `<table class="tbl"><tbody>${tr(t('pkForm'), t('pf_' + H.form))}${tr(t('pkPlace'), t('pp_' + H.place))}${H.home ? tr(t('pkHome'), t('pHome')) : ''}${tr(t('pkMerit') + STAR, `<b class="${VW(H.merit)[1]}">${VW(H.merit)[0]}</b>`)}</tbody></table><p class="foot"><small>${t('pSrcP', the(H.lord))}</small></p>` : `<p>${t('pTime')}</p>`}
+      ${note(t('pDiff'))}${fold(t('pQ1'), '', null, `<p>${t('pA1')}</p>`)}${fold(t('pQ2'), '', null, `<p>${t('pA2')}</p>`)}${fold(t('forAst'), '', null, `<p>${t('pA3')}</p><p>${t('pA4')}</p>`)}</main>`;
+  }
+
   /* ---------- marriage matching ---------- */
   function vMatch() {
     const slot = (k, n) => `<h2>${n}</h2><a class="rowl pick" href="#pick/${k}">${M[k] ? `<span class="t"><b>${bdate(M[k])}</b><small>${esc(pname(M[k].place))}, ${when(M[k])}</small></span><span class="v">${t('change')}</span>` : `<span class="t"><b>${t('choose')}</b></span>`}</a>`;
@@ -456,12 +480,12 @@
   /* ---------- help ---------- */
   function vHelp() {
     return top(`<h1>${t('nHelp')}</h1>`) + `<main><h2>${t('lang')}</h2>${seg('lang', LANGS, lang)}<h2>${t('size')}</h2>${seg('size', [0, 1, 2].map(i => [i, t('s' + i)]), size)}
-      ${WEB ? `<h2>${t('getApp')}</h2>${dlBtn('getapp')}<ol class="steps"><li>${t('dl1')}</li><li>${t('dl2')}</li><li>${t('dl3')}</li></ol><p><small>${t('dl4')}</small></p>` : ''}<h2>${t('howUse')}</h2><ul class="tips">${[1, 2, 3, 4, 5].map(i => `<li>${t('u' + i)}</li>`).join('')}</ul><h2>${t('words')}</h2><p>${t('wordsT')}</p>${fold(t('starQ'), '', null, `<p>${t('starA')}</p>`)}${(X ? X.HELP.map(s => s.split(' | ')) : C.HELP).map(([q, a]) => fold(q, '', null, `<p>${a}</p>`)).join('')}
+      ${WEB ? `<h2>${t('getApp')}</h2>${dlBtn('getapp')}<ol class="steps"><li>${t('dl1')}</li><li>${t('dl2')}</li><li>${t('dl3')}</li></ol><p><small>${t('dl4')}</small></p>` : ''}<h2>${t('howUse')}</h2><ul class="tips">${[1, 2, 3, 6, 4, 5].map(i => `<li>${t('u' + i)}</li>`).join('')}</ul><h2>${t('words')}</h2><p>${t('wordsT')}</p>${fold(t('starQ'), '', null, `<p>${t('starA')}</p>`)}${(X ? X.HELP.map(s => s.split(' | ')) : C.HELP).map(([q, a]) => fold(q, '', null, `<p>${a}</p>`)).join('')}
       <h2>${t('believe')}</h2><p>${t('d1')} ${t('d2')}</p><p>${t('bel1')}</p><p>${t('bel2')}</p><button type="button" class="link" id="again">${t('notice')}</button><h2>${t('forAst')}</h2>${fold(t('techT'), '', null, [1, 2, 3, 4, 5].map(i => `<p>${t('tech' + i)}</p>`).join(''))}</main>`;
   }
 
   /* ---------- router ---------- */
-  const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, help: vHelp, match: vMatch, result: vResult, day: vDay }, TAB = { day: 'answers', topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
+  const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, past: vPast, help: vHelp, match: vMatch, result: vResult, day: vDay }, TAB = { day: 'answers', topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
   const route = () => (location.hash || '').slice(1).split('/')[0], arg = () => (location.hash || '').split('/')[1] || '';
   function render(keep) {
     tint(false); if (intro) return vIntro();
@@ -471,7 +495,7 @@
     if (r !== 'new' && r !== 'pick' && (!V[r] || (!B && !free))) { if (r !== 'home') history.replaceState(null, '', '#home'); last = from = null; F = null; document.body.classList.remove('lock'); tint(true); home(keep); if (!keep) window.scrollTo(0, 0); return; }
     if (window.NightSky) window.NightSky.stop();
     if (!V[r]) { if (last) from = last.replace(/\/$/, ''); last = null; document.body.classList.remove('lock'); app.className = keep ? '' : 'go fwd'; form(); if (!keep) window.scrollTo(0, 0); return; }
-    const ORD = ['answers', 'chart', 'timing', 'today', 'help'], was = last && last.split('/')[0], deep = x => (x in TAB ? 1 : 0), moved = last !== key;
+    const ORD = ['answers', 'chart', 'timing', 'today', 'past', 'help'], was = last && last.split('/')[0], deep = x => (x in TAB ? 1 : 0), moved = last !== key;
     app.className = !moved || keep ? '' : was && deep(was) !== deep(r) ? (deep(r) ? 'go fwd' : 'go bwd') : was && !deep(r) ? (ORD.indexOf(r) > ORD.indexOf(was) ? 'go fwd' : 'go bwd') : 'go';
     const oldA = app.querySelector('.nav [aria-current]'), ox = oldA ? oldA.offsetLeft : null, ow = oldA ? oldA.offsetWidth : 0;
     if (B) make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + (B ? nav(TAB[r] || r) : '') + sh; if (sh && keep) app.classList.add('still');

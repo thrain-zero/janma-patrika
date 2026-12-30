@@ -364,5 +364,5 @@
     for (const m of c.dasha) for (const a of m.sub) if (a.end > from && a.start < to && linked(c, a.lord, def)) out.push({ m: m.lord, a: a.lord, start: a.start, end: a.end, tone: antarTone(c, m.lord, a.lord).tone });
     return out;
   }
-  return { lagnaParts, sky, almanac, topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise };
+  return { lagnaParts, sky, almanac, topic, linked, windows, PL, SEVEN, LORD, NAK_LORD, YEARS, IST, DAY, chart, lonAt, lagna, ayanamsa, toTime, signOf, nakOf, navamsa, dasamsa, houseFrom, transits, ingresses, sadeSati, vimshottari, subPeriods, dashaAt, moonDay, panchang, strength, antarTone, ashtakavarga, sunrise, REL, EXALT, MOOLA };
 });

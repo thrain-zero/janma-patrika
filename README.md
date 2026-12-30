@@ -1,6 +1,6 @@
 # Janma Patrika
 
-A Vedic (Jyotish) birth chart and reading in English, Odia and Hindi: chart, plain-language answers, timing, daily transits and marriage matching.
+A Vedic (Jyotish) birth chart and reading in English, Odia and Hindi: chart, plain-language answers, timing, daily transits, marriage matching and a past-life tab.
 
 **This was made completely using AI, with astrology information found on the internet. It is not based on any scientific fact or evidence. Treat it only as leisure and fun, and do not use it to make decisions about health, money, marriage or anything important.**
 
@@ -11,7 +11,7 @@ It is a static site. Everything is calculated in the browser, and birth details 
 ## Get it
 
 - Website: https://thrain-zero.github.io/janma-patrika/
-- Android app (Android 7 or newer): [Janma-Patrika.apk](Janma-Patrika.apk). Version 2.1 has a new signing key: uninstall 2.0 or older first, which removes charts saved in the app
+- Android app (Android 7 or newer): [Janma-Patrika.apk](Janma-Patrika.apk). Version 2.2 installs over 2.1. If you still have 2.0 or older, uninstall it first, which removes charts saved in the app
 
 ## Run it
 
@@ -24,3 +24,4 @@ Open `index.html`, or serve the folder with `python3 -m http.server`.
 - Source Serif 4, Noto Serif Devanagari and Noto Serif Oriya, SIL Open Font Licence
 - The coloured nebula on the homepage is painted, in the style of James Webb telescope pictures; only the stars, Moon and planets are real
 - Star positions from the Hipparcos catalogue through [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3 licence
+- Past-life stories retold briefly from the Sanskrit of the Karma Vipaka Samhita, read on [TransLiteral Foundations](https://www.transliteral.org); rules from Brihat Jataka 25.14 and Phaladeepika 14.24 to 14.29, read on [Wisdom Library](https://www.wisdomlib.org)
