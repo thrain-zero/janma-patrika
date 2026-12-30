@@ -236,8 +236,8 @@
     }
     const fs = p => houseFrom(pl[p].sign, pl.Su.sign), s2 = star.filter(p => fs(p) === 2), s12 = star.filter(p => fs(p) === 12);
     if (s2.length && s12.length) add('ubha', 'Ubhayachari yoga', 1, { ps: s2.concat(s12) });
-    else if (s2.length) add('vesi', 'Vesi yoga', s2.every(p => !c.benefic(p)) ? 0 : 1, { ps: s2 });
-    else if (s12.length) add('vasi', 'Vasi yoga', s12.every(p => !c.benefic(p)) ? 0 : 1, { ps: s12 });
+    else if (s2.length) { const x = s2.every(p => !c.benefic(p)); add(x ? 'vesim' : 'vesi', x ? 'Vesi yoga, malefic' : 'Vesi yoga', x ? -1 : 1, { ps: s2 }); }
+    else if (s12.length) { const x = s12.every(p => !c.benefic(p)); add(x ? 'vasim' : 'vasi', x ? 'Vasi yoga, malefic' : 'Vasi yoga', x ? -1 : 1, { ps: s12 }); }
     if (pl.Su.sign === pl.Me.sign) add('budha', 'Budha-Aditya yoga', pl.Me.combust ? 0 : 1, {});
     if (pl.Mo.sign === pl.Ma.sign) add('chma', 'Chandra-Mangala yoga', 0, {});
     const ben = ['Me', 'Ju', 'Ve'];

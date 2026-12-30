@@ -3,7 +3,7 @@ const REG = {}; 'Andaman & Nicobar|अंडमान और निकोबा�
 const T = `
 good || Good || अच्छा || ଭଲ
 mixed || Mixed || मिला-जुला || ମିଶ୍ରିତ
-care || Take care || ध्यान दें || ଯତ୍ନ ନିଅନ୍ତୁ
+care || Weak || कमज़ोर || ଦୁର୍ବଳ
 strong || Strong || मज़बूत || ମଜବୁତ
 average || Average || सामान्य || ମଧ୍ୟମ
 weak || Weak || कमज़ोर || ଦୁର୍ବଳ
@@ -158,9 +158,9 @@ lv1 || It has average strength, so expect about half the effect. || इसका
 lv2 || It is strong in your chart, so expect the full effect. || यह कुंडली में मज़बूत है, इसलिए पूरा फल समझें। || ଏହା କୁଣ୍ଡଳୀରେ ମଜବୁତ, ତେଣୁ ପୂରା ଫଳ ଭାବନ୍ତୁ।
 fromP || From {0}, which sits here. || {0} से, जो यहाँ बैठा है। || {0}ଙ୍କଠାରୁ, ଯିଏ ଏଠାରେ ଅଛନ୍ତି।
 lookG || {0} looks at this house and supports it. || {0} की दृष्टि इस भाव को सहारा देती है। || {0}ଙ୍କ ଦୃଷ୍ଟି ଏହି ଭାବକୁ ସାହାଯ୍ୟ କରେ।
-lookB || {0} looks at this house and adds pressure. || {0} की दृष्टि इस भाव पर दबाव डालती है। || {0}ଙ୍କ ଦୃଷ୍ଟି ଏହି ଭାବ ଉପରେ ଚାପ ଦିଏ।
-saOwn || Like a ruler: respected and placed in charge of people and places. || शासक की तरह: सम्मानित, लोगों और स्थानों की ज़िम्मेदारी। || ଶାସକ ଭଳି: ସମ୍ମାନିତ, ଲୋକ ଓ ସ୍ଥାନର ଦାୟିତ୍ୱ।
-moWane || Sensitive and changeable; strength and confidence grow with support and rest. || संवेदनशील और बदलता मन; साथ और आराम से ताक़त बढ़ती है। || ସମ୍ବେଦନଶୀଳ ଓ ବଦଳୁଥିବା ମନ; ସାଥ ଓ ବିଶ୍ରାମରେ ବଳ ବଢ଼େ।
+lookB || {0} looks at this house and harms it. || {0} की दृष्टि इस भाव को हानि पहुँचाती है। || {0}ଙ୍କ ଦୃଷ୍ଟି ଏହି ଭାବକୁ କ୍ଷତି କରେ।
+saOwn || Equal to a ruler, and head of a city or town. || शासक के समान, और नगर या पुर के मुखिया। || ଶାସକଙ୍କ ସମାନ, ଓ ନଗର ବା ସହରର ମୁଖିଆ।
+moWane || Your Moon was waning, and the verse turns the good result around: a weak body, fear, no power and no wealth. || आपका चंद्र कृष्ण पक्ष का है, और श्लोक इसमें फल उलटा बताता है: कमज़ोर शरीर, भय, न शक्ति न धन। || ଆପଣଙ୍କ ଚନ୍ଦ୍ର କୃଷ୍ଣ ପକ୍ଷର, ଓ ଶ୍ଲୋକ ଏଥିରେ ଫଳ ଓଲଟା କହେ: ଦୁର୍ବଳ ଶରୀର, ଭୟ, କ୍ଷମତା ନାହିଁ ଓ ଧନ ନାହିଁ।
 ask || What would you like to know? || आप क्या जानना चाहते हैं? || ଆପଣ କ'ଣ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?
 lifeNow || Your life now || आपका अभी का जीवन || ଆପଣଙ୍କ ବର୍ତ୍ତମାନ ଜୀବନ
 phase || This phase of life || जीवन का यह दौर || ଜୀବନର ଏହି ସମୟ
@@ -173,12 +173,12 @@ belief || These answers come from old Indian astrology books. They are tradition
 says || What your chart says || आपकी कुंडली क्या कहती है || ଆପଣଙ୍କ କୁଣ୍ଡଳୀ କ'ଣ କହେ
 favour || In your favour || आपके पक्ष में || ଆପଣଙ୍କ ପକ୍ଷରେ
 both || Some of both || कुछ अच्छा, कुछ कठिन || କିଛି ଭଲ, କିଛି କଷ୍ଟ
-careful || Be careful about || इन बातों का ध्यान रखें || ଏସବୁକୁ ଧ୍ୟାନ ଦିଅନ୍ତୁ
+careful || Against you || आपके विरुद्ध || ଆପଣଙ୍କ ବିପକ୍ଷରେ
 when || When? || कब? || କେବେ?
 unkDates || The birth time is not known, so these dates can be wrong by a year or more. || जन्म समय पता नहीं है, इसलिए ये तारीख़ें एक साल या ज़्यादा आगे-पीछे हो सकती हैं। || ଜନ୍ମ ସମୟ ଜଣା ନାହିଁ, ତେଣୁ ଏହି ତାରିଖ ବର୍ଷେ ବା ଅଧିକ ଆଗପଛ ହୋଇପାରେ।
 better || Better times || बेहतर समय || ଭଲ ସମୟ
-slow || Go slowly || धीरे चलें || ଧୀରେ ଚାଲନ୍ତୁ
-noBetter || No strongly favourable period stands out in the next 15 years. Steady effort matters more than timing here. || अगले 15 सालों में कोई ख़ास शुभ समय नहीं दिखता। यहाँ समय से ज़्यादा लगातार मेहनत ज़रूरी है। || ଆଗାମୀ 15 ବର୍ଷରେ କୌଣସି ବିଶେଷ ଶୁଭ ସମୟ ଦେଖାଯାଉ ନାହିଁ। ଏଠାରେ ସମୟଠାରୁ ନିରନ୍ତର ପରିଶ୍ରମ ଅଧିକ ଜରୁରୀ।
+slow || Difficult times || कठिन समय || କଷ୍ଟର ସମୟ
+noBetter || No strongly favourable period comes in the next 15 years. || अगले 15 सालों में कोई विशेष शुभ समय नहीं आता। || ଆଗାମୀ 15 ବର୍ଷରେ କୌଣସି ବିଶେଷ ଶୁଭ ସମୟ ଆସୁନାହିଁ।
 now || Now || अभी || ବର୍ତ୍ତମାନ
 work || What work suits you? || आपको कौन सा काम जँचता है? || ଆପଣଙ୍କୁ କେଉଁ କାମ ମାନେ?
 govt || What about a government job? || सरकारी नौकरी? || ସରକାରୀ ଚାକିରି?
@@ -202,9 +202,9 @@ karaka || The planets that stand for this topic: {0}. || इस विषय क
 seen || How others see you || लोग आपको कैसे देखते हैं || ଲୋକେ ଆପଣଙ୍କୁ କିପରି ଦେଖନ୍ତି
 inside || How you feel inside || आप भीतर से कैसे हैं || ଆପଣ ଭିତରୁ କିପରି
 star || Your birth star || आपका जन्म नक्षत्र || ଆପଣଙ୍କ ଜନ୍ମ ନକ୍ଷତ୍ର
-fLag || From your rising sign (Lagna), {0} || आपके लग्न {0} से || ଆପଣଙ୍କ ଲଗ୍ନ {0}ରୁ
-fMoon || From your Moon sign (rashi), {0} || आपकी चंद्र राशि {0} से || ଆପଣଙ୍କ ଚନ୍ଦ୍ର ରାଶି {0}ରୁ
-fNak || From your nakshatra, {0} || आपके नक्षत्र {0} से || ଆପଣଙ୍କ ନକ୍ଷତ୍ର {0}ରୁ
+fLag || From your rising sign (Lagna), {0}. Phaladeepika ch. 9, verse {1}. || आपके लग्न {0} से। फलदीपिका, अध्याय 9, श्लोक {1}। || ଆପଣଙ୍କ ଲଗ୍ନ {0}ରୁ। ଫଳଦୀପିକା, ଅଧ୍ୟାୟ 9, ଶ୍ଲୋକ {1}।
+fMoon || From your Moon sign (rashi), {0}. Phaladeepika ch. 9, verses {1} and 13. || आपकी चंद्र राशि {0} से। फलदीपिका, अध्याय 9, श्लोक {1} और 13। || ଆପଣଙ୍କ ଚନ୍ଦ୍ର ରାଶି {0}ରୁ। ଫଳଦୀପିକା, ଅଧ୍ୟାୟ 9, ଶ୍ଲୋକ {1} ଓ 13।
+fNak || From your nakshatra, {0}. Brihat Samhita ch. 101 and Brihat Jataka ch. 16. They say it comes fully true only when the Moon is strong. || आपके नक्षत्र {0} से। बृहत् संहिता, अध्याय 101 और बृहत् जातक, अध्याय 16। उनके अनुसार पूरा फल तभी मिलता है जब चंद्र बली हो। || ଆପଣଙ୍କ ନକ୍ଷତ୍ର {0}ରୁ। ବୃହତ୍ ସଂହିତା, ଅଧ୍ୟାୟ 101 ଓ ବୃହତ୍ ଜାତକ, ଅଧ୍ୟାୟ 16। ସେମାନଙ୍କ ମତରେ ଚନ୍ଦ୍ର ବଳବାନ ଥିଲେ ହିଁ ପୂରା ଫଳ ମିଳେ।
 c1 || Your birth chart || आपकी जन्म कुंडली || ଆପଣଙ୍କ ଜନ୍ମ କୁଣ୍ଡଳୀ
 c9 || Your marriage chart || आपकी विवाह कुंडली || ଆପଣଙ୍କ ବିବାହ କୁଣ୍ଡଳୀ
 c10 || Your career chart || आपकी करियर कुंडली || ଆପଣଙ୍କ କ୍ୟାରିୟର କୁଣ୍ଡଳୀ
@@ -268,11 +268,11 @@ hereN || No planet sits here. That is normal; most charts have empty houses. The
 second || This chart is used as a second opinion. For the full reading, open the same house in the birth chart. || यह कुंडली दूसरी राय के लिए है। पूरा फल पढ़ने के लिए जन्म कुंडली में यही भाव खोलें। || ଏହି କୁଣ୍ଡଳୀ ଦ୍ୱିତୀୟ ମତ ପାଇଁ। ପୂରା ଫଳ ପାଇଁ ଜନ୍ମ କୁଣ୍ଡଳୀରେ ସେହି ଭାବ ଖୋଲନ୍ତୁ।
 ph1 || A good phase || अच्छा दौर || ଭଲ ସମୟ
 ph0 || A mixed phase || मिला-जुला दौर || ମିଶ୍ରିତ ସମୟ
-phm || A phase to go slowly || धीरे चलने का दौर || ଧୀରେ ଚାଲିବାର ସମୟ
+phm || A difficult phase || कठिन दौर || କଷ୍ଟର ସମୟ
 focus || Until {0}. The focus is on: {1}. || {0} तक। ध्यान इन पर है: {1}। || {0} ପର୍ଯ୍ୟନ୍ତ। ଧ୍ୟାନ ଏସବୁ ଉପରେ: {1}।
 bigger || The bigger picture || बड़ी तस्वीर || ବଡ଼ ଚିତ୍ର
 bigT || You are in a long period led by {0}: {1}. It is about: {2}. || आप {0} के लंबे समय में हैं: {1}। यह इनसे जुड़ा है: {2}। || ଆପଣ {0}ଙ୍କ ଦୀର୍ଘ ସମୟରେ ଅଛନ୍ତି: {1}। ଏହା ଏସବୁ ବିଷୟରେ: {2}।
-bookS || What the old books say about {0} placed like yours: || ऐसे स्थित {0} के बारे में पुराने ग्रंथ कहते हैं: || ଏପରି ସ୍ଥିତ {0}ଙ୍କ ବିଷୟରେ ପୁରୁଣା ଗ୍ରନ୍ଥ କହେ:
+bookS || What the old book says about {0} placed like yours (BPHS ch. 47): || ऐसे स्थित {0} के बारे में पुराना ग्रंथ कहता है (बृहत् पाराशर, अध्याय 47): || ଏପରି ସ୍ଥିତ {0}ଙ୍କ ବିଷୟରେ ପୁରୁଣା ଗ୍ରନ୍ଥ କହେ (ବୃହତ୍ ପାରାଶର, ଅଧ୍ୟାୟ 47):
 within || Within it, {0} leads now: || इसके भीतर अभी {0} का समय है: || ତା ଭିତରେ ବର୍ତ୍ତମାନ {0}ଙ୍କ ସମୟ:
 slowNow || Slow planets now || अभी धीमे ग्रह || ବର୍ତ୍ତମାନ ଧୀର ଗ୍ରହ
 fJu || From Jupiter, the helper || शुभ गुरु से || ଶୁଭ ଗୁରୁଙ୍କଠାରୁ
@@ -283,7 +283,7 @@ sade || Sade Sati || साढ़े साती || ସାଢ଼େସାତି
 ss1 || You are in Sade Sati until {0}. || आप {0} तक साढ़े साती में हैं। || ଆପଣ {0} ପର୍ଯ୍ୟନ୍ତ ସାଢ଼େସାତିରେ ଅଛନ୍ତି।
 ss2 || You are not in Sade Sati now. The next one begins in {0}. || आप अभी साढ़े साती में नहीं हैं। अगली {0} में शुरू होगी। || ଆପଣ ବର୍ତ୍ତମାନ ସାଢ଼େସାତିରେ ନାହାନ୍ତି। ପରବର୍ତ୍ତୀଟି {0}ରେ ଆରମ୍ଭ ହେବ।
 ss3 || You are not in Sade Sati now. || आप अभी साढ़े साती में नहीं हैं। || ଆପଣ ବର୍ତ୍ତମାନ ସାଢ଼େସାତିରେ ନାହାନ୍ତି।
-ssT || It is a stretch of about seven and a half years when Saturn passes near your birth Moon. Tradition calls it a time of more duty and slower reward. Many people build something lasting in it. || लगभग साढ़े सात साल, जब शनि आपके जन्म चंद्र के पास से गुज़रता है। परंपरा इसे ज़्यादा ज़िम्मेदारी और धीमे फल का समय कहती है। बहुत से लोग इसी में कुछ टिकाऊ बनाते हैं। || ପ୍ରାୟ ସାଢ଼େ ସାତ ବର୍ଷ, ଯେତେବେଳେ ଶନି ଆପଣଙ୍କ ଜନ୍ମ ଚନ୍ଦ୍ର ପାଖ ଦେଇ ଯାଏ। ପରମ୍ପରା ଏହାକୁ ଅଧିକ ଦାୟିତ୍ୱ ଓ ଧୀର ଫଳର ସମୟ କହେ। ଅନେକ ଲୋକ ଏହି ସମୟରେ ସ୍ଥାୟୀ କିଛି ଗଢ଼ନ୍ତି।
+ssT || About seven and a half years when Saturn passes the 12th, 1st and 2nd places from your birth Moon. The Phaladeepika (ch. 26) gives for these: first, tiring work without result, loss of money to enemies, and illness of spouse and children; then disease and funeral rites; then loss of money and of children. || लगभग साढ़े सात साल, जब शनि आपके जन्म चंद्र से 12वें, पहले और दूसरे स्थान से गुज़रता है। फलदीपिका (अध्याय 26) इनका फल कहती है: पहले निष्फल मेहनत, शत्रुओं से धन हानि, और जीवनसाथी व संतान की बीमारी; फिर रोग और अंतिम संस्कार; फिर धन और संतान की हानि। || ପ୍ରାୟ ସାଢ଼େ ସାତ ବର୍ଷ, ଯେତେବେଳେ ଶନି ଆପଣଙ୍କ ଜନ୍ମ ଚନ୍ଦ୍ରଙ୍କଠାରୁ 12ଶ, ପ୍ରଥମ ଓ ଦ୍ୱିତୀୟ ସ୍ଥାନ ଦେଇ ଯାଏ। ଫଳଦୀପିକା (ଅଧ୍ୟାୟ 26) ଏହାର ଫଳ କହେ: ପ୍ରଥମେ ନିଷ୍ଫଳ ପରିଶ୍ରମ, ଶତ୍ରୁଙ୍କ ଯୋଗୁ ଧନ ହାନି, ଓ ଜୀବନସାଥୀ ଓ ସନ୍ତାନଙ୍କ ରୋଗ; ତା ପରେ ରୋଗ ଓ ଅନ୍ତିମ ସଂସ୍କାର; ତା ପରେ ଧନ ଓ ସନ୍ତାନ ହାନି।
 ssAll || All Sade Sati dates || साढ़े साती की सभी तारीख़ें || ସାଢ଼େସାତିର ସବୁ ତାରିଖ
 sp1 || Beginning || शुरुआत || ଆରମ୍ଭ
 sp2 || Middle || मध्य || ମଧ୍ୟ
@@ -292,8 +292,8 @@ allP || All long periods (mahadasha) || सभी लंबे समय (मह
 dw2 || A good day || अच्छा दिन || ଭଲ ଦିନ
 dw1 || A fairly good day || ठीक-ठाक अच्छा दिन || ମୋଟାମୋଟି ଭଲ ଦିନ
 dw0 || A mixed day || मिला-जुला दिन || ମିଶ୍ରିତ ଦିନ
-dwm1 || A quiet day || शांत दिन || ଶାନ୍ତ ଦିନ
-dwm2 || A day to go slowly || धीरे चलने का दिन || ଧୀରେ ଚାଲିବାର ଦିନ
+dwm1 || A fairly bad day || कुछ ख़राब दिन || ଟିକେ ଖରାପ ଦିନ
+dwm2 || A bad day || ख़राब दिन || ଖରାପ ଦିନ
 today || Today || आज || ଆଜି
 tomorrow || Tomorrow || आने वाला कल || ଆସନ୍ତାକାଲି
 yesterday || Yesterday || बीता कल || ଗତକାଲି
@@ -319,14 +319,14 @@ nModern || * A modern idea, not found in the old books. || * यह आधुन
 nKoota || * Books give slightly different points for this part, so another app or priest may get a slightly different total. || * इस भाग के अंक अलग-अलग ग्रंथों में थोड़े अलग हैं, इसलिए दूसरे ऐप या पंडित का कुल अंक थोड़ा अलग हो सकता है। || * ଏହି ଭାଗର ଅଙ୍କ ଭିନ୍ନ ଭିନ୍ନ ଗ୍ରନ୍ଥରେ ଟିକେ ଅଲଗା, ତେଣୁ ଅନ୍ୟ ଆପ୍ ବା ପଣ୍ଡିତଙ୍କ ମୋଟ ଅଙ୍କ ଟିକେ ଅଲଗା ହୋଇପାରେ।
 nDate || * Not on the published 2027 list we compared. Other almanacs may skip this day. || * यह दिन 2027 की उस प्रकाशित सूची में नहीं है जिससे मिलान किया गया। दूसरे पंचांग इसे छोड़ सकते हैं। || * ଯେଉଁ ପ୍ରକାଶିତ 2027 ତାଲିକା ସହ ମିଳାଯାଇଛି, ସେଥିରେ ଏହି ଦିନ ନାହିଁ। ଅନ୍ୟ ପଞ୍ଜିକା ଏହାକୁ ଛାଡ଼ିପାରେ।
 nDateC || Only 2027 dates, except March, were compared with a published list. || केवल 2027 की तारीख़ें (मार्च छोड़कर) प्रकाशित सूची से मिलाई गई हैं। || କେବଳ 2027ର ତାରିଖ (ମାର୍ଚ୍ଚ ଛାଡ଼ି) ପ୍ରକାଶିତ ତାଲିକା ସହ ମିଳାଯାଇଛି।
-nOwn || * Good, Mixed and Take care are this app's own summary, not words from the old books. || * "अच्छा", "मिला-जुला" और "ध्यान दें" इस ऐप का अपना सार है, पुराने ग्रंथों के शब्द नहीं। || * "ଭଲ", "ମିଶ୍ରିତ" ଓ "ଯତ୍ନ ନିଅନ୍ତୁ" ଏହି ଆପର ନିଜ ସାରାଂଶ, ପୁରୁଣା ଗ୍ରନ୍ଥର ଶବ୍ଦ ନୁହେଁ।
-nTimes || * Better and slower times are this app's own reading of the periods. || * बेहतर और धीमे समय इस ऐप ने दशाओं से स्वयं निकाले हैं। || * ଭଲ ଓ ଧୀର ସମୟ ଏହି ଆପ୍ ଦଶାରୁ ନିଜେ ବାହାର କରିଛି।
+nOwn || * Good, Mixed and Weak are this app's own summary, not words from the old books. || * "अच्छा", "मिला-जुला" और "कमज़ोर" इस ऐप का अपना सार है, पुराने ग्रंथों के शब्द नहीं। || * "ଭଲ", "ମିଶ୍ରିତ" ଓ "ଦୁର୍ବଳ" ଏହି ଆପର ନିଜ ସାରାଂଶ, ପୁରୁଣା ଗ୍ରନ୍ଥର ଶବ୍ଦ ନୁହେଁ।
+nTimes || * Better and difficult times are this app's own reading of the periods. || * बेहतर और कठिन समय इस ऐप ने दशाओं से स्वयं निकाले हैं। || * ଭଲ ଓ କଷ୍ଟର ସମୟ ଏହି ଆପ୍ ଦଶାରୁ ନିଜେ ବାହାର କରିଛି।
 nEdgeL || * Your Lagna is very close to the edge of a sign. If the birth time is off by a few minutes, the Lagna and houses may change. || * आपका लग्न राशि के किनारे के बहुत पास है। जन्म समय कुछ मिनट ग़लत हो तो लग्न और भाव बदल सकते हैं। || * ଆପଣଙ୍କ ଲଗ୍ନ ରାଶିର ଧାରର ବହୁତ ପାଖରେ। ଜନ୍ମ ସମୟ କିଛି ମିନିଟ୍ ଭୁଲ ଥିଲେ ଲଗ୍ନ ଓ ଭାବ ବଦଳିପାରେ।
 nEdgeM || * Your birth Moon is very close to the edge of a star. Another app may show the next star, and the period dates would change. || * आपका जन्म चंद्र नक्षत्र के किनारे के बहुत पास है। दूसरा ऐप अगला नक्षत्र दिखा सकता है, और दशा की तारीख़ें बदल जाएँगी। || * ଆପଣଙ୍କ ଜନ୍ମ ଚନ୍ଦ୍ର ନକ୍ଷତ୍ରର ଧାରର ବହୁତ ପାଖରେ। ଅନ୍ୟ ଆପ୍ ପାଖ ନକ୍ଷତ୍ର ଦେଖାଇପାରେ, ଓ ଦଶାର ତାରିଖ ବଦଳିଯିବ।
 starQ || What does * mean? || * का क्या अर्थ है? || * ର ଅର୍ଥ କ'ଣ?
 starA || The sources differ, or the old book could not be read, or it is this app's own summary. A short note beside it says which. || स्रोतों में अंतर है, या पुराना ग्रंथ पढ़ा नहीं जा सका, या यह इस ऐप का अपना सार है। पास का छोटा नोट बताता है कि कौन सी बात है। || ଉତ୍ସରେ ଭିନ୍ନତା ଅଛି, ବା ପୁରୁଣା ଗ୍ରନ୍ଥ ପଢ଼ିହେଲା ନାହିଁ, ବା ଏହା ଏହି ଆପର ନିଜ ସାରାଂଶ। ପାଖର ଛୋଟ ଟିପ୍ପଣୀ କେଉଁଟି ତାହା କହେ।
 words || What the words mean || शब्दों का अर्थ || ଶବ୍ଦର ଅର୍ଥ
-wordsT || Good means better than most charts. Mixed means about average. Take care means it needs more attention. In lists, + helps, − asks for care and ± is a bit of both. || "अच्छा" यानी ज़्यादातर कुंडलियों से बेहतर। "मिला-जुला" यानी सामान्य। "ध्यान दें" यानी ज़्यादा ध्यान चाहिए। सूची में + शुभ है, − में सावधानी चाहिए और ± में दोनों हैं। || "ଭଲ" ଅର୍ଥ ଅଧିକାଂଶ କୁଣ୍ଡଳୀଠାରୁ ଭଲ। "ମିଶ୍ରିତ" ଅର୍ଥ ସାଧାରଣ। "ଯତ୍ନ ନିଅନ୍ତୁ" ଅର୍ଥ ଅଧିକ ଧ୍ୟାନ ଦରକାର। ତାଲିକାରେ + ଶୁଭ, − ରେ ସାବଧାନତା ଓ ± ରେ ଦୁଇଟିଯାକ।
+wordsT || Good means better than most charts. Mixed means about average. Weak means below most charts. In lists, + is a good result, − is a bad result and ± is some of both. || "अच्छा" यानी ज़्यादातर कुंडलियों से बेहतर। "मिला-जुला" यानी सामान्य। "कमज़ोर" यानी ज़्यादातर कुंडलियों से कम। सूची में + अच्छा फल है, − बुरा फल है और ± में दोनों हैं। || "ଭଲ" ଅର୍ଥ ଅଧିକାଂଶ କୁଣ୍ଡଳୀଠାରୁ ଭଲ। "ମିଶ୍ରିତ" ଅର୍ଥ ସାଧାରଣ। "ଦୁର୍ବଳ" ଅର୍ଥ ଅଧିକାଂଶ କୁଣ୍ଡଳୀଠାରୁ କମ୍। ତାଲିକାରେ + ଭଲ ଫଳ, − ଖରାପ ଫଳ ଓ ± ରେ ଦୁଇଟିଯାକ।
 believe || How much should I believe? || कितना मानें? || କେତେ ବିଶ୍ୱାସ କରିବେ?
 bel1 || The planet positions and period dates are calculated by standard astronomy and were checked on 1,500 random births against the Swiss Ephemeris. || ग्रहों की स्थिति और तारीख़ें मानक खगोल गणना से हैं और 1,500 जन्मों पर स्विस एफ़ेमेरिस से जाँची गई हैं। || ଗ୍ରହ ସ୍ଥିତି ଓ ତାରିଖ ମାନକ ଜ୍ୟୋତିର୍ବିଜ୍ଞାନ ଗଣନାରୁ ଆସିଛି ଓ 1,500 ଜନ୍ମ ଉପରେ ସ୍ୱିସ୍ ଏଫିମେରିସ୍ ସହ ଯାଞ୍ଚ ହୋଇଛି।
 bel2 || The readings are tradition. Scientific studies have not found that astrology can predict events. Rely on doctors, facts and people you trust. || यहाँ लिखे फल परंपरा से आते हैं। वैज्ञानिक अध्ययनों में यह नहीं पाया गया कि ज्योतिष घटनाएँ बता सकता है। डॉक्टर, तथ्यों और भरोसेमंद लोगों पर निर्भर रहें। || ଫଳ ପରମ୍ପରାରୁ ଆସିଛି। ବୈଜ୍ଞାନିକ ଅଧ୍ୟୟନରେ ଜ୍ୟୋତିଷ ଘଟଣା କହିପାରେ ବୋଲି ମିଳିନାହିଁ। ଡାକ୍ତର, ତଥ୍ୟ ଓ ଭରସାଯୋଗ୍ୟ ଲୋକଙ୍କ ଉପରେ ନିର୍ଭର କରନ୍ତୁ।
@@ -335,8 +335,16 @@ mName || Marriage matching || विवाह मिलान || ବିବାହ
 mSub || Compare two charts and find good dates || दो कुंडलियाँ मिलाएँ, शुभ तारीख़ें देखें || ଦୁଇଟି କୁଣ୍ଡଳୀ ମିଳାନ୍ତୁ, ଶୁଭ ତାରିଖ ଦେଖନ୍ତୁ
 mIntro || Enter the birth details of both people. The app compares their birth Moons by the traditional 36-point method. || दोनों का जन्म विवरण भरें। ऐप पारंपरिक 36 गुण विधि से दोनों के जन्म चंद्र का मिलान करता है। || ଦୁହିଁଙ୍କ ଜନ୍ମ ବିବରଣୀ ଦିଅନ୍ତୁ। ଆପ୍ ପାରମ୍ପରିକ 36 ଗୁଣ ପଦ୍ଧତିରେ ଦୁହିଁଙ୍କ ଜନ୍ମ ଚନ୍ଦ୍ର ମିଳାଏ।
 mSame || Both entries are the same. Enter two different people. || दोनों विवरण एक जैसे हैं। दो अलग लोगों का विवरण भरें। || ଦୁଇଟି ବିବରଣୀ ସମାନ। ଦୁଇ ଜଣ ଅଲଗା ଲୋକଙ୍କ ବିବରଣୀ ଦିଅନ୍ତୁ।
-srcB || (BPHS ch. 24) || (बृहत् पाराशर, अध्याय 24) || (ବୃହତ୍ ପାରାଶର, ଅଧ୍ୟାୟ 24)
-srcP || (Phaladeepika ch. 8) || (फलदीपिका, अध्याय 8) || (ଫଳଦୀପିକା, ଅଧ୍ୟାୟ 8)
+srcB || (BPHS ch. 24, verse {0}) || (बृहत् पाराशर, अध्याय 24, श्लोक {0}) || (ବୃହତ୍ ପାରାଶର, ଅଧ୍ୟାୟ 24, ଶ୍ଲୋକ {0})
+harms || Harmful || अशुभ || ଅଶୁଭ
+srcT || Planet movements: Phaladeepika ch. 26. || ग्रहों की चाल: फलदीपिका, अध्याय 26। || ଗ୍ରହଙ୍କ ଗତି: ଫଳଦୀପିକା, ଅଧ୍ୟାୟ 26।
+srcD || (BPHS ch. 47) || (बृहत् पाराशर, अध्याय 47) || (ବୃହତ୍ ପାରାଶର, ଅଧ୍ୟାୟ 47)
+suL0 || Aries is rising, so the verse adds eye disease. || मेष लग्न होने से श्लोक आँखों का रोग भी कहता है। || ମେଷ ଲଗ୍ନ ହେତୁ ଶ୍ଲୋକ ଆଖି ରୋଗ ମଧ୍ୟ କହେ।
+suL3 || Cancer is rising, so the verse adds cataract. || कर्क लग्न होने से श्लोक मोतियाबिंद भी कहता है। || କର୍କଟ ଲଗ୍ନ ହେତୁ ଶ୍ଲୋକ ମୋତିଆବିନ୍ଦୁ ମଧ୍ୟ କହେ।
+suL4 || Leo is rising, so the verse adds night blindness. || सिंह लग्न होने से श्लोक रतौंधी भी कहता है। || ସିଂହ ଲଗ୍ନ ହେତୁ ଶ୍ଲୋକ ରାତିକଣା ମଧ୍ୟ କହେ।
+suL6 || Libra is rising, so the verse adds poverty and loss of children. || तुला लग्न होने से श्लोक ग़रीबी और संतान की हानि भी कहता है। || ତୁଳା ଲଗ୍ନ ହେତୁ ଶ୍ଲୋକ ଦାରିଦ୍ର୍ୟ ଓ ସନ୍ତାନ ହାନି ମଧ୍ୟ କହେ।
+hard || Difficult || कठिन || କଷ୍ଟକର
+srcP || (Phaladeepika ch. 8, verse {0}) || (फलदीपिका, अध्याय 8, श्लोक {0}) || (ଫଳଦୀପିକା, ଅଧ୍ୟାୟ 8, ଶ୍ଲୋକ {0})
 amL || am || रात-सुबह (AM) || ରାତି-ସକାଳ (AM)
 pmL || pm || दिन-शाम (PM) || ଦିନ-ସନ୍ଧ୍ୟା (PM)
 groom || Groom || वर || ବର
@@ -384,10 +392,10 @@ mPriest || Almanacs differ, so please confirm the final date and time with your 
 mNote || This is only what traditional astrology suggests. A score cannot measure love, respect or character, and many happy couples score low. Marry only by both people's free choice. || यह केवल पारंपरिक ज्योतिष का सुझाव है। अंक प्रेम, सम्मान या चरित्र नहीं माप सकते, और बहुत से सुखी जोड़ों के अंक कम होते हैं। विवाह केवल दोनों की अपनी मर्ज़ी से करें। || ଏହା କେବଳ ପାରମ୍ପରିକ ଜ୍ୟୋତିଷର ପରାମର୍ଶ। ଅଙ୍କ ଭଲପାଇବା, ସମ୍ମାନ ବା ଚରିତ୍ର ମାପିପାରେ ନାହିଁ, ଓ ଅନେକ ସୁଖୀ ଦମ୍ପତିଙ୍କ ଅଙ୍କ କମ୍ ଥାଏ। ବିବାହ କେବଳ ଦୁହିଁଙ୍କ ନିଜ ଇଚ୍ଛାରେ କରନ୍ତୁ।
 mUnk || A birth time is missing. If the Moon changed its star or sign that day, choose the part of the day below; the score can change with it. || एक जन्म समय नहीं है। उस दिन चंद्र ने नक्षत्र या राशि बदली हो तो नीचे दिन का हिस्सा चुनें; उससे अंक बदल सकते हैं। || ଗୋଟିଏ ଜନ୍ମ ସମୟ ନାହିଁ। ସେଦିନ ଚନ୍ଦ୍ର ନକ୍ଷତ୍ର ବା ରାଶି ବଦଳାଇଥିଲେ ତଳେ ଦିନର ଭାଗ ବାଛନ୍ତୁ; ଏହାଦ୍ୱାରା ଅଙ୍କ ବଦଳିପାରେ।
 techT || Books and method || ग्रंथ और विधि || ଗ୍ରନ୍ଥ ଓ ପଦ୍ଧତି
-tech1 || Books: Brihat Parashara Hora Shastra (houses, periods, ashtakavarga), Phaladeepika (yogas, planets in houses, signs, transits), Brihat Samhita and Brihat Jataka (birth stars, wedding stars). The wording is condensed and rewritten, not quoted. For the Sun in houses 1 to 7, fields of work, Neecha bhanga and some vedha pairs, the scanned text was not readable, so the commonly taught version is used. || ग्रंथ: बृहत् पाराशर होरा शास्त्र (भाव, दशा, अष्टकवर्ग), फलदीपिका (योग, भावों में ग्रह, राशि, गोचर), बृहत् संहिता और बृहत् जातक (जन्म नक्षत्र, विवाह नक्षत्र)। शब्द संक्षेप में नए सिरे से लिखे गए हैं। भाव 1 से 7 में सूर्य, काम के क्षेत्र, नीच भंग और कुछ वेध के लिए स्कैन पढ़ा नहीं जा सका, इसलिए प्रचलित रूप लिया गया है। || ଗ୍ରନ୍ଥ: ବୃହତ୍ ପାରାଶର ହୋରା ଶାସ୍ତ୍ର (ଭାବ, ଦଶା, ଅଷ୍ଟକବର୍ଗ), ଫଳଦୀପିକା (ଯୋଗ, ଭାବରେ ଗ୍ରହ, ରାଶି, ଗୋଚର), ବୃହତ୍ ସଂହିତା ଓ ବୃହତ୍ ଜାତକ (ଜନ୍ମ ନକ୍ଷତ୍ର, ବିବାହ ନକ୍ଷତ୍ର)। ଶବ୍ଦ ସଂକ୍ଷେପରେ ନୂଆ କରି ଲେଖାଯାଇଛି। ଭାବ 1ରୁ 7ରେ ସୂର୍ଯ୍ୟ, କାମର କ୍ଷେତ୍ର, ନୀଚ ଭଙ୍ଗ ଓ କିଛି ବେଧ ପାଇଁ ସ୍କାନ୍ ପଢ଼ିହେଲା ନାହିଁ, ତେଣୁ ପ୍ରଚଳିତ ରୂପ ନିଆଯାଇଛି।
-tech2 || Method: Lahiri ayanamsa, whole-sign houses, mean Rahu and Ketu, Vimshottari years of 365.25 days. Births outside India use the birthplace's own clock, with past clock changes taken from this device's time zone records. In India IST is UTC+5:30. For Indian births from September 1942 to October 1945, Indian clocks ran one hour ahead; subtract that hour. Good, Mixed and Take care, the advice and the better times are this app's own summary. Full Shadbala is calculated only for the Sun and Moon, on the Past life tab. || विधि: लाहिरी अयनांश, पूर्ण राशि भाव, मध्यम राहु-केतु, 365.25 दिन का विंशोत्तरी वर्ष। भारत के बाहर के जन्म में वहीं की घड़ी ली जाती है और घड़ी के पुराने बदलाव इस फ़ोन या कंप्यूटर के रिकॉर्ड से आते हैं। भारत में IST यानी UTC+5:30। सितंबर 1942 से अक्टूबर 1945 तक भारत की घड़ियाँ एक घंटा आगे थीं; वह घंटा घटाएँ। अच्छा, मिला-जुला, ध्यान दें, सलाह और बेहतर समय इस ऐप का अपना सार है। पूरा षड्बल केवल सूर्य और चंद्र का, पूर्वजन्म वाले भाग के लिए निकाला गया है। || ପଦ୍ଧତି: ଲାହିରୀ ଅୟନାଂଶ, ପୂର୍ଣ୍ଣ ରାଶି ଭାବ, ମଧ୍ୟମ ରାହୁ-କେତୁ, 365.25 ଦିନର ବିଂଶୋତ୍ତରୀ ବର୍ଷ। ଭାରତ ବାହାରର ଜନ୍ମରେ ସେଠାକାର ଘଣ୍ଟା ନିଆଯାଏ ଓ ଘଣ୍ଟାର ପୁରୁଣା ପରିବର୍ତ୍ତନ ଏହି ଫୋନ ବା କମ୍ପ୍ୟୁଟରର ରେକର୍ଡରୁ ଆସେ। ଭାରତରେ IST ଅର୍ଥାତ୍ UTC+5:30। ସେପ୍ଟେମ୍ବର 1942ରୁ ଅକ୍ଟୋବର 1945 ଯାଏ ଭାରତର ଘଣ୍ଟା ଏକ ଘଣ୍ଟା ଆଗରେ ଥିଲା; ସେହି ଘଣ୍ଟା କମାନ୍ତୁ। ଭଲ, ମିଶ୍ରିତ, ଯତ୍ନ ନିଅନ୍ତୁ, ପରାମର୍ଶ ଓ ଭଲ ସମୟ ଏହି ଆପର ନିଜ ସାରାଂଶ। ପୂରା ଷଡ଼୍‌ବଳ କେବଳ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ରଙ୍କର, ପୂର୍ବଜନ୍ମ ଅଂଶ ପାଇଁ ଗଣନା ହୋଇଛି।
+tech1 || Books: Brihat Parashara Hora Shastra or BPHS (ch. 24 house lords, ch. 47 periods, ashtakavarga), Phaladeepika (ch. 6 yogas, ch. 8 planets in houses, ch. 9 signs, ch. 26 movements), Brihat Samhita and Brihat Jataka (birth stars, wedding stars). They were read in English translation and are retold in short, plain words. Where a verse gives two results, the app picks the one that fits your chart. Fields of work, Neecha bhanga and some vedha pairs follow the commonly taught version. || ग्रंथ: बृहत् पाराशर होरा शास्त्र (अध्याय 24 भावेश, अध्याय 47 दशा, अष्टकवर्ग), फलदीपिका (अध्याय 6 योग, 8 भावों में ग्रह, 9 राशि, 26 गोचर), बृहत् संहिता और बृहत् जातक (जन्म नक्षत्र, विवाह नक्षत्र)। इन्हें अंग्रेज़ी अनुवाद में पढ़कर छोटे, सीधे शब्दों में लिखा गया है। जहाँ श्लोक दो फल देता है, वहाँ ऐप आपकी कुंडली वाला फल चुनता है। काम के क्षेत्र, नीच भंग और कुछ वेध प्रचलित रूप से हैं। || ଗ୍ରନ୍ଥ: ବୃହତ୍ ପାରାଶର ହୋରା ଶାସ୍ତ୍ର (ଅଧ୍ୟାୟ 24 ଭାବେଶ, ଅଧ୍ୟାୟ 47 ଦଶା, ଅଷ୍ଟକବର୍ଗ), ଫଳଦୀପିକା (ଅଧ୍ୟାୟ 6 ଯୋଗ, 8 ଭାବରେ ଗ୍ରହ, 9 ରାଶି, 26 ଗୋଚର), ବୃହତ୍ ସଂହିତା ଓ ବୃହତ୍ ଜାତକ (ଜନ୍ମ ନକ୍ଷତ୍ର, ବିବାହ ନକ୍ଷତ୍ର)। ଏଗୁଡ଼ିକୁ ଇଂରାଜୀ ଅନୁବାଦରେ ପଢ଼ି ଛୋଟ, ସିଧା ଶବ୍ଦରେ ଲେଖାଯାଇଛି। ଯେଉଁଠାରେ ଶ୍ଲୋକ ଦୁଇଟି ଫଳ ଦିଏ, ଆପ୍ ଆପଣଙ୍କ କୁଣ୍ଡଳୀ ସହ ମିଳୁଥିବା ଫଳ ବାଛେ। କାମର କ୍ଷେତ୍ର, ନୀଚ ଭଙ୍ଗ ଓ କିଛି ବେଧ ପ୍ରଚଳିତ ରୂପରେ ଅଛି।
+tech2 || Method: Lahiri ayanamsa, whole-sign houses, mean Rahu and Ketu, Vimshottari years of 365.25 days. Births outside India use the birthplace's own clock, with past clock changes taken from this device's time zone records. In India IST is UTC+5:30. For Indian births from September 1942 to October 1945, Indian clocks ran one hour ahead; subtract that hour. Good, Mixed and Weak, the advice and the better times are this app's own summary. Full Shadbala is calculated only for the Sun and Moon, on the Past life tab. || विधि: लाहिरी अयनांश, पूर्ण राशि भाव, मध्यम राहु-केतु, 365.25 दिन का विंशोत्तरी वर्ष। भारत के बाहर के जन्म में वहीं की घड़ी ली जाती है और घड़ी के पुराने बदलाव इस फ़ोन या कंप्यूटर के रिकॉर्ड से आते हैं। भारत में IST यानी UTC+5:30। सितंबर 1942 से अक्टूबर 1945 तक भारत की घड़ियाँ एक घंटा आगे थीं; वह घंटा घटाएँ। अच्छा, मिला-जुला, कमज़ोर, सलाह और बेहतर समय इस ऐप का अपना सार है। पूरा षड्बल केवल सूर्य और चंद्र का, पूर्वजन्म वाले भाग के लिए निकाला गया है। || ପଦ୍ଧତି: ଲାହିରୀ ଅୟନାଂଶ, ପୂର୍ଣ୍ଣ ରାଶି ଭାବ, ମଧ୍ୟମ ରାହୁ-କେତୁ, 365.25 ଦିନର ବିଂଶୋତ୍ତରୀ ବର୍ଷ। ଭାରତ ବାହାରର ଜନ୍ମରେ ସେଠାକାର ଘଣ୍ଟା ନିଆଯାଏ ଓ ଘଣ୍ଟାର ପୁରୁଣା ପରିବର୍ତ୍ତନ ଏହି ଫୋନ ବା କମ୍ପ୍ୟୁଟରର ରେକର୍ଡରୁ ଆସେ। ଭାରତରେ IST ଅର୍ଥାତ୍ UTC+5:30। ସେପ୍ଟେମ୍ବର 1942ରୁ ଅକ୍ଟୋବର 1945 ଯାଏ ଭାରତର ଘଣ୍ଟା ଏକ ଘଣ୍ଟା ଆଗରେ ଥିଲା; ସେହି ଘଣ୍ଟା କମାନ୍ତୁ। ଭଲ, ମିଶ୍ରିତ, ଦୁର୍ବଳ, ପରାମର୍ଶ ଓ ଭଲ ସମୟ ଏହି ଆପର ନିଜ ସାରାଂଶ। ପୂରା ଷଡ଼୍‌ବଳ କେବଳ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ରଙ୍କର, ପୂର୍ବଜନ୍ମ ଅଂଶ ପାଇଁ ଗଣନା ହୋଇଛି।
 tech3 || Matching: ashtakoota tables as commonly published; vashya and yoni points differ slightly between books. Wedding dates use the 11 marriage stars of Brihat Samhita ch. 100 and avoid Chaturmas, Kharmas, extra months, rikta tithis, Amavasya, Vishti, Vyatipata, Vaidhriti, and hidden Jupiter or Venus. || मिलान: अष्टकूट की प्रचलित सारणियाँ; वश्य और योनि के अंक ग्रंथों में थोड़े अलग हैं। तारीख़ों में बृहत् संहिता अध्याय 100 के 11 विवाह नक्षत्र लिए गए हैं और चातुर्मास, खरमास, अधिक मास, रिक्ता तिथि, अमावस्या, विष्टि, व्यतीपात, वैधृति तथा गुरु-शुक्र अस्त छोड़े गए हैं। || ମେଳ: ଅଷ୍ଟକୂଟର ପ୍ରଚଳିତ ସାରଣୀ; ବଶ୍ୟ ଓ ଯୋନିର ଅଙ୍କ ଗ୍ରନ୍ଥରେ ଟିକେ ଅଲଗା। ତାରିଖ ପାଇଁ ବୃହତ୍ ସଂହିତା ଅଧ୍ୟାୟ 100ର 11ଟି ବିବାହ ନକ୍ଷତ୍ର ନିଆଯାଇଛି ଓ ଚାତୁର୍ମାସ୍ୟ, ଖରମାସ, ଅଧିକ ମାସ, ରିକ୍ତା ତିଥି, ଅମାବାସ୍ୟା, ବିଷ୍ଟି, ବ୍ୟତୀପାତ, ବୈଧୃତି ଓ ଗୁରୁ-ଶୁକ୍ର ଅସ୍ତ ଛାଡ଼ି ଦିଆଯାଇଛି।
-tech4 || Left out on purpose: length of life, death, loss of children, and the character of women and castes. || जानबूझकर छोड़ा गया: आयु, मृत्यु, संतान की हानि, और स्त्रियों या जातियों के चरित्र की बातें। || ଜାଣିଶୁଣି ଛାଡ଼ି ଦିଆଯାଇଛି: ଆୟୁ, ମୃତ୍ୟୁ, ସନ୍ତାନ ହାନି, ଓ ମହିଳା ବା ଜାତିର ଚରିତ୍ର କଥା।
+tech4 || Left out: only words that say your own life will be short, or that your life is in danger. "Wife" is written as "spouse" and "son" mostly as "child", so the reading fits everyone, "king" is often written as "ruler" or "government", and caste words are not used. Everything else is given as the book has it: disease, poverty, theft, affairs, childlessness, and loss of spouse, parents or children. These are the books' views, not proven facts. || छोड़ा गया: केवल वे शब्द जो आपकी अपनी आयु कम या आपके जीवन को ख़तरा बताते हैं। "पत्नी" को "जीवनसाथी" और "पुत्र" को अधिकतर "संतान" लिखा गया है, ताकि फल सबके लिए हो, "राजा" को अक्सर "शासक" या "सरकार", और जाति के शब्द नहीं लिए गए। बाकी सब ग्रंथ जैसा है: रोग, ग़रीबी, चोरी, पराए संबंध, संतानहीनता, और जीवनसाथी, माता-पिता या संतान की हानि। ये ग्रंथों के विचार हैं, सिद्ध तथ्य नहीं। || ଛାଡ଼ି ଦିଆଯାଇଛି: କେବଳ ସେହି ଶବ୍ଦ ଯାହା ଆପଣଙ୍କ ନିଜ ଆୟୁ କମ୍ ବା ଜୀବନ ବିପଦରେ ବୋଲି କହେ। "ପତ୍ନୀ"କୁ "ଜୀବନସାଥୀ" ଓ "ପୁଅ"କୁ ଅଧିକାଂଶ "ସନ୍ତାନ" ଲେଖାଯାଇଛି, ଯାହା ସମସ୍ତଙ୍କ ପାଇଁ ଖାପ ଖାଏ, "ରାଜା"କୁ ଅନେକ ସମୟରେ "ଶାସକ" ବା "ସରକାର", ଓ ଜାତିର ଶବ୍ଦ ନିଆଯାଇ ନାହିଁ। ବାକି ସବୁ ଗ୍ରନ୍ଥ ଭଳି: ରୋଗ, ଦାରିଦ୍ର୍ୟ, ଚୋରି, ପର ସମ୍ପର୍କ, ସନ୍ତାନହୀନତା, ଓ ଜୀବନସାଥୀ, ମାତା-ପିତା ବା ସନ୍ତାନ ହାନି। ଏହା ଗ୍ରନ୍ଥର ମତ, ପ୍ରମାଣିତ ତଥ୍ୟ ନୁହେଁ।
 tech5 || Credits: Astronomy Engine by Don Cross (MIT). Places from GeoNames (CC BY 4.0). Star positions from the Hipparcos catalogue through d3-celestial by Olaf Frohn (BSD-3). Milky Way: NASA's Scientific Visualization Studio / Ernie Wright, from ESA Gaia data. Source Serif 4, Noto Serif Devanagari and Noto Serif Oriya fonts (SIL OFL). || श्रेय: Astronomy Engine, Don Cross (MIT)। स्थान GeoNames से (CC BY 4.0)। फ़ॉन्ट Source Serif 4, Noto Serif Devanagari और Noto Serif Oriya (SIL OFL)। तारों की जगहें: Hipparcos सूची, d3-celestial, Olaf Frohn (BSD-3)। आकाशगंगा: NASA's Scientific Visualization Studio / Ernie Wright, ESA Gaia। || ଶ୍ରେୟ: Astronomy Engine, Don Cross (MIT)। ସ୍ଥାନ GeoNamesରୁ (CC BY 4.0)। ଫଣ୍ଟ Source Serif 4, Noto Serif Devanagari ଓ Noto Serif Oriya (SIL OFL)। ତାରାଙ୍କ ସ୍ଥାନ: Hipparcos ସୂଚୀ, d3-celestial, Olaf Frohn (BSD-3)। ଆକାଶଗଙ୍ଗା: NASA's Scientific Visualization Studio / Ernie Wright, ESA Gaia।
 h1 || health || सेहत || ସ୍ୱାସ୍ଥ୍ୟ
 h2 || money || पैसा || ଟଙ୍କା
