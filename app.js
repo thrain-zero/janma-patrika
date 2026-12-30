@@ -67,7 +67,7 @@
   const setSize = () => { document.documentElement.style.fontSize = [20, 23, 26][size] + 'px'; };
   const when = b => b.unk ? t('unkT') : clock((b.h % 12) + (b.ap === 'pm' ? 12 : 0), ':' + String(b.mi).padStart(2, '0') + (b.s !== '' ? ':' + String(b.s).padStart(2, '0') : '')) + (b.place.tz ? ' (' + utcName(offAt(b.place.tz, msOf(b))) + ')' : X ? '' : '\u00A0IST');
   const bdate = b => b.d + ' ' + mon(b.m - 1) + ' ' + b.y;
-  let B = get('birth', null), K = null, sade = null, split = null, F = null, adding = null, pos = {}, last = null, lastY = 0, intro = getS('intro') === '1' ? 0 : 1;
+  let B = get('birth', null), K = null, sade = null, split = null, F = null, adding = null, from = null, pos = {}, last = null, lastY = 0, intro = getS('intro') === '1' ? 0 : 1;
   let view = { div: 1, style: getS('style') || 'East', off: 0 }, M = {}; try { localStorage.removeItem('jp.' + 'match'); } catch (e) { }
 
   /* ---------- places ---------- */
@@ -112,13 +112,33 @@
     app.className = 'go'; app.innerHTML = `<div class="formpage"><main>${body}</main></div>`; window.scrollTo(0, 0);
   }
 
+  /* ---------- home: a night sky over a small hill ---------- */
+  const WEB = /^http/.test(location.protocol), APK = 'Janma-Patrika.apk';
+  const CHILD = `<path stroke="none" transform="translate(5.5 9) rotate(25 97 50)" d="M76.6 33.6C73.8 32.6 72.6 31 73.7 29.4C74.8 28 75.8 27.2 76.2 25.2C74.6 23 75.6 20.6 77.6 20.2C77.2 17.2 79.8 15.2 82 15.8C83.4 12.8 87 12 89.2 13.2C91.6 10.6 95.4 10.8 97.2 12.6C100.4 11 103.6 12.2 104.6 14.6C108 14.4 110 17 109.8 19.6C112.8 20.8 113.8 23.8 112.8 26.2C115 28.2 115 31.4 113.4 33.2C114.6 36 113.4 38.8 111.4 39.8C111.4 43 109.2 45.2 106.8 45.4C105.6 47.8 103.4 48.8 101.4 48.6L102 60H88.5L89 50.8C85 51 81.4 49.4 80.7 46.4C80.4 44.8 80.7 43.8 80.1 42.8C78.8 42.3 78.2 41.3 78.5 40.2C77.6 39.5 77.5 38.3 78 37.4C77 36.4 76.4 35 76.6 33.6Z"/><path stroke="none" d="M93 58.5C98 55.5 106 55.8 111 59.5C117 64 118.5 71 117.6 80C116.4 95 113 109 107.5 121H73C73.6 106 80 86 87.5 68.5C88.8 64.5 90 60.5 93 58.5Z"/><path fill="none" stroke-width="8" d="M112.5 67C119 78 125 91 128.5 104L132 118.5"/><path stroke="none" d="M127.5 115.5C132 114 140 116.5 142 122H126Z"/><path stroke="none" d="M88 101L60.5 79.8C55.5 76.2 49.2 78 47 84L37.6 112.5C33.5 115.5 28.5 116.5 27.5 122H49.5L50.8 114.5L59.3 94.6L80 113Z"/><path stroke="none" d="M82 108.5L42 111.2C37 111.7 34 115 33.5 122H86Z"/><path fill="none" stroke-width="6.8" d="M93.5 69C88.5 77.5 78 81.5 63.5 81.8"/>`;
+  const stand = () => { // a place under the viewer's own sky: the largest town in the device's time zone
+    const p = PLC.find(x => x.z === HERE); if (p && (HERE || /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''))) return p;
+    return { lat: 30, lon: offAt(HERE || 'UTC', Date.now()) / 240000 };
+  };
+  const dlBtn = c => `<a class="${c}" href="${APK}?v=20" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
+  function home(keep) {
+    const P0 = stand(), many = people().length;
+    app.className = keep ? 'still' : ''; app.innerHTML = `<div class="home"><div class="hs${keep ? ' lit' : ''}" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>
+      <main class="hg"><svg class="hill" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C20 50 38 15 57 14C70 13 84 15 100 25V61H0Z"/></svg><svg class="kid" viewBox="0 0 160 124" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">${CHILD}</g></svg>
+      <div class="hb">${B ? `<a class="hbtn pri" href="#answers"><span><b>${t('openMine')}</b><small>${bdate(B)}, ${esc(pname(B.place))}</small></span></a><a class="hbtn" href="#new"><span><b>${t('newC')}</b></span></a>` : `<a class="hbtn pri" href="#new"><span><b>${t('makeC')}</b></span></a>${many ? `<a class="hbtn" href="#new"><span><b>${t('saved')}</b></span></a>` : ''}`}<a class="hbtn" href="#match"><span><b>${t('mName')}</b></span></a>${WEB ? dlBtn('hbtn dl') : ''}</div>
+      <div class="hl" role="group" aria-label="${t('lang')}">${LANGS.map(([k, n]) => `<button type="button" data-hl="${k}" aria-pressed="${k === lang}">${n}</button>`).join('')}</div>
+      <p class="hc">${P0.n ? t('skyNow', esc(native(P0) || P0.n)) : t('skyNow0')}</p></main></div>`;
+    const c = app.querySelectorAll('canvas'), g = app.querySelector('.hg'); if (window.NightSky) window.NightSky.start(c[0], c[1], () => g.offsetTop - 6, P0, window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  const tint = night => { document.documentElement.classList.toggle('night', night); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = night ? '#050916' : '#E3EBF2'; if (!WEB) document.title = night ? 'night' : 'day'; }; // the app reads the title to colour the phone's own bars
+
   /* ---------- form ---------- */
   function form() {
     F = F || { d: '', m: '', y: '', h: '', mi: '', s: '', ap: 'am', unk: false, place: null };
     const opt = (arr, v) => arr.map(([k, n]) => `<option value="${k}"${String(k) === String(v) ? ' selected' : ''}>${n}</option>`).join(''), ps = adding ? [] : people(); // saved charts are never offered for matching
-    app.innerHTML = `<div class="formpage"><main>${adding || B ? `<a class="btn" href="#${adding ? 'match' : 'answers'}">${t('back')}</a>` : LOGO}
-      <h1${adding || B ? ' style="margin-top:18px"' : ''}>${adding ? t(adding === 'g' ? 'fG' : 'fB') : t('app')}</h1>${adding ? '' : `<p class="big">${t('fIntro')}</p>${seg('lang', LANGS, lang)}`}
-      ${ps.length ? `<fieldset><legend>${t('saved')}</legend><ul class="ppl">${ps.map((b, i) => `<li><button type="button" data-open="${i}">${bdate(b)}<small>${esc(pname(b.place))}, ${when(b)}</small></button>${`<button type="button" class="del" data-del="${i}" aria-label="${t('remove')} ${bdate(b)}">${t('remove')}</button>`}</li>`).join('')}</ul></fieldset><h2>${t('newC')}</h2>` : ''}
+    app.innerHTML = `<div class="formpage"><main><a class="btn" href="#${adding ? 'match' : B && from ? from : 'home'}">${t('back')}</a>
+      <h1 style="margin-top:18px">${adding ? t(adding === 'g' ? 'fG' : 'fB') : t('newC')}</h1>${adding ? '' : `<p class="big">${t('fIntro')}</p>${seg('lang', LANGS, lang)}`}
+      ${ps.length ? `<fieldset><legend>${t('saved')}</legend><ul class="ppl">${ps.map((b, i) => `<li><button type="button" data-open="${i}">${bdate(b)}<small>${esc(pname(b.place))}, ${when(b)}</small></button>${`<button type="button" class="del" data-del="${i}" aria-label="${t('remove')} ${bdate(b)}">${t('remove')}</button>`}</li>`).join('')}</ul></fieldset><h2>${t('dob0')}</h2>` : ''}
       <form id="f" novalidate>
       <fieldset><legend>${t('dob')}</legend><div class="row"><input type="text" inputmode="numeric" maxlength="2" id="d" aria-label="${t('day')}" placeholder="${t('day')}" value="${esc(F.d)}"><select id="m" aria-label="${t('month')}" style="flex:1.8 1 0">${opt([['', t('month')]].concat(MON.map((x, i) => [i + 1, mon(i)])), F.m)}</select><input type="text" inputmode="numeric" maxlength="4" id="y" aria-label="${t('year')}" placeholder="${t('year')}" value="${esc(F.y)}" style="flex:1.2 1 0"></div></fieldset>
       <fieldset><legend>${t('pob')}</legend><input type="text" id="pl" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="${t('pob')}" placeholder="${t('town')}" value="${F.place ? esc(pname(F.place)) : ''}"><ul class="sug" id="sug" hidden></ul>
@@ -164,7 +184,7 @@
     F = null;
     if (adding) { M[adding] = b; adding = null; go('match'); return; }
     remember(b);
-    B = b; put('birth', B); K = null; view.div = 1; view.off = 0; pos = {}; go('answers');
+    B = b; put('birth', B); K = null; view.div = 1; view.off = 0; pos = {}; if (route() === 'new') { history.replaceState(null, '', '#answers'); render(); } else go('answers');
   }
   const go = h => { if (location.hash === '#' + h) render(); else location.hash = '#' + h; };
   const msOf = b => born(b).ms;
@@ -189,7 +209,7 @@
   const NAV = [['answers', 'nAnswers'], ['chart', 'nChart'], ['timing', 'nTiming'], ['today', 'nToday'], ['help', 'nHelp']];
   const aa = () => `<button type="button" class="btn" id="aa" aria-label="${t('size')}: ${t('s' + size)}">${lang === 'hi' ? 'अआ' : lang === 'or' ? 'ଅଆ' : 'Aa'}</button>`;
   function top(inner, back) {
-    return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
+    return `<div class="top"><div><div class="meta">${back ? `<a class="btn" href="#${back}">${t('back')}</a>` : `<a class="hm" href="#home" aria-label="${t('homeL')}">${LOGO.replace('class="logo"', 'class="mark"')}</a><span>${bdate(B)}, ${when(B)}<br>${esc(pname(B.place))}</span>`}<span class="btns">${aa()}${back ? '' : `<button type="button" class="btn" id="chg">${t('change')}</button>`}</span></div>${inner}</div></div>`;
   }
   const nav = a => `<nav class="nav" aria-label="${t('nHelp')}"><i class="ind"></i>${NAV.map(([k, n]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${t(n)}</a>`).join('')}</nav>`;
   const say = (raw, cite) => `<li class="${raw[0] === '+' ? 'p' : raw[0] === '-' ? 'n' : ''}">${esc(raw.slice(1))}${cite ? `<cite>${cite}</cite>` : ''}</li>`;
@@ -391,7 +411,7 @@
   /* ---------- marriage matching ---------- */
   function vMatch() {
     const slot = (k, n) => `<h2>${n}</h2><a class="rowl pick" href="#pick/${k}">${M[k] ? `<span class="t"><b>${bdate(M[k])}</b><small>${esc(pname(M[k].place))}, ${when(M[k])}</small></span><span class="v">${t('change')}</span>` : `<span class="t"><b>${t('choose')}</b></span>`}</a>`;
-    return top(`<h1>${t('mName')}</h1><p class="big">${t('mIntro')}</p>`, 'answers') + `<main>${slot('g', t('groom'))}${slot('b', t('bride'))}<div id="err" class="err" role="alert" hidden></div><button type="button" class="cta" id="mgo">${t('mGo')}</button></main>`;
+    return top(`<h1>${t('mName')}</h1><p class="big">${t('mIntro')}</p>`, B ? 'answers' : 'home') + `<main>${slot('g', t('groom'))}${slot('b', t('bride'))}<div id="err" class="err" role="alert" hidden></div><button type="button" class="cta" id="mgo">${t('mGo')}</button></main>`;
   }
   const age = (b, n) => Date.UTC(b.y + n, b.m - 1, b.d) - J.IST;
   function vResult() {
@@ -430,7 +450,7 @@
   /* ---------- help ---------- */
   function vHelp() {
     return top(`<h1>${t('nHelp')}</h1>`) + `<main><h2>${t('lang')}</h2>${seg('lang', LANGS, lang)}<h2>${t('size')}</h2>${seg('size', [0, 1, 2].map(i => [i, t('s' + i)]), size)}
-      <h2>${t('howUse')}</h2><ul class="tips">${[1, 2, 3, 4, 5].map(i => `<li>${t('u' + i)}</li>`).join('')}</ul><h2>${t('words')}</h2><p>${t('wordsT')}</p>${fold(t('starQ'), '', null, `<p>${t('starA')}</p>`)}${(X ? X.HELP.map(s => s.split(' | ')) : C.HELP).map(([q, a]) => fold(q, '', null, `<p>${a}</p>`)).join('')}
+      ${WEB ? `<h2>${t('getApp')}</h2>${dlBtn('getapp')}<ol class="steps"><li>${t('dl1')}</li><li>${t('dl2')}</li><li>${t('dl3')}</li></ol><p><small>${t('dl4')}</small></p>` : ''}<h2>${t('howUse')}</h2><ul class="tips">${[1, 2, 3, 4, 5].map(i => `<li>${t('u' + i)}</li>`).join('')}</ul><h2>${t('words')}</h2><p>${t('wordsT')}</p>${fold(t('starQ'), '', null, `<p>${t('starA')}</p>`)}${(X ? X.HELP.map(s => s.split(' | ')) : C.HELP).map(([q, a]) => fold(q, '', null, `<p>${a}</p>`)).join('')}
       <h2>${t('believe')}</h2><p>${t('d1')} ${t('d2')}</p><p>${t('bel1')}</p><p>${t('bel2')}</p><button type="button" class="link" id="again">${t('notice')}</button><h2>${t('forAst')}</h2>${fold(t('techT'), '', null, [1, 2, 3, 4, 5].map(i => `<p>${t('tech' + i)}</p>`).join(''))}</main>`;
   }
 
@@ -438,14 +458,17 @@
   const V = { answers: vAnswers, topic: vTopic, area: vArea, chart: vChart, timing: vTiming, today: vToday, help: vHelp, match: vMatch, result: vResult, day: vDay }, TAB = { day: 'answers', topic: 'answers', area: 'answers', match: 'answers', result: 'answers' };
   const route = () => (location.hash || '').slice(1).split('/')[0], arg = () => (location.hash || '').split('/')[1] || '';
   function render(keep) {
-    if (intro) return vIntro();
+    tint(false); if (intro) return vIntro();
     const r = route(), a = arg(), key = r === 'chart' ? r : r + '/' + a, y = window.scrollY; if (last && last !== key) pos[last] = lastY; job++;
     if (r === 'pick') { const n = a === 'b' ? 'b' : 'g'; if (adding !== n) F = M[n] ? Object.assign({}, M[n]) : null; adding = n; } else { if (adding) F = null; adding = null; }
-    if (!V[r] || !B) { last = null; document.body.classList.remove('lock'); app.className = keep ? '' : 'go fwd'; form(); if (!keep) window.scrollTo(0, 0); return; }
+    const free = r === 'match' || r === 'result'; // matching needs no chart of one's own
+    if (r !== 'new' && r !== 'pick' && (!V[r] || (!B && !free))) { if (r !== 'home') history.replaceState(null, '', '#home'); last = from = null; F = null; document.body.classList.remove('lock'); tint(true); home(keep); if (!keep) window.scrollTo(0, 0); return; }
+    if (window.NightSky) window.NightSky.stop();
+    if (!V[r]) { if (last) from = last.replace(/\/$/, ''); last = null; document.body.classList.remove('lock'); app.className = keep ? '' : 'go fwd'; form(); if (!keep) window.scrollTo(0, 0); return; }
     const ORD = ['answers', 'chart', 'timing', 'today', 'help'], was = last && last.split('/')[0], deep = x => (x in TAB ? 1 : 0), moved = last !== key;
     app.className = !moved || keep ? '' : was && deep(was) !== deep(r) ? (deep(r) ? 'go fwd' : 'go bwd') : was && !deep(r) ? (ORD.indexOf(r) > ORD.indexOf(was) ? 'go fwd' : 'go bwd') : 'go';
     const oldA = app.querySelector('.nav [aria-current]'), ox = oldA ? oldA.offsetLeft : null, ow = oldA ? oldA.offsetWidth : 0;
-    make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + nav(TAB[r] || r) + sh; if (sh && keep) app.classList.add('still');
+    if (B) make(); const sh = r === 'chart' && a ? sheet(a) : ''; app.innerHTML = V[r](a) + (B ? nav(TAB[r] || r) : '') + sh; if (sh && keep) app.classList.add('still');
     const cur = app.querySelector('.nav [aria-current]'), ind = app.querySelector('.ind'); if (cur && ind) { ind.style.width = cur.offsetWidth + 'px'; ind.style.transform = `translateX(${cur.offsetLeft}px)`; if (ox !== null && ox !== cur.offsetLeft && ind.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) ind.animate([{ transform: `translateX(${ox}px)`, width: ow + 'px' }, { transform: `translateX(${cur.offsetLeft}px)`, width: cur.offsetWidth + 'px' }], { duration: 320, easing: 'cubic-bezier(.3,.9,.3,1)' }); } document.body.classList.toggle('lock', !!sh);
     window.scrollTo(0, keep || last === key ? y : r === 'answers' ? pos[key] || 0 : 0); last = key; lastY = window.scrollY; if (sh) app.querySelector('.sheet').focus({ preventScroll: true }); if (document.getElementById('dates')) findDates();
   }
@@ -466,12 +489,13 @@
     if ((n = q('[data-lang]'))) { setLang(n.dataset.lang); intro = 2; render(); return; }
     if (x.id === 'inext') { if (intro === 2) intro = 3; else { intro = 0; putS('intro', '1'); } render(); return; }
     if (x.id === 'again') { intro = 2; render(); return; }
+    if ((n = q('[data-hl]'))) { setLang(n.dataset.hl); render(true); return; }
     if (x.id === 'chg') { F = null; location.hash = '#new'; return; }
     if (x.id === 'aa') { size = (size + 1) % 3; putS('size', size); setSize(); render(true); return; }
     if (x.id === 'mgo') { if (M.g && M.b && !same(M.g, M.b)) go('result'); else { const r = document.getElementById('err'); r.textContent = t(M.g && M.b ? 'mSame' : 'mBoth'); r.hidden = false; } return; }
     if (x.id === 'close' || x.id === 'shade') { shut(); return; }
     if ((n = q('[data-open]'))) { const b = people()[+n.dataset.open]; if (B && same(b, B)) use(b); else ask(t('askO'), `${bdate(b)}, ${when(b)}<br>${esc(pname(b.place))}`, t('open'), () => use(b)); return; }
-    if ((n = q('[data-del]'))) { const i = +n.dataset.del, b = people()[i]; ask(t('askD'), `${bdate(b)}, ${esc(pname(b.place))}<br>${t('askD2')}`, t('remove'), () => { const p = people(); p.splice(i, 1); put('people', p); render(true); }); return; }
+    if ((n = q('[data-del]'))) { const i = +n.dataset.del, b = people()[i]; ask(t('askD'), `${bdate(b)}, ${esc(pname(b.place))}<br>${t('askD2')}`, t('remove'), () => { const p = people(); p.splice(i, 1); put('people', p); if (B && same(b, B)) { B = K = null; put('birth', null); } render(true); }); return; }
     if ((n = q('[data-p]'))) { openSheet('p' + n.dataset.p); return; }
     if ((n = q('.hit'))) { openSheet('h' + n.dataset.h); return; }
     if ((n = q('[data-seg] button'))) { const id = n.parentNode.dataset.seg, v = n.dataset.v; if (n.getAttribute('aria-pressed') === 'true') return;
@@ -481,5 +505,5 @@
   });
   app.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.hit, .bd'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet(g.dataset.h ? 'h' + g.dataset.h : 'p' + g.dataset.p); } if (e.key === 'Escape' && arg() && route() === 'chart') shut(); });
   window.addEventListener('hashchange', () => { if (!(route() === 'chart' && arg())) opened = false; render(); });
-  setLang(lang); setSize(); if (B) { remember(B); if (!V[route()]) history.replaceState(null, '', '#answers'); } render();
+  setLang(lang); setSize(); if (B) remember(B); if (!route()) history.replaceState(null, '', '#home'); render();
 })();

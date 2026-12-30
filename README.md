@@ -8,6 +8,11 @@ Births anywhere in the world are supported: about 235,000 cities, towns and vill
 
 It is a static site. Everything is calculated in the browser, and birth details are kept only in that browser.
 
+## Get it
+
+- Website: https://thrain-zero.github.io/janma-patrika/
+- Android app (Android 7 or newer): [Janma-Patrika.apk](Janma-Patrika.apk)
+
 ## Run it
 
 Open `index.html`, or serve the folder with `python3 -m http.server`.
@@ -17,3 +22,4 @@ Open `index.html`, or serve the folder with `python3 -m http.server`.
 - [Astronomy Engine](https://github.com/cosinekitty/astronomy) by Don Cross, MIT licence
 - Place names from [GeoNames](https://www.geonames.org), CC BY 4.0
 - Source Serif 4, Noto Serif Devanagari and Noto Serif Oriya, SIL Open Font Licence
+- Star positions from the Hipparcos catalogue through [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3 licence
