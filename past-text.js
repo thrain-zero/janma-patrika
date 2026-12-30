@@ -1,118 +1,118 @@
 /* Past-life stories: one line for each quarter of the 27 birth stars, Ashwini 1 to Revati 4.
-   Retold briefly from the Sanskrit of the Karma Vipaka Samhita, not quoted. See the note in the app for what was left out. */
+   Retold briefly from the Sanskrit of the Karma Vipaka Samhita, not quoted, and not softened. See the note in the app. */
 (function (root) {
 const L = s => s.trim().split('\n'), W = s => { const o = { en: {}, hi: {}, or: {} }; L(s).forEach(l => { const a = l.split('|'); o.en[a[0]] = a[1]; o.hi[a[0]] = a[2]; o.or[a[0]] = a[3]; }); return o; };
 root.PastText = {
-// what followed | what is said of this life | what the book asks
+// what followed | good said of this life | what the book asks | hardships | gifts (metal, weight, shape) | more
 codes: L(`
-naraka jackal worm|wealth family|feed gayatri tryambaka ekadashi
-naraka donkey lizard||feed gayatri harivamsha magha
-svarga|wealth|water harivamsha
-naraka bull||gayatri coconut
-naraka snake donkey|wealth|feed water tryambaka surya shiva
-satya||feed gayatri
-svarga|wealth|shiva
-naraka pig cat vulture||feed water gopala
-satya|family|gayatri jataveda shiva chandi harivamsha
-naraka elephant tiger worm||feed gayatri tryambaka
-naraka ghost crow jackal|great|jataveda harivamsha
-naraka bull pig|wealth|feed water garden gayatri
-naraka rooster||water garden shiva
-svarga|wealth dharma|feed tryambaka shiva ekadashi magha
-yaksha||feed lamp elders gopala sunfast magha
-naraka bull donkey||feed surya magha
-surya|wealth|gayatri durga gaya magha
-naraka crow deer ram|dance|feed gayatri jataveda
-svarga|wealth|gayatri tryambaka
-naraka donkey wolf||sixth feed gayatri tryambaka jataveda surya
-satya|wealth fame|sixth feed gayatri
-svarga|wealth|eighth
-naraka cat crow||tulsi gayatri tryambaka jataveda
-naraka crow buffalo heron|family|gayatri shiva harivamsha
-naraka ghost owl|wealth land service|eighth feed water peepal gayatri shiva chandi harivamsha
-svarga|skill fame victory|eighth feed gayatri shiva vishnu harivamsha
-naraka tiger buffalo|royal wealth|feed gayatri shiva chandi harivamsha
-naraka jackal crow|skill devotion speech learning|gayatri surya harivamsha sunfast
-naraka demon jackal|wealth|sixth feed gayatri jataveda
-naraka cat lizard||gayatri coconut
-satya|wealth family|feed water garden gayatri
-svarga bull|wealth beauty|tryambaka shiva
-naraka snake vulture||gayatri surya durga coconut
-naraka elephant|wealth|tenth gayatri
-gandharva|wealth virtue devotion|sixth water jataveda
-naraka frog bear||sixth vishnu
-vishnu|wealth devotion|sixth gayatri harivamsha
-naraka dog pig|wealth|eighth feed water gayatri jataveda bharata
-naraka|wealth|feed garden gayatri shiva harivamsha
-naraka buffalo tiger mouse crow elephant|wealth|gayatri jataveda magha
-naraka lizard bull||sixth gayatri
-naraka rooster chakra|family|eighth garden gayatri
-naraka deer|wealth stories|feed gayatri harivamsha
-satya|family wealth wise|sixth feed water gayatri jataveda
-svarga|family wealth devotion|sixth gayatri harivamsha sunfast coconut
-naraka tiger jackal crow||sixth gayatri shiva harivamsha
-naraka snake vulture rooster|wealth skill wise|eighth gayatri tryambaka magha
-naraka ghost cat||saints vishnu harivamsha
-naraka dog bull|wealth|eighth feed jataveda
-satya|wealth|eighth water tulsi gayatri harivamsha ekadashi
-naraka cat rooster||tulsi gayatri surya magha
-satya|wealth family|sixth water vishnu harivamsha
-naraka donkey||eighth feed garden gayatri jataveda
-satya|family wealth|sixth gayatri govinda harivamsha ekadashi magha
-svarga|wealth beauty guests skill wise|sixth water shiva
-svarga|great|sixth gayatri sunfast magha
-naraka pig jackal|wealth learning virtue|eighth water vishnu
-naraka tiger wolf||tulsi lamp gayatri vishnu govinda
-naraka buffalo|wealth|sixth feed gayatri
-svarga||gayatri vishnu
-naraka buffalo bull horse||shiva shivaratri
-naraka snake|wealth|eighth gayatri jataveda coconut
-naraka donkey||tenth water surya
-svarga|wealth|sixth feed gayatri surya
-naraka tiger crow rooster||gayatri surya durga harivamsha
-yaksha monkey bear|wealth skill beauty|eighth surya sunfast
-naraka elephant tortoise crow|great|quarter feed gayatri tryambaka jataveda harivamsha magha
-satya|wealth marriage|jataveda sunfast pitr
-naraka crow||eighth feed water gayatri magha
-naraka snake mongoose|courage learning rulers wealth|sixth shiva chandi harivamsha ekadashi pitr
-naraka dog bull|wealth|water gayatri shiva purnima
-svarga|wealth|eighth feed gayatri jataveda surya gopala harivamsha
-brahma||sixth gayatri tryambaka jataveda
-naraka donkey wolf|healing|shiva harivamsha pitr
-naraka tiger|family wealth|sixth water gayatri
-naraka tiger goat cat|wealth learning|eighth gayatri lakshmi
-naraka heron frog crow|wealth learning beauty|sixth water garden gayatri jataveda sunfast magha
-svarga crow chakra swan|wealth|feed lakshmi
-naraka pig bear parrot|wealth|feed gayatri tryambaka jataveda magha
-svarga||sixth shiva chandi
-naraka monkey donkey horse|wealth|sixth feed gayatri govinda
-naraka elephant tortoise monitor|fortune wise rulers wealth|sixth feed gayatri sunfast coconut
-satya|wealth learning|sixth feed water garden gayatri jataveda
-naraka rooster crow dove|family learning|eighth gayatri coconut
-gandharva swan deer|fortune courage dharma|sixth feed watergift water gayatri chandi purana
-naraka wolf donkey bear||watergift gayatri
-naraka wolf donkey ram|wealth|sixth feed gayatri shiva magha coconut
-satya|wealth|eighth feed watergift peepal gayatri vishnu ekadashi
-naraka cat tiger rooster|wealth skill speech|sixth feed gayatri tryambaka pitr
-naraka crocodile tortoise||gayatri jataveda sunfast
-naraka buffalo pig|wealth learning virtue speech royal|eighth feed water garden gayatri
-naraka tiger vulture crow|wealth|sixth feed gayatri surya coconut
-naraka frog lizard|wealth|feed watergift surya ekadashi
-naraka hawk camel jackal|wealth|sixth feed gayatri jataveda harivamsha ekadashi
-naraka wolf pig donkey||sixth feed shiva vishnu
-svarga|wealth|sixth feed surya shiva chandi harivamsha
-svarga|wealth learning family|eighth gayatri tryambaka jataveda harivamsha sunfast
-satya|wealth royal wise|sixth feed gayatri tryambaka lakshmi coconut
-naraka monitor lizard sparrow|wealth|eighth feed ganesha
-naraka donkey buffalo|wealth service virtue|feed gopala
-naraka snake rooster worm|family devotion|feed elders shiva
-naraka bull bear goat|wealth|sixth feed water gayatri
-naraka tiger monkey|wealth virtue|feed shiva
-naraka pig bear buffalo|wealth|feed watergift gayatri magha
-naraka deer jackal goat|wealth|sixth feed gayatri jataveda shiva
-naraka tiger cat|wise beauty devotion|feed tulsi gayatri vishnu gopala harivamsha
-naraka pig crow cat|wealth|eighth feed gayatri tryambaka jataveda
-naraka ghost pig|wealth service|sixth feed gayatri vishnu
+naraka jackal worm|wealth family|feed gayatri tryambaka ekadashi|noson|colours bull g10:priestson|
+naraka donkey lizard||feed gayatri harivamsha magha|line cough wifeill|ten bed g15:image|
+svarga|wealth|water harivamsha|noson die|ten|
+naraka bull||gayatri coconut|soncut one|cow|
+naraka snake donkey|wealth|feed water tryambaka surya shiva|nokid goldgirl after||
+satya||feed gayatri|nokid leprosy|kapila|self pros
+svarga|wealth|shiva|noson misc girls fever|bull g5:bull|
+naraka pig cat vulture||feed water gopala|die ill fever|g5:deer s0:birds|bad
+satya|family|gayatri jataveda shiva chandi harivamsha|noson die|g0:deer|sati
+naraka elephant tiger worm||feed gayatri tryambaka|noson girls die ill|colours|
+naraka ghost crow jackal|great|jataveda harivamsha|wifedies die ill enemy|land bed|
+naraka bull pig|wealth|feed water garden gayatri|lender after|colours gold5|
+naraka rooster||water garden shiva|noson soncut courtesan pale||
+svarga|wealth dharma|feed tryambaka shiva ekadashi magha|die ill|g5:shiva|seven
+yaksha||feed lamp elders gopala sunfast magha|barren ill|kapila g2:tree s10:altar|
+naraka bull donkey||feed surya magha|noson girls ill|bed|
+surya|wealth|gayatri durga gaya magha|soncut after|colours land|
+naraka crow deer ram|dance|feed gayatri jataveda|nokid ill|blue|
+svarga|wealth|gayatri tryambaka|lender after|g17:basketman s60:basket|
+naraka donkey wolf||sixth feed gayatri tryambaka jataveda surya|noson girls misc brother ill|g5:sun s10:moon|
+satya|wealth fame|sixth feed gayatri|die lame|red|
+svarga|wealth|eighth|nokid lender after|g5:lotus|
+naraka cat crow||tulsi gayatri tryambaka jataveda|line pain|land|
+naraka crow buffalo heron|family|gayatri shiva harivamsha|soncut half|sesame g0:rich|
+naraka ghost owl|wealth land service|eighth feed water peepal gayatri shiva chandi harivamsha|soncut|kapila land g17:priestson s10:altar|
+svarga|skill fame victory|eighth feed gayatri shiva vishnu harivamsha|soncut skin|kapila blue land g18:vishnu s18:shiva|
+naraka tiger buffalo|royal wealth|feed gayatri shiva chandi harivamsha|barren die wifeill grave|black g25:merchant|
+naraka jackal crow|skill devotion speech learning|gayatri surya harivamsha sunfast|misc|kapila bed servants g10:sun|pros
+naraka demon jackal|wealth|sixth feed gayatri jataveda|barren girls ill tremble|cow buffalo g12:merchant|
+naraka cat lizard||gayatri coconut|noson girls widow wifeill|five bull g5:tree|
+satya|wealth family|feed water garden gayatri|noson girldies||sati
+svarga bull|wealth beauty|tryambaka shiva|noson misc|s100:cat|
+naraka snake vulture||gayatri surya durga coconut|noson ill|g6:durga|
+naraka elephant|wealth|tenth gayatri|noson grave||
+gandharva|wealth virtue devotion|sixth water jataveda|noson girls|g10:merchant|
+naraka frog bear||sixth vishnu|die widows pale ill||
+vishnu|wealth devotion|sixth gayatri harivamsha|soncut one phlegm|kapila sesame|
+naraka dog pig|wealth|eighth feed water gayatri jataveda bharata|misc girls soncut nowife foot||
+naraka|wealth|feed garden gayatri shiva harivamsha|nokid die ill|colours land coins4|
+naraka buffalo tiger mouse crow elephant|wealth|gayatri jataveda magha|nokid one die ill|land|
+naraka lizard bull||sixth gayatri|ill||
+naraka rooster chakra|family|eighth garden gayatri|soncut misc one girls hip|cow|bad
+naraka deer|wealth stories|feed gayatri harivamsha|pox misc one ill fever|colours coins3|
+satya|family wealth wise|sixth feed water gayatri jataveda|die girls belly||sati
+svarga|family wealth devotion|sixth gayatri harivamsha sunfast coconut|nokid|colours land bed gold|
+naraka tiger jackal crow||sixth gayatri shiva harivamsha|noson misc one|cow gold100|
+naraka snake vulture rooster|wealth skill wise|eighth gayatri tryambaka magha|noson ill wifeill|sesame|
+naraka ghost cat||saints vishnu harivamsha|girls fever|calf|pros
+naraka dog bull|wealth|eighth feed jataveda|noson soncut|cow bed g11:vishnu|
+satya|wealth|eighth water tulsi gayatri harivamsha ekadashi|noson girls ill||sati
+naraka cat rooster||tulsi gayatri surya magha|nokid piles|land pair g10:garland|
+satya|wealth family|sixth water vishnu harivamsha|tbsons misc|kapila g15:priest|pros sati
+naraka donkey||eighth feed garden gayatri jataveda|noson widow ill|black bed n3:image|
+satya|family wealth|sixth gayatri govinda harivamsha ekadashi magha|nokid young|colours land|sati
+svarga|wealth beauty guests skill wise|sixth water shiva|soncut misc girls wind|red coins1|
+svarga|great|sixth gayatri sunfast magha|noson unfaith ill|land|
+naraka pig jackal|wealth learning virtue|eighth water vishnu|noson fever|calf n3:lotus|
+naraka tiger wolf||tulsi lamp gayatri vishnu govinda|die grave nohappy|land|
+naraka buffalo|wealth|sixth feed gayatri|nokid ill legs|kapila bed|
+svarga||gayatri vishnu|line ill|milkcow g15:tree|bad
+naraka buffalo bull horse||shiva shivaratri|onegirl ill fever|kapila g15:tree s15:altar|
+naraka snake|wealth|eighth gayatri jataveda coconut|die one|n3:lotus|
+naraka donkey||tenth water surya|barren skin piles nohappy|kapila house coins1|
+svarga|wealth|sixth feed gayatri surya|misc grave nohappy|g10:tree|
+naraka tiger crow rooster||gayatri surya durga harivamsha|nokid die one wifeill||bad
+yaksha monkey bear|wealth skill beauty|eighth surya sunfast|lender die one|kapila g5:sun|
+naraka elephant tortoise crow|great|quarter feed gayatri tryambaka jataveda harivamsha magha|girls ill wifeill|gold land|
+satya|wealth marriage|jataveda sunfast pitr|die wifeill|m15:kittens|sati
+naraka crow||eighth feed water gayatri magha|nokid grave|milkcow land g15:brother|
+naraka snake mongoose|courage learning rulers wealth|sixth shiva chandi harivamsha ekadashi pitr|soncut after girls ill noland|sesame|
+naraka dog bull|wealth|water gayatri shiva purnima|noson ill fever pain|black bull g15:son|
+svarga|wealth|eighth feed gayatri jataveda surya gopala harivamsha|nokid misc wifeill|kapila land m25:sparrow|
+brahma||sixth gayatri tryambaka jataveda|nokid|kapila bull colours g10:priest|
+naraka donkey wolf|healing|shiva harivamsha pitr|nokid ill beg|g10:brother|
+naraka tiger|family wealth|sixth water gayatri|die oldfever|colours bull|pros
+naraka tiger goat cat|wealth learning|eighth gayatri lakshmi|noson girls ill|kapila g5:lakshmi s10:bulls|
+naraka heron frog crow|wealth learning beauty|sixth water garden gayatri jataveda sunfast magha|line girls pain|smoky bed gold|
+svarga crow chakra swan|wealth|feed lakshmi|barren girls phlegm|black g100:altar s0:priest|
+naraka pig bear parrot|wealth|feed gayatri tryambaka jataveda magha|noson girls die grave|land g5:priest|
+svarga||sixth shiva chandi|nokid wifeill|kapila sesame horse buffalo g10:tree|bad
+naraka monkey donkey horse|wealth|sixth feed gayatri govinda|soncut girls ill|colours land bed s7:brother|pros
+naraka elephant tortoise monitor|fortune wise rulers wealth|sixth feed gayatri sunfast coconut|girls ill|colours bull g10:nephew|mlec
+satya|wealth learning|sixth feed water garden gayatri jataveda|noson die one|cow gold5|self sati seven
+naraka rooster crow dove|family learning|eighth gayatri coconut|nokid ill||mlec
+gandharva swan deer|fortune courage dharma|sixth feed watergift water gayatri chandi purana|die barren one ill fever||mlec
+naraka wolf donkey bear||watergift gayatri|line ill|five bull|mlec
+naraka wolf donkey ram|wealth|sixth feed gayatri shiva magha coconut|nokid die wind||
+satya|wealth|eighth feed watergift peepal gayatri vishnu ekadashi|nokid ill|colours bed|sati
+naraka cat tiger rooster|wealth skill speech|sixth feed gayatri tryambaka pitr|noson ill|colours sesame g10:nephew|seven
+naraka crocodile tortoise||gayatri jataveda sunfast|nokid ill nohappy|kapila|mlec
+naraka buffalo pig|wealth learning virtue speech royal|eighth feed water garden gayatri|die ill fever|g5:deer|
+naraka tiger vulture crow|wealth|sixth feed gayatri surya coconut|noson ill||
+naraka frog lizard|wealth|feed watergift surya ekadashi|noson girls misc ill|colours bed|
+naraka hawk camel jackal|wealth|sixth feed gayatri jataveda harivamsha ekadashi|die one girls ill|ten gold|
+naraka wolf pig donkey||sixth feed shiva vishnu|line ill|black g10:vishnu s0:shiva|
+svarga|wealth|sixth feed surya shiva chandi harivamsha|noson||
+svarga|wealth learning family|eighth gayatri tryambaka jataveda harivamsha sunfast|barren|colours bull g15:priest|
+satya|wealth royal wise|sixth feed gayatri tryambaka lakshmi coconut|noson girls fever|cow bull bed|self sati
+naraka monitor lizard sparrow|wealth|eighth feed ganesha|die one ill|kapila g5:ganesha|pros mlec
+naraka donkey buffalo|wealth service virtue|feed gopala|noson girls fever|land cow sesame|bad
+naraka snake rooster worm|family devotion|feed elders shiva|die grave|kapila bed g10:priest|bad
+naraka bull bear goat|wealth|sixth feed water gayatri|noson widow misc die fever|cow land|
+naraka tiger monkey|wealth virtue|feed shiva|die|calf g10:shiva|
+naraka pig bear buffalo|wealth|feed watergift gayatri magha|nokid|kapila g100:priest|
+naraka deer jackal goat|wealth|sixth feed gayatri jataveda shiva|die ill fever|colours bull bed g5:garland|
+naraka tiger cat|wise beauty devotion|feed tulsi gayatri vishnu gopala harivamsha|die after one|colours bed g10:vishnu|seven
+naraka pig crow cat|wealth|eighth feed gayatri tryambaka jataveda|die ill|calf|bad
+naraka ghost pig|wealth service|sixth feed gayatri vishnu|die one ill fever|cow g5:priest|
 `).map(l => l.split('|').map(x => x.split(' ').filter(Boolean))),
 after: W(`
 naraka|A long time in naraka (hell), paying for the wrong done|लंबे समय तक नरक में, किए हुए पाप का फल भोगते हुए|ଦୀର୍ଘ ସମୟ ନର୍କରେ, କରିଥିବା ପାପର ଫଳ ଭୋଗି
@@ -190,11 +190,11 @@ courage|courage|साहस|ସାହସ
 healing|skill in healing|उपचार का ज्ञान|ଚିକିତ୍ସାର ଜ୍ଞାନ
 `),
 mend: W(`
-quarter|Give a share of what you have to good works (the book says a quarter)|अपनी संपत्ति का एक हिस्सा भले कामों में दें (ग्रंथ चौथाई कहता है)|ନିଜ ସମ୍ପତ୍ତିର କିଛି ଭାଗ ଭଲ କାମରେ ଦିଅନ୍ତୁ (ଗ୍ରନ୍ଥ ଚାରି ଭାଗରୁ ଭାଗେ କହେ)
-sixth|Give a share of what you have to good works (the book says a sixth)|अपनी संपत्ति का एक हिस्सा भले कामों में दें (ग्रंथ छठा हिस्सा कहता है)|ନିଜ ସମ୍ପତ୍ତିର କିଛି ଭାଗ ଭଲ କାମରେ ଦିଅନ୍ତୁ (ଗ୍ରନ୍ଥ ଛଅ ଭାଗରୁ ଭାଗେ କହେ)
-eighth|Give a share of what you have to good works (the book says an eighth)|अपनी संपत्ति का एक हिस्सा भले कामों में दें (ग्रंथ आठवाँ हिस्सा कहता है)|ନିଜ ସମ୍ପତ୍ତିର କିଛି ଭାଗ ଭଲ କାମରେ ଦିଅନ୍ତୁ (ଗ୍ରନ୍ଥ ଆଠ ଭାଗରୁ ଭାଗେ କହେ)
-tenth|Give a share of what you have to good works (the book says a tenth)|अपनी संपत्ति का एक हिस्सा भले कामों में दें (ग्रंथ दसवाँ हिस्सा कहता है)|ନିଜ ସମ୍ପତ୍ତିର କିଛି ଭାଗ ଭଲ କାମରେ ଦିଅନ୍ତୁ (ଗ୍ରନ୍ଥ ଦଶ ଭାଗରୁ ଭାଗେ କହେ)
-feed|Feed people|लोगों को भोजन कराएँ|ଲୋକଙ୍କୁ ଖୁଆନ୍ତୁ
+quarter|Give a quarter of all you own to a Brahmin or to good works|अपनी सारी संपत्ति का चौथाई भाग ब्राह्मण को या पुण्य कार्य में दें|ନିଜ ସବୁ ସମ୍ପତ୍ତିର ଚାରି ଭାଗରୁ ଭାଗେ ବ୍ରାହ୍ମଣଙ୍କୁ ବା ପୁଣ୍ୟ କାମରେ ଦିଅନ୍ତୁ
+sixth|Give a sixth of all you own to a Brahmin or to good works|अपनी सारी संपत्ति का छठा भाग ब्राह्मण को या पुण्य कार्य में दें|ନିଜ ସବୁ ସମ୍ପତ୍ତିର ଛଅ ଭାଗରୁ ଭାଗେ ବ୍ରାହ୍ମଣଙ୍କୁ ବା ପୁଣ୍ୟ କାମରେ ଦିଅନ୍ତୁ
+eighth|Give an eighth of all you own to a Brahmin or to good works|अपनी सारी संपत्ति का आठवाँ भाग ब्राह्मण को या पुण्य कार्य में दें|ନିଜ ସବୁ ସମ୍ପତ୍ତିର ଆଠ ଭାଗରୁ ଭାଗେ ବ୍ରାହ୍ମଣଙ୍କୁ ବା ପୁଣ୍ୟ କାମରେ ଦିଅନ୍ତୁ
+tenth|Give a tenth of all you own to a Brahmin or to good works|अपनी सारी संपत्ति का दसवाँ भाग ब्राह्मण को या पुण्य कार्य में दें|ନିଜ ସବୁ ସମ୍ପତ୍ତିର ଦଶ ଭାଗରୁ ଭାଗେ ବ୍ରାହ୍ମଣଙ୍କୁ ବା ପୁଣ୍ୟ କାମରେ ଦିଅନ୍ତୁ
+feed|Feed Brahmins|ब्राह्मणों को भोजन कराएँ|ବ୍ରାହ୍ମଣଙ୍କୁ ଭୋଜନ କରାନ୍ତୁ
 watergift|Give water to the thirsty|प्यासों को पानी पिलाएँ|ତୃଷାର୍ତ୍ତଙ୍କୁ ପାଣି ଦିଅନ୍ତୁ
 water|Make or repair a well or pond|कुआँ या तालाब बनवाएँ या सुधारें|କୂଅ ବା ପୋଖରୀ ତିଆରି କରନ୍ତୁ ବା ସଜାଡ଼ନ୍ତୁ
 garden|Plant trees|पेड़ लगाएँ|ଗଛ ଲଗାନ୍ତୁ
@@ -226,6 +226,121 @@ pitr|Remember your ancestors with the yearly rites|पितरों का श
 gaya|Remember your ancestors at Gaya|गया में पितरों का स्मरण करें|ଗୟାରେ ପିତୃପୁରୁଷଙ୍କୁ ସ୍ମରଣ କରନ୍ତୁ
 magha|Bathe at Prayag in the month of Magha|माघ में प्रयाग में स्नान करें|ମାଘରେ ପ୍ରୟାଗରେ ସ୍ନାନ କରନ୍ତୁ
 coconut|Offer a coconut in the Ganga|गंगा में नारियल अर्पित करें|ଗଙ୍ଗାରେ ନଡ଼ିଆ ଅର୍ପଣ କରନ୍ତୁ
+`),
+hard: W(`
+noson|No son is born.|पुत्र नहीं होता।|ପୁଅ ହୁଏ ନାହିଁ।
+nokid|No child is born, neither son nor daughter.|न पुत्र होता है, न पुत्री।|ପୁଅ କି ଝିଅ କେହି ହୁଅନ୍ତି ନାହିଁ।
+line|The family line ends.|वंश समाप्त हो जाता है।|ବଂଶ ଶେଷ ହୋଇଯାଏ।
+barren|The wife cannot have a child.|पत्नी को संतान नहीं हो पाती।|ପତ୍ନୀଙ୍କର ସନ୍ତାନ ହୋଇପାରେ ନାହିଁ।
+misc|Pregnancies are lost, again and again.|गर्भ बार-बार नष्ट होता है।|ଗର୍ଭ ବାରମ୍ବାର ନଷ୍ଟ ହୁଏ।
+soncut|A son is born and dies.|पुत्र होता है और मर जाता है।|ପୁଅ ହୁଏ ଓ ମରିଯାଏ।
+die|Children are born and die, one after another.|संतानें होती हैं और एक के बाद एक मर जाती हैं।|ସନ୍ତାନ ଜନ୍ମ ହୁଅନ୍ତି ଓ ଗୋଟିକ ପରେ ଗୋଟିଏ ମରିଯାଆନ୍ତି।
+lender|The one who was owed comes back as your son, uses up what was owed, and dies young.|जिसका ऋण था वही पुत्र बनकर आता है, अपना धन वसूलता है और जवानी में मर जाता है।|ଯାହାର ଋଣ ଥିଲା ସେ ପୁଅ ହୋଇ ଆସେ, ନିଜ ଧନ ଅସୁଲ କରେ ଓ ଯୁବା ବୟସରେ ମରିଯାଏ।
+pox|Sons die of smallpox and other plagues.|चेचक और दूसरी महामारियों से पुत्र मर जाते हैं।|ବସନ୍ତ ଓ ଅନ୍ୟ ମହାମାରୀରେ ପୁଅମାନେ ମରିଯାଆନ୍ତି।
+after|After that no son is born.|उसके बाद फिर पुत्र नहीं होता।|ତା'ପରେ ଆଉ ପୁଅ ହୁଏ ନାହିଁ।
+one|One child is born, and never another.|एक संतान होती है, फिर दूसरी नहीं।|ଗୋଟିଏ ସନ୍ତାନ ହୁଏ, ଆଉ ଦ୍ୱିତୀୟ ହୁଏ ନାହିଁ।
+onegirl|One daughter is born, and no child after her.|एक पुत्री होती है, उसके बाद कोई संतान नहीं।|ଗୋଟିଏ ଝିଅ ହୁଏ, ତା'ପରେ ଆଉ ସନ୍ତାନ ହୁଏ ନାହିଁ।
+goldgirl|A daughter is born late. She is the stolen gold come back, and she is widowed young.|देर से एक पुत्री होती है। वह चुराया हुआ सोना है जो लौटा है, और वह जवानी में विधवा हो जाती है।|ଡେରିରେ ଗୋଟିଏ ଝିଅ ହୁଏ। ସେ ଫେରିଆସିଥିବା ସେହି ଧନ, ଓ ଯୁବା ବୟସରେ ବିଧବା ହୁଏ।
+girls|Daughters are born, again and again.|बार-बार पुत्रियाँ होती हैं।|ବାରମ୍ବାର ଝିଅ ହୁଅନ୍ତି।
+girldies|A daughter is born and dies.|पुत्री होती है और मर जाती है।|ଝିଅ ହୁଏ ଓ ମରିଯାଏ।
+widow|A daughter is widowed.|पुत्री विधवा हो जाती है।|ଝିଅ ବିଧବା ହୁଏ।
+widows|Many daughters are born. They are widowed and unfaithful.|बहुत सी पुत्रियाँ होती हैं। वे विधवा और व्यभिचारिणी होती हैं।|ଅନେକ ଝିଅ ହୁଅନ୍ତି। ସେମାନେ ବିଧବା ଓ ବ୍ୟଭିଚାରିଣୀ ହୁଅନ୍ତି।
+courtesan|Daughters are born who become prostitutes.|ऐसी पुत्रियाँ होती हैं जो वेश्या बनती हैं।|ଏମିତି ଝିଅ ହୁଅନ୍ତି ଯେଉଁମାନେ ବେଶ୍ୟା ହୁଅନ୍ତି।
+enemy|In old age your son becomes your enemy.|बुढ़ापे में पुत्र शत्रु बन जाता है।|ବୃଦ୍ଧ ବୟସରେ ପୁଅ ଶତ୍ରୁ ହୋଇଯାଏ।
+brother|Younger brothers die, in birth after birth.|हर जन्म में छोटा भाई मर जाता है।|ପ୍ରତି ଜନ୍ମରେ ସାନ ଭାଇ ମରିଯାଏ।
+wifedies|The first wife dies, and there is a second marriage.|पहली पत्नी मर जाती है, और दूसरा विवाह होता है।|ପ୍ରଥମ ପତ୍ନୀ ମରିଯାଆନ୍ତି, ଓ ଦ୍ୱିତୀୟ ବିବାହ ହୁଏ।
+unfaith|The wife is unfaithful.|पत्नी व्यभिचारिणी होती है।|ପତ୍ନୀ ବ୍ୟଭିଚାରିଣୀ ହୁଅନ୍ତି।
+nowife|There is no happiness with the wife.|पत्नी से सुख नहीं मिलता।|ପତ୍ନୀଙ୍କଠାରୁ ସୁଖ ମିଳେ ନାହିଁ।
+wifeill|The wife is ill, with fevers.|पत्नी बीमार रहती है, उसे ज्वर होता है।|ପତ୍ନୀ ଅସୁସ୍ଥ ରହନ୍ତି, ତାଙ୍କୁ ଜ୍ୱର ହୁଏ।
+tbsons|Two good sons fall ill with the king's disease (tuberculosis), and die.|दो अच्छे पुत्र राजरोग (क्षय रोग) से बीमार होकर मर जाते हैं।|ଦୁଇଟି ଭଲ ପୁଅ ରାଜରୋଗ (ଯକ୍ଷ୍ମା)ରେ ପଡ଼ି ମରିଯାଆନ୍ତି।
+young|You are ill from childhood.|बचपन से ही रोग रहता है।|ପିଲାଦିନରୁ ରୋଗ ରହେ।
+ill|Illness keeps coming.|रोग बार-बार होते हैं।|ରୋଗ ବାରମ୍ବାର ହୁଏ।
+grave|A grave illness comes.|कोई भारी रोग होता है।|କୌଣସି ବଡ଼ ରୋଗ ହୁଏ।
+fever|Fever comes, again and again.|ज्वर बार-बार आता है।|ଜ୍ୱର ବାରମ୍ବାର ଆସେ।
+oldfever|A long fever settles in the body.|शरीर में पुराना ज्वर बैठ जाता है।|ଶରୀରରେ ପୁରୁଣା ଜ୍ୱର ରହିଯାଏ।
+cough|Cough, breathlessness and irregular fevers.|खाँसी, साँस की तकलीफ़ और विषम ज्वर।|କାଶ, ଶ୍ୱାସକଷ୍ଟ ଓ ବିଷମ ଜ୍ୱର।
+leprosy|Leprosy, for the drinking.|शराब पीने के कारण कुष्ठ रोग।|ମଦ ପିଇବା ଯୋଗୁଁ କୁଷ୍ଠ ରୋଗ।
+pale|The pale disease (pandu: jaundice or anaemia).|पांडु रोग (पीलिया या रक्त की कमी)।|ପାଣ୍ଡୁ ରୋଗ (କାମଳ ବା ରକ୍ତହୀନତା)।
+skin|Skin disease, with itching and ringworm.|खुजली और दाद जैसे चर्म रोग।|କୁଣ୍ଡିଆ ଓ ଯାଦୁ ପରି ଚର୍ମ ରୋଗ।
+piles|Piles.|बवासीर।|ଅର୍ଶ ରୋଗ।
+tremble|Trembling of the body.|शरीर का काँपना।|ଶରୀର ଥରିବା।
+phlegm|Illness of phlegm and wind.|कफ और वात के रोग।|କଫ ଓ ବାତ ରୋଗ।
+wind|Illness of wind (vata).|वात के रोग।|ବାତ ରୋଗ।
+half|A wind disease takes half the body.|वात रोग आधे शरीर को पकड़ लेता है।|ବାତ ରୋଗ ଅଧା ଶରୀରକୁ ଧରେ।
+lame|Illness, and lameness in the foot.|रोग, और पैर में लँगड़ापन।|ରୋଗ, ଓ ଗୋଡ଼ ଛୋଟା ହେବା।
+foot|Pain in the feet.|पैरों में पीड़ा।|ପାଦରେ ଯନ୍ତ୍ରଣା।
+legs|Pain in the legs.|जाँघों और पैरों में पीड़ा।|ଗୋଡ଼ରେ ଯନ୍ତ୍ରଣା।
+hip|Constant pain at the waist.|कमर में लगातार दर्द।|ଅଣ୍ଟାରେ ସବୁବେଳେ ଯନ୍ତ୍ରଣା।
+belly|Pain in the belly, day after day.|पेट में रोज़ दर्द।|ପେଟରେ ପ୍ରତିଦିନ ଯନ୍ତ୍ରଣା।
+pain|Great pain in the body.|शरीर में बड़ी पीड़ा।|ଶରୀରରେ ବହୁତ ଯନ୍ତ୍ରଣା।
+nohappy|There is no happiness anywhere.|कहीं सुख नहीं मिलता।|କେଉଁଠି ସୁଖ ମିଳେ ନାହିଁ।
+noland|You get no share of the family land.|परिवार की भूमि में हिस्सा नहीं मिलता।|ପରିବାରର ଜମିରେ ଭାଗ ମିଳେ ନାହିଁ।
+beg|You live by begging.|भीख माँगकर जीना पड़ता है।|ଭିକ ମାଗି ବଞ୍ଚିବାକୁ ପଡ଼େ।
+`),
+gift: W(`
+cow|a cow|एक गाय|ଗୋଟିଏ ଗାଈ
+calf|a cow with her calf|बछड़े के साथ गाय|ବାଛୁରୀ ସହ ଗାଈ
+milkcow|a cow in milk|दूध देने वाली गाय|ଦୁଧ ଦେଉଥିବା ଗାଈ
+kapila|a tawny cow with gilded horns|सोने से मढ़े सींगों वाली कपिला गाय|ସୁନା ମଡ଼ା ଶିଙ୍ଗ ଥିବା କପିଳା ଗାଈ
+black|a black cow|काली गाय|କଳା ଗାଈ
+red|a copper-red cow|ताँबे के रंग की गाय|ତମ୍ବା ରଙ୍ଗର ଗାଈ
+smoky|a smoke-grey cow|धुएँ के रंग की गाय|ଧୂଆଁ ରଙ୍ଗର ଗାଈ
+colours|cows of ten colours|दस रंगों की गायें|ଦଶ ରଙ୍ଗର ଗାଈ
+ten|ten cows|दस गायें|ଦଶଟି ଗାଈ
+five|five cows|पाँच गायें|ପାଞ୍ଚଟି ଗାଈ
+sesame|a cow shaped from sesame|तिल से बनी गाय|ରାଶିରେ ତିଆରି ଗାଈ
+bull|a bull|एक बैल|ଗୋଟିଏ ଷଣ୍ଢ
+blue|a dark blue bull|नीले रंग का बैल|ନୀଳ ରଙ୍ଗର ଷଣ୍ଢ
+pair|a cow and a bull|गाय और बैल की जोड़ी|ଗାଈ ଓ ଷଣ୍ଢ
+buffalo|a buffalo|एक भैंस|ଗୋଟିଏ ମଇଁଷି
+horse|a horse|एक घोड़ा|ଗୋଟିଏ ଘୋଡ଼ା
+land|land|भूमि|ଜମି
+house|a furnished house|सामान से भरा घर|ଆସବାବ ସହ ଘର
+bed|a bed|शय्या|ଶଯ୍ୟା
+servants|servants, money and grain|दास-दासी, धन और अनाज|ଦାସ-ଦାସୀ, ଧନ ଓ ଶସ୍ୟ
+gold|gold|सोना|ସୁନା
+coins1|one nishka of gold|एक निष्क सोना|ଏକ ନିଷ୍କ ସୁନା
+coins3|three nishkas of gold|तीन निष्क सोना|ତିନି ନିଷ୍କ ସୁନା
+coins4|four nishkas of gold|चार निष्क सोना|ଚାରି ନିଷ୍କ ସୁନା
+gold5|five palas of gold|पाँच पल सोना|ପାଞ୍ଚ ପଳ ସୁନା
+gold100|a hundred palas of gold|सौ पल सोना|ଶହେ ପଳ ସୁନା
+`),
+shape: W(`
+image|an image|एक प्रतिमा|ଗୋଟିଏ ପ୍ରତିମା
+rich|an image worth a thousand gold coins|हज़ार स्वर्ण मुद्राओं की प्रतिमा|ହଜାରେ ସ୍ୱର୍ଣ୍ଣ ମୁଦ୍ରାର ପ୍ରତିମା
+priestson|an image of the priest and his son|ब्राह्मण और उसके पुत्र की प्रतिमा|ବ୍ରାହ୍ମଣ ଓ ତାଙ୍କ ପୁଅଙ୍କ ପ୍ରତିମା
+priest|an image of the priest|ब्राह्मण की प्रतिमा|ବ୍ରାହ୍ମଣଙ୍କ ପ୍ରତିମା
+merchant|an image of the merchant|व्यापारी की प्रतिमा|ବ୍ୟବସାୟୀଙ୍କ ପ୍ରତିମା
+basketman|an image of the basket maker|सूप बनाने वाले की प्रतिमा|କୁଲା ତିଆରି କରିବା ଲୋକର ପ୍ରତିମା
+brother|an image of the brother|भाई की प्रतिमा|ଭାଇଙ୍କ ପ୍ରତିମା
+son|an image of the son|पुत्र की प्रतिमा|ପୁଅର ପ୍ରତିମା
+nephew|an image of the nephew|भतीजे या भांजे की प्रतिमा|ଭଣଜା ବା ପୁତୁରାର ପ୍ରତିମା
+basket|a winnowing basket|एक सूप|ଗୋଟିଏ କୁଲା
+bull|a bull|एक बैल|ଗୋଟିଏ ଷଣ୍ଢ
+bulls|two bulls|दो बैल|ଦୁଇଟି ଷଣ୍ଢ
+deer|a deer with her young|बच्चों के साथ हिरणी|ଛୁଆ ସହ ହରିଣୀ
+birds|birds|पक्षी|ପକ୍ଷୀ
+cat|a cat carrying kittens|गर्भवती बिल्ली|ଗର୍ଭବତୀ ବିଲେଇ
+kittens|a cat with five kittens, in gold or silver|पाँच बच्चों के साथ बिल्ली, सोने या चाँदी की|ପାଞ୍ଚଟି ଛୁଆ ସହ ବିଲେଇ, ସୁନା ବା ରୂପାର
+sparrow|a sparrow with her chicks, in silver, gold and copper|बच्चों के साथ गौरैया, चाँदी, सोने और ताँबे की|ଛୁଆ ସହ ଘରଚଟିଆ, ରୂପା, ସୁନା ଓ ତମ୍ବାର
+tree|a tree with fruit and flowers|फल-फूल वाला वृक्ष|ଫଳ ଫୁଲ ଥିବା ଗଛ
+altar|an altar|एक वेदी|ଗୋଟିଏ ବେଦୀ
+lotus|a lotus|एक कमल|ଗୋଟିଏ ପଦ୍ମ
+garland|a garland|एक माला|ଗୋଟିଏ ମାଳା
+sun|an image of the Sun|सूर्य की प्रतिमा|ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରତିମା
+moon|an image of the Moon|चंद्र की प्रतिमा|ଚନ୍ଦ୍ରଙ୍କ ପ୍ରତିମା
+shiva|an image of Shiva|शिव की प्रतिमा|ଶିବଙ୍କ ପ୍ରତିମା
+vishnu|an image of Vishnu|विष्णु की प्रतिमा|ବିଷ୍ଣୁଙ୍କ ପ୍ରତିମା
+durga|an image of Durga|दुर्गा की प्रतिमा|ଦୁର୍ଗାଙ୍କ ପ୍ରତିମା
+lakshmi|an image of Lakshmi|लक्ष्मी की प्रतिमा|ଲକ୍ଷ୍ମୀଙ୍କ ପ୍ରତିମା
+ganesha|an image of Ganesha|गणेश की प्रतिमा|ଗଣେଶଙ୍କ ପ୍ରତିମା
+`),
+extra: W(`
+self|The death was by the person's own hand, and the book holds him to blame for it.|वह मृत्यु अपने ही हाथों हुई थी, और ग्रंथ इसका दोष इसी व्यक्ति को देता है।|ସେହି ମୃତ୍ୟୁ ନିଜ ହାତରେ ହୋଇଥିଲା, ଓ ଗ୍ରନ୍ଥ ଏହାର ଦୋଷ ଏହି ବ୍ୟକ୍ତିଙ୍କୁ ଦିଏ।
+pros|He also went to prostitutes.|वह वेश्याओं के पास भी जाता था।|ସେ ବେଶ୍ୟାଙ୍କ ପାଖକୁ ମଧ୍ୟ ଯାଉଥିଲା।
+bad|The book calls his wife wicked and unfaithful.|ग्रंथ उसकी पत्नी को दुष्टा और व्यभिचारिणी कहता है।|ଗ୍ରନ୍ଥ ତାଙ୍କ ପତ୍ନୀଙ୍କୁ ଦୁଷ୍ଟା ଓ ବ୍ୟଭିଚାରିଣୀ କହେ।
+mlec|The book counts serving foreigners, or eating their food, as his sin. Its harsh word for them is mlechchha.|ग्रंथ विदेशियों की सेवा या उनका अन्न खाना उसका पाप मानता है। उनके लिए उसका कठोर शब्द म्लेच्छ है।|ବିଦେଶୀଙ୍କ ସେବା ବା ସେମାନଙ୍କ ଅନ୍ନ ଖାଇବାକୁ ଗ୍ରନ୍ଥ ତାଙ୍କ ପାପ ମାନେ। ସେମାନଙ୍କ ପାଇଁ ଗ୍ରନ୍ଥର କଠୋର ଶବ୍ଦ ମ୍ଳେଚ୍ଛ।
+sati|When he died his wife became a sati, burning with him on his pyre. The book says this is what took him to heaven.|उसके मरने पर पत्नी सती हो गई, यानी उसकी चिता पर जल गई। ग्रंथ कहता है कि इसी से उसे स्वर्ग मिला।|ସେ ମରିବା ପରେ ପତ୍ନୀ ସତୀ ହେଲେ, ଅର୍ଥାତ୍ ତାଙ୍କ ଚିତାରେ ଜଳିଗଲେ। ଗ୍ରନ୍ଥ କହେ ଯେ ଏହାଦ୍ୱାରା ତାଙ୍କୁ ସ୍ୱର୍ଗ ମିଳିଲା।
 `),
 en: L(`
 A learned man who drifted from his duties. A wealthy friend, Lagnasharma, came to stay with his son. Greed for their gold took hold, and he killed them both. He spent the gold day by day, but quietly gave a sixth of it away where the Ganga and Yamuna meet.
@@ -269,7 +384,7 @@ Mitrasharma of Nandigrama near Ayodhya, who spent every day on drink, dice and w
 A potter near Ayodhya, always busy with his clay. A learned man was his friend, and for many years he carried on in secret with that friend's wife. His own wife's loyalty is what brought him out of his suffering.
 Makaranda, a merchant of Kanchi who traded in horses, elephants and birds. He honoured neither the gods nor his forefathers, and when his parents died he was too miserly to perform their last rites.
 Mohana, a warrior of Saurashtra who lived by trade and kept many bulls. One night two of them, still yoked together, fell into a well. Proud of his money, he neither went to them nor felt any regret.
-A woodcutter of Karnataka who felled trees of every kind, day after day. He also wronged a girl of his own clan.
+A woodcutter of Karnataka who felled trees of every kind, day after day. He also slept with a girl of his own clan.
 Tikarama, a scribe and devotee of Vishnu in the island of Simhala, whose wife welcomed guests and lit lamps in the holy months. A goldsmith came on pilgrimage. He married the man's daughter, took all his gold, and left his own wife and children. The goldsmith died of the loss.
 A teacher on the Narmada's south bank who taught the Vedas to children every day. He had two wives, and turned away the elder because he loved the younger. Even so, a wife's devotion carried him to a high heaven.
 A merchant of Ayodhya, calm, dutiful and devoted to Vishnu. A learned friend left his gold with him, went on pilgrimage to Kashi and died there, and the merchant slowly spent it. He and his wife died on the holy ground of Ayodhya and had a very long heaven.
@@ -284,7 +399,7 @@ A warrior of Gaya, rich, miserly and dishonest, who had a buffalo calf killed ev
 A man of Kalikapura on the Sarayu who could not sleep without drink and ran after other women. His wife Sumana cared for him every single day. A tiger killed him, and her goodness carried him to a high heaven.
 Ratidasa, a hard-working and handsome merchant south of Ayodhya who sold buffaloes and goats, many of them for slaughter. A herdsman, his friend from childhood, lived and died in his house, and he spent the gold the man left. He died in the Ganga and reached heaven.
 A man of Pratishthana who gave up his studies for drink and dice. He and his wife both died in the Ganga at a holy place, and the book gives him a long heaven for that alone.
-Rudradharma, a just and gentle king of Kannauj who cared for his people. A frightened man came to him for refuge with his wife. The king's son wronged her, and the king, bound by love for his son, protected him.
+Rudradharma, a just and gentle king of Kannauj who cared for his people. A frightened man came to him for refuge with his wife. The king's son slept with her, and the king, bound by love for his son, protected him.
 Dhaneshvara, a trader in cattle, gold and elephants south of the Ganga. He gathered a vast fortune, gave away nothing, and left his wife for another man's.
 A herdsman and farmer of Kurukshetra who kept great herds and bore his wife's daily scolding. He never gave to anyone, except once: on a full-moon day he made a generous gift at that holy place.
 Vishnudasa of Hastinapura, a wise and upright man who lived by honest work. His two sons fell into drink and dice, and he could not hold them back. He went to Prayag, stayed a month and died there, and rose to heaven.
@@ -379,7 +494,7 @@ hi: L(`
 अयोध्या के पास का कुम्हार, सदा मिट्टी के काम में लगा हुआ। एक विद्वान उसका मित्र था, और बहुत बरसों तक उस मित्र की पत्नी से उसका छिपा संबंध रहा। उसकी अपनी पत्नी की निष्ठा ने ही उसे कष्ट से निकाला।
 कांची का व्यापारी मकरंद, जो घोड़े, हाथी और पक्षी बेचता था। वह न देवताओं को मानता था न पितरों को, और माता-पिता मरे तो कंजूसी के कारण उनके अंतिम संस्कार भी नहीं किए।
 सौराष्ट्र का योद्धा मोहन, जो व्यापार से जीता था और बहुत से बैल रखता था। एक रात जुए में बँधे दो बैल कुएँ में गिर गए। धन के घमंड में वह न उनके पास गया, न उसे पछतावा हुआ।
-कर्नाटक का लकड़हारा, जो दिन पर दिन हर तरह के पेड़ काटता था। उसने अपने ही कुल की एक लड़की के साथ भी अन्याय किया।
+कर्नाटक का लकड़हारा, जो दिन पर दिन हर तरह के पेड़ काटता था। उसने अपने ही गोत्र की एक लड़की से संबंध भी बनाया।
 सिंहल द्वीप का लेखक टीकाराम, विष्णु का भक्त, जिसकी पत्नी अतिथियों का स्वागत करती थी और पवित्र महीनों में दीप जलाती थी। एक सुनार तीर्थयात्रा पर आया। उसने उसकी बेटी से विवाह किया, उसका सारा सोना ले लिया और अपनी पत्नी-बच्चों को छोड़ दिया। सुनार इस नुक़सान से मर गया।
 नर्मदा के दक्षिणी तट का शिक्षक, जो रोज़ बच्चों को वेद पढ़ाता था। उसकी दो पत्नियाँ थीं, और छोटी से प्रेम के कारण उसने बड़ी को ठुकरा दिया। फिर भी एक पत्नी की निष्ठा उसे ऊँचे स्वर्ग तक ले गई।
 अयोध्या का व्यापारी, शांत, कर्तव्यनिष्ठ और विष्णु का भक्त। एक विद्वान मित्र अपना सोना उसके पास रखकर काशी की तीर्थयात्रा पर गया और वहीं मर गया, और व्यापारी ने धीरे-धीरे वह खर्च कर दिया। वह और उसकी पत्नी अयोध्या की पवित्र भूमि पर मरे और उन्हें बहुत लंबा स्वर्ग मिला।
@@ -394,7 +509,7 @@ hi: L(`
 सरयू किनारे कालिकापुर का एक आदमी, जो शराब के बिना सो नहीं पाता था और दूसरी स्त्रियों के पीछे भागता था। उसकी पत्नी सुमना हर दिन उसकी सेवा करती रही। बाघ ने उसे मारा, और पत्नी के पुण्य ने उसे ऊँचे स्वर्ग तक पहुँचाया।
 अयोध्या के दक्षिण का मेहनती और सुंदर व्यापारी रतिदास, जो भैंस और बकरियाँ बेचता था, बहुत सी वध के लिए। बचपन का मित्र, एक ग्वाला, उसी के घर रहा और वहीं मरा, और उसका छोड़ा सोना उसने खर्च कर दिया। वह गंगा में मरा और स्वर्ग गया।
 प्रतिष्ठान का एक आदमी, जिसने शराब और जुए के लिए पढ़ाई छोड़ दी। वह और उसकी पत्नी दोनों एक तीर्थ पर गंगा में मरे, और केवल इसी के लिए ग्रंथ उसे लंबा स्वर्ग देता है।
-कन्नौज का न्यायप्रिय और दयालु राजा रुद्रधर्म, जो प्रजा का ध्यान रखता था। एक डरा हुआ आदमी अपनी पत्नी के साथ उसकी शरण में आया। राजा के बेटे ने उस स्त्री के साथ अन्याय किया, और पुत्र-मोह में बँधे राजा ने बेटे को बचाया।
+कन्नौज का न्यायप्रिय और दयालु राजा रुद्रधर्म, जो प्रजा का ध्यान रखता था। एक डरा हुआ आदमी अपनी पत्नी के साथ उसकी शरण में आया। राजा के बेटे ने उस स्त्री से संबंध बनाया, और पुत्र-मोह में बँधे राजा ने बेटे को बचाया।
 गंगा के दक्षिण का धनेश्वर, जो पशु, सोने और हाथियों का व्यापार करता था। उसने अपार धन जोड़ा, कुछ भी दान नहीं किया, और दूसरे की पत्नी के लिए अपनी पत्नी को छोड़ दिया।
 कुरुक्षेत्र का पशुपालक और किसान, जिसके पास बड़े झुंड थे और जो पत्नी की रोज़ की डाँट सहता था। उसने कभी किसी को कुछ नहीं दिया, बस एक बार: पूर्णिमा के दिन उस तीर्थ पर उसने खुले हाथ से दान दिया।
 हस्तिनापुर का विष्णुदास, समझदार और सच्चा, जो ईमानदारी के काम से जीता था। उसके दो बेटे शराब और जुए में पड़ गए, और वह उन्हें रोक नहीं पाया। वह प्रयाग गया, एक महीना रहा और वहीं मरकर स्वर्ग गया।
@@ -489,7 +604,7 @@ or: L(`
 ଅଯୋଧ୍ୟା ପାଖର କୁମ୍ଭାର, ସବୁବେଳେ ମାଟି କାମରେ ବ୍ୟସ୍ତ। ଜଣେ ପଣ୍ଡିତ ତାଙ୍କ ବନ୍ଧୁ ଥିଲେ, ଓ ବହୁ ବର୍ଷ ଧରି ସେହି ବନ୍ଧୁଙ୍କ ପତ୍ନୀଙ୍କ ସହ ତାଙ୍କର ଗୁପ୍ତ ସମ୍ପର୍କ ରହିଲା। ନିଜ ପତ୍ନୀଙ୍କ ନିଷ୍ଠା ହିଁ ତାଙ୍କୁ କଷ୍ଟରୁ ବାହାର କଲା।
 କାଞ୍ଚୀର ବେପାରୀ ମକରନ୍ଦ, ଯିଏ ଘୋଡ଼ା, ହାତୀ ଓ ପକ୍ଷୀ ବିକୁଥିଲେ। ସେ ଦେବତା କି ପିତୃପୁରୁଷ କାହାକୁ ମାନୁନଥିଲେ, ଓ ବାପା-ମାଆ ମରିବା ପରେ କୃପଣତା ଯୋଗୁଁ ଶେଷକୃତ୍ୟ ବି କଲେ ନାହିଁ।
 ସୌରାଷ୍ଟ୍ରର ଯୋଦ୍ଧା ମୋହନ, ଯିଏ ବେପାରରେ ଚଳୁଥିଲେ ଓ ବହୁତ ବଳଦ ରଖିଥିଲେ। ଦିନେ ରାତିରେ ଯୁଆଳିରେ ବନ୍ଧା ଦୁଇଟି ବଳଦ କୂଅରେ ପଡ଼ିଗଲେ। ଧନ ଗର୍ବରେ ସେ ସେମାନଙ୍କ ପାଖକୁ ଗଲେ ନାହିଁ କି ଅନୁତାପ କଲେ ନାହିଁ।
-କର୍ଣ୍ଣାଟକର କାଠୁରିଆ, ଯିଏ ଦିନ ପରେ ଦିନ ସବୁ ପ୍ରକାର ଗଛ କାଟୁଥିଲେ। ସେ ନିଜ କୁଳର ଜଣେ ଝିଅ ପ୍ରତି ମଧ୍ୟ ଅନ୍ୟାୟ କଲେ।
+କର୍ଣ୍ଣାଟକର କାଠୁରିଆ, ଯିଏ ଦିନ ପରେ ଦିନ ସବୁ ପ୍ରକାର ଗଛ କାଟୁଥିଲେ। ସେ ନିଜ ଗୋତ୍ରର ଜଣେ ଝିଅ ସହ ମଧ୍ୟ ସମ୍ପର୍କ ରଖିଲେ।
 ସିଂହଳ ଦ୍ୱୀପର ଲେଖକ ଟୀକାରାମ, ବିଷ୍ଣୁଙ୍କ ଭକ୍ତ, ଯାହାଙ୍କ ପତ୍ନୀ ଅତିଥିଙ୍କୁ ସ୍ୱାଗତ କରୁଥିଲେ ଓ ପବିତ୍ର ମାସରେ ଦୀପ ଜଳାଉଥିଲେ। ଜଣେ ବଣିଆ ତୀର୍ଥଯାତ୍ରାରେ ଆସିଲେ। ସେ ତାଙ୍କ ଝିଅଙ୍କୁ ବିବାହ କଲେ, ସବୁ ସୁନା ନେଇଗଲେ ଓ ନିଜ ପତ୍ନୀ-ପିଲାଙ୍କୁ ଛାଡ଼ିଦେଲେ। ବଣିଆ ସେହି କ୍ଷତିରେ ମରିଗଲେ।
 ନର୍ମଦାର ଦକ୍ଷିଣ କୂଳର ଶିକ୍ଷକ, ଯିଏ ପ୍ରତିଦିନ ପିଲାମାନଙ୍କୁ ବେଦ ପଢ଼ାଉଥିଲେ। ତାଙ୍କର ଦୁଇ ପତ୍ନୀ ଥିଲେ, ଓ ସାନଙ୍କୁ ଭଲ ପାଇ ସେ ବଡ଼ଙ୍କୁ ଦୂରେଇ ଦେଲେ। ତଥାପି ଜଣେ ପତ୍ନୀଙ୍କ ନିଷ୍ଠା ତାଙ୍କୁ ଉଚ୍ଚ ସ୍ୱର୍ଗକୁ ନେଇଗଲା।
 ଅଯୋଧ୍ୟାର ବେପାରୀ, ଶାନ୍ତ, କର୍ତ୍ତବ୍ୟନିଷ୍ଠ ଓ ବିଷ୍ଣୁଙ୍କ ଭକ୍ତ। ଜଣେ ପଣ୍ଡିତ ବନ୍ଧୁ ତାଙ୍କ ପାଖରେ ସୁନା ରଖି କାଶୀ ତୀର୍ଥଯାତ୍ରାରେ ଗଲେ ଓ ସେଠାରେ ମରିଗଲେ, ଓ ବେପାରୀ ଧୀରେ ଧୀରେ ତାହା ଖର୍ଚ୍ଚ କଲେ। ସେ ଓ ତାଙ୍କ ପତ୍ନୀ ଅଯୋଧ୍ୟାର ପବିତ୍ର ଭୂମିରେ ମରି ଅତି ଦୀର୍ଘ ସ୍ୱର୍ଗ ପାଇଲେ।
@@ -504,7 +619,7 @@ or: L(`
 ସରଯୂ କୂଳ କାଳିକାପୁରର ଜଣେ ଲୋକ, ଯିଏ ମଦ ବିନା ଶୋଇପାରୁନଥିଲେ ଓ ଅନ୍ୟ ସ୍ତ୍ରୀଙ୍କ ପଛରେ ଗୋଡ଼ାଉଥିଲେ। ତାଙ୍କ ପତ୍ନୀ ସୁମନା ପ୍ରତିଦିନ ତାଙ୍କ ସେବା କଲେ। ବାଘ ତାଙ୍କୁ ମାରିଲା, ଓ ପତ୍ନୀଙ୍କ ପୁଣ୍ୟ ତାଙ୍କୁ ଉଚ୍ଚ ସ୍ୱର୍ଗକୁ ନେଇଗଲା।
 ଅଯୋଧ୍ୟାର ଦକ୍ଷିଣର ପରିଶ୍ରମୀ ଓ ସୁନ୍ଦର ବେପାରୀ ରତିଦାସ, ଯିଏ ମଇଁଷି ଓ ଛେଳି ବିକୁଥିଲେ, ଅନେକ ବଧ ପାଇଁ। ପିଲାଦିନର ବନ୍ଧୁ ଜଣେ ଗୋପାଳ ତାଙ୍କ ଘରେ ରହି ସେଠାରେ ମଲେ, ଓ ସେ ଛାଡ଼ିଯାଇଥିବା ସୁନା ସେ ଖର୍ଚ୍ଚ କଲେ। ସେ ଗଙ୍ଗାରେ ମରି ସ୍ୱର୍ଗ ଗଲେ।
 ପ୍ରତିଷ୍ଠାନର ଜଣେ ଲୋକ, ଯିଏ ମଦ ଓ ଜୁଆ ପାଇଁ ପାଠ ଛାଡ଼ିଦେଲେ। ସେ ଓ ତାଙ୍କ ପତ୍ନୀ ଦୁହେଁ ଏକ ତୀର୍ଥରେ ଗଙ୍ଗାରେ ମଲେ, ଓ କେବଳ ସେଥିପାଇଁ ଗ୍ରନ୍ଥ ତାଙ୍କୁ ଦୀର୍ଘ ସ୍ୱର୍ଗ ଦିଏ।
-କନୌଜର ନ୍ୟାୟବାନ ଓ ଦୟାଳୁ ରାଜା ରୁଦ୍ରଧର୍ମ, ଯିଏ ପ୍ରଜାଙ୍କ ଯତ୍ନ ନେଉଥିଲେ। ଜଣେ ଡରିଥିବା ଲୋକ ପତ୍ନୀଙ୍କ ସହ ତାଙ୍କ ଶରଣକୁ ଆସିଲେ। ରାଜାଙ୍କ ପୁଅ ସେହି ସ୍ତ୍ରୀଙ୍କ ପ୍ରତି ଅନ୍ୟାୟ କଲେ, ଓ ପୁଅ ସ୍ନେହରେ ବନ୍ଧା ରାଜା ତାଙ୍କୁ ରକ୍ଷା କଲେ।
+କନୌଜର ନ୍ୟାୟବାନ ଓ ଦୟାଳୁ ରାଜା ରୁଦ୍ରଧର୍ମ, ଯିଏ ପ୍ରଜାଙ୍କ ଯତ୍ନ ନେଉଥିଲେ। ଜଣେ ଡରିଥିବା ଲୋକ ପତ୍ନୀଙ୍କ ସହ ତାଙ୍କ ଶରଣକୁ ଆସିଲେ। ରାଜାଙ୍କ ପୁଅ ସେହି ସ୍ତ୍ରୀଙ୍କ ସହ ସମ୍ପର୍କ ରଖିଲେ, ଓ ପୁଅ ସ୍ନେହରେ ବନ୍ଧା ରାଜା ତାଙ୍କୁ ରକ୍ଷା କଲେ।
 ଗଙ୍ଗାର ଦକ୍ଷିଣର ଧନେଶ୍ୱର, ଯିଏ ଗାଈଗୋରୁ, ସୁନା ଓ ହାତୀର ବେପାର କରୁଥିଲେ। ସେ ଅପାର ଧନ ଜମା କଲେ, କିଛି ଦାନ କଲେ ନାହିଁ, ଓ ଅନ୍ୟଙ୍କ ପତ୍ନୀ ପାଇଁ ନିଜ ପତ୍ନୀଙ୍କୁ ଛାଡ଼ିଦେଲେ।
 କୁରୁକ୍ଷେତ୍ରର ପଶୁପାଳକ ଓ ଚାଷୀ, ଯାହାଙ୍କର ବଡ଼ ଗୋଠ ଥିଲା ଓ ଯିଏ ପତ୍ନୀଙ୍କ ପ୍ରତିଦିନର ଗାଳି ସହୁଥିଲେ। ସେ କେବେ କାହାକୁ କିଛି ଦେଲେ ନାହିଁ, କେବଳ ଥରେ: ପୂର୍ଣ୍ଣିମା ଦିନ ସେହି ତୀର୍ଥରେ ସେ ଖୋଲା ହାତରେ ଦାନ କଲେ।
 ହସ୍ତିନାପୁରର ବିଷ୍ଣୁଦାସ, ବୁଦ୍ଧିମାନ ଓ ସଚ୍ଚୋଟ, ଯିଏ ସତ୍ କାମରେ ଚଳୁଥିଲେ। ତାଙ୍କ ଦୁଇ ପୁଅ ମଦ ଓ ଜୁଆରେ ପଡ଼ିଗଲେ, ଓ ସେ ସେମାନଙ୍କୁ ଅଟକାଇ ପାରିଲେ ନାହିଁ। ସେ ପ୍ରୟାଗ ଗଲେ, ମାସେ ରହିଲେ ଓ ସେଠାରେ ମରି ସ୍ୱର୍ଗ ଗଲେ।
