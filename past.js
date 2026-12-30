@@ -1,4 +1,4 @@
-/* Past life: rules from Karma Vipaka Samhita, Brihat Jataka 25.14 and Phaladeepika 14.24-29. Needs engine.js. */
+/* Past life: rules from Karma Vipaka Samhita, Brihat Jataka 25.14 and the Phaladeepika. Needs engine.js. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'), require('../test/astronomy.js'));
   else root.Past = factory(root.Jyotish, root.Astronomy);
@@ -70,20 +70,47 @@
     return close && (a.world !== b.world || a.rank !== b.rank) ? [a, b] : [a];
   }
 
-  /* ---------- Phaladeepika 14.24-29: read from the lord of the ninth ---------- */
-  const PRISHTA = [0, 1, 3, 8, 9]; // signs that rise back first
+  /* ---------- Phaladeepika: past birth from the lord of the ninth, next birth from the lord of the fifth (14.24-29) ---------- */
+  const PRISHTA = [0, 1, 3, 8, 9]; // signs that rise back first (1.8)
+  const LOW = ['debilitated', 'enemy', 'greatenemy'], TOP = ['exalted', 'moola', 'own'], ALL9 = SEVEN.concat('Ra', 'Ke'), BADH = [6, 8, 12];
+  function birthOf(c, p) { // p rules the ninth (last birth) or the fifth (next birth)
+    const Lg = c.lordOf(1), q = c.pl[p], s = q.sign, dig = q.dig;
+    const stand = s === EXALT[p][0] ? 'high' : LOW.includes(dig) ? (dig === 'debilitated' ? 'low' : 'enemy') : dig === 'neutral' ? 'neutral' : TOP.includes(dig) ? 'own' : 'friend';
+    const place = stand === 'high' ? 'gods' : stand === 'low' || stand === 'enemy' ? 'far' : { Ju: 'arya', Ve: 'river', Mo: 'river', Me: 'holy', Sa: 'foreign', Su: 'hills', Ma: 'kikata' }[p];
+    const fixed = s % 3 === 1 || q.d9 % 3 === 1, down = mod(s - (c.signs.Su - 1), 4) === 1, bad = ALL9.some(x => x !== p && c.signs[x] === s && !c.benefic(x));
+    const r = s === (EXALT[Lg][0] + 6) % 12 ? 'low' : s === EXALT[Lg][0] ? 'high' : { own: 'own', friend: 'friend', greatfriend: 'friend', neutral: 'neutral', enemy: 'enemy', greatenemy: 'enemy' }[relation(Lg, s, c.signs)];
+    const plant = fixed && PRISHTA.includes(s) && down && bad;
+    return { lord: p, sign: s, stand, place, dir: s % 4, form: plant ? 'plant' : ['high', 'own', 'friend'].includes(r) ? 'human' : r === 'neutral' ? 'animal' : 'bird', why: plant ? 'plant' : r };
+  }
+  const weak = (c, p) => { const q = c.pl[p]; return BADH.includes(q.house) || q.combust || LOW.includes(q.dig); }; // badly placed (2.36)
+  function merit(c) { // the ninth house, named past fortune and good deeds (1.14), judged by 15.1-5
+    const L = c.lordOf(9), q = c.pl[L], sits = ALL9.filter(p => c.pl[p].house === 9), sees = c.aspecting(9).filter(p => p !== L), good = p => c.benefic(p);
+    const helped = sits.concat(sees).some(p => p !== L && good(p)), lordHelped = SEVEN.some(p => p !== L && good(p) && (c.signs[p] === q.sign || c.aspecting(q.house).includes(p)));
+    const why = q.house === 8 || q.combust || LOW.includes(q.dig) ? (lordHelped ? '' : 'lord') : '';
+    const why2 = (BADH.includes(q.house) || sits.some(p => p !== L && BADH.some(h => c.lordOf(h) === p))) && !helped ? 'house' : '';
+    const own = q.house === 9 || c.aspecting(9).includes(L), hurt = sits.concat(sees).some(p => p !== L && !good(p));
+    return { state: why || why2 ? 'lost' : (helped || own) && !hurt && !weak(c, L) ? 'whole' : 'part', verse: why ? '15.3' : why2 ? '15.5' : '15.1', lord: L, sits, help: ALL9.filter(p => p === L ? own : good(p) && (sits.includes(p) || sees.includes(p))), harm: ALL9.filter(p => p === L ? weak(c, L) : sits.includes(p) && BADH.some(h => c.lordOf(h) === p) || !good(p) && (sits.includes(p) || sees.includes(p))) };
+  }
+  function debts(c) { // wrongs of past births that show in the fifth house (12.19-23)
+    const L = c.lordOf(5), out = [];
+    for (const p of SEVEN) { const at = c.pl[p].house === 5; if ((p === L && weak(c, p)) || (at && p !== L && (weak(c, p) || BADH.some(h => c.lordOf(h) === p)))) out.push(p); }
+    for (const p of ['Ra', 'Ke']) if (c.pl[p].house === 5 || c.signs[p] === c.signs[L]) out.push(p);
+    return out;
+  }
+  function payback(c) { // the period of the lord of the twelfth: 20.13 when well placed, 20.20 when not
+    const L = c.lordOf(12), q = c.pl[L], m = c.dasha.find(x => x.lord === L), ok = !q.combust && (TOP.includes(q.dig) || q.retro) || !weak(c, L);
+    return { lord: L, ok, start: Math.max(m.start, c.o.ms), end: m.end, far: m.start - c.o.ms > 100 * 365.25 * DAY };
+  }
+  function after(c) { // where one goes after this life (14.22-23)
+    const L = c.lordOf(12), q = c.pl[L], mate = ALL9.filter(p => p !== L && c.signs[p] === q.sign), ben = p => p === 'Ju' || p === 'Ve' || SEVEN.includes(p) && c.benefic(p);
+    const up = q.sign === EXALT[L][0] ? 'high' : TOP.includes(q.dig) ? 'own' : ['friend', 'greatfriend'].includes(q.dig) ? 'friend' : ben(LORD[q.d9]) ? 'varga' : mate.some(ben) ? 'mate' : '';
+    const WHERE = { Su: 'kailasa', Mo: 'kailasa', Ve: 'svarga', Ma: 'earth', Me: 'vaikuntha', Sa: 'yama', Ju: 'brahma', Ra: 'isles', Ke: 'hell' };
+    return { lord: L, up, worlds: ALL9.filter(p => p !== L && (mate.includes(p) || c.pl[p].house === 12)).map(p => [p, WHERE[p]]) };
+  }
   function ninth(c) {
     if (c.lagLon === null) return null;
-    const N = c.lordOf(9), F = c.lordOf(5), Lg = c.lordOf(1), q = c.pl[N], s = q.sign, dig = q.dig;
-    const place = dig === 'exalted' ? 'gods' : ['debilitated', 'enemy', 'greatenemy'].includes(dig) ? 'far' : { Ju: 'arya', Ve: 'river', Mo: 'river', Me: 'holy', Sa: 'foreign', Su: 'hills', Ma: 'kikata' }[N];
-    const fixed = s % 3 === 1 || q.d9 % 3 === 1, down = mod(s - (c.signs.Su - 1), 4) === 1, bad = SEVEN.concat('Ra', 'Ke').some(p => p !== N && c.signs[p] === s && !c.benefic(p));
-    let form = null;
-    if (fixed && PRISHTA.includes(s) && down && bad) form = 'plant';
-    else {
-      const r = s === (EXALT[Lg][0] + 6) % 12 ? 'debilitated' : s === EXALT[Lg][0] ? 'exalted' : relation(Lg, s, c.signs);
-      form = ['exalted', 'own', 'friend', 'greatfriend'].includes(r) ? 'human' : r === 'neutral' ? 'animal' : 'bird';
-    }
-    return { lord: N, form, place, home: N !== F && c.signs[N] === c.signs[F], merit: c.areas[8].verdict };
+    const N = c.lordOf(9), F = c.lordOf(5);
+    return { rise: c.lordOf(1), past: birthOf(c, N), next: birthOf(c, F), home: c.signs[N] === c.signs[F], merit: merit(c), debts: debts(c), pay: payback(c), after: after(c) };
   }
 
   /* ---------- the Moon's quarter of a birth star, and when it changes ---------- */
@@ -94,5 +121,5 @@
     if (b - st > 1000 || !out.length) out.push({ q: v, start: st, end: b }); const keep = out.filter(x => x.end - x.start > 60000); return keep.length ? keep : out; // slivers under a minute are rounding
   }
   const beside = l => { const x = n360(l) % QW; return x < 0.1 ? mod(quarter(l) - 1, 108) : QW - x < 0.1 ? (quarter(l) + 1) % 108 : null; }; // within about ten minutes of the next quarter
-  return { relation, strengths, world, worldBy, drekLord, ninth, quarter, quarters, beside, vargas, drishti };
+  return { relation, strengths, world, worldBy, drekLord, birthOf, ninth, quarter, quarters, beside, vargas, drishti };
 });

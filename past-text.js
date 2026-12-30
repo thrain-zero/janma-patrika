@@ -115,7 +115,7 @@ naraka pig crow cat|wealth|eighth feed gayatri tryambaka jataveda
 naraka ghost pig|wealth service|sixth feed gayatri vishnu
 `).map(l => l.split('|').map(x => x.split(' ').filter(Boolean))),
 after: W(`
-naraka|A long time in naraka, paying the debt|लंबे समय तक नरक में, ऋण चुकाते हुए|ଦୀର୍ଘ ସମୟ ନର୍କରେ, ଋଣ ଶୁଝି
+naraka|A long time in naraka (hell), paying for the wrong done|लंबे समय तक नरक में, किए हुए पाप का फल भोगते हुए|ଦୀର୍ଘ ସମୟ ନର୍କରେ, କରିଥିବା ପାପର ଫଳ ଭୋଗି
 svarga|A long time in heaven (svarga)|लंबे समय तक स्वर्ग में|ଦୀର୍ଘ ସମୟ ସ୍ୱର୍ଗରେ
 satya|The high heaven of Satyaloka|सत्यलोक का ऊँचा स्वर्ग|ସତ୍ୟଲୋକର ଉଚ୍ଚ ସ୍ୱର୍ଗ
 surya|The world of the Sun|सूर्यलोक|ସୂର୍ଯ୍ୟଲୋକ

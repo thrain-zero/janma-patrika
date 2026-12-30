@@ -24,4 +24,4 @@ Open `index.html`, or serve the folder with `python3 -m http.server`.
 - Source Serif 4, Noto Serif Devanagari and Noto Serif Oriya, SIL Open Font Licence
 - Milky Way from [Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851/), NASA's Scientific Visualization Studio / Ernie Wright, made from ESA Gaia data; re-projected and coloured for this page
 - Star positions from the Hipparcos catalogue through [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, BSD-3 licence
-- Past-life stories retold briefly from the Sanskrit of the Karma Vipaka Samhita, read on [TransLiteral Foundations](https://www.transliteral.org); rules from Brihat Jataka 25.14 and Phaladeepika 14.24 to 14.29, read on [Wisdom Library](https://www.wisdomlib.org)
+- Past-life stories retold briefly from the Sanskrit of the Karma Vipaka Samhita, read on [TransLiteral Foundations](https://www.transliteral.org); rules from Brihat Jataka 25.14 and the Phaladeepika (chapters 1, 2, 8, 12, 14, 15 and 20), read on [Wisdom Library](https://www.wisdomlib.org)

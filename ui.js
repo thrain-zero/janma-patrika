@@ -402,56 +402,196 @@ h10 || career || करियर || କ୍ୟାରିୟର
 h11 || income || आय || ଆୟ
 h12 || distant places || दूर के स्थान || ଦୂର ସ୍ଥାନ
 nPast || Past life || पूर्वजन्म || ପୂର୍ବଜନ୍ମ
-pSub || What three old books say about the life before this one. || इस जीवन से पहले के जीवन के बारे में तीन पुराने ग्रंथ क्या कहते हैं। || ଏହି ଜୀବନ ପୂର୍ବର ଜୀବନ ବିଷୟରେ ତିନୋଟି ପୁରୁଣା ଗ୍ରନ୍ଥ କ'ଣ କହନ୍ତି।
-pStory || The life the book tells || ग्रंथ में बताया गया जीवन || ଗ୍ରନ୍ଥ କହୁଥିବା ଜୀବନ
-pFor || Told for everyone born with the Moon in {0}, pada {1}. || {0} नक्षत्र के चरण {1} में जन्मे सभी लोगों के लिए। || {0} ନକ୍ଷତ୍ରର ପାଦ {1}ରେ ଜନ୍ମିତ ସମସ୍ତଙ୍କ ପାଇଁ।
-pThen || What came after || उसके बाद क्या हुआ || ତା ପରେ କ'ଣ ହେଲା
-pNow || Now, born human again || अब फिर मनुष्य जन्म || ଏବେ ପୁଣି ମଣିଷ ଜନ୍ମ
-pGift || With {0} || साथ में: {0} || ସାଙ୍ଗରେ: {0}
-pMend || What the book asks, to set it right || इसे सुधारने के लिए ग्रंथ क्या कहता है || ଏହାକୁ ସୁଧାରିବା ପାଇଁ ଗ୍ରନ୍ଥ କ'ଣ କହେ
-pMendN || Do only what feels right to you. No one should ask you to pay for this. || वही करें जो आपको ठीक लगे। इसके लिए किसी को आपसे पैसे नहीं माँगने चाहिए। || ଆପଣଙ୍କୁ ଯାହା ଠିକ୍ ଲାଗେ କେବଳ ତାହା କରନ୍ତୁ। ଏଥିପାଇଁ କେହି ଆପଣଙ୍କଠାରୁ ଟଙ୍କା ମାଗିବା ଉଚିତ ନୁହେଁ।
+pSub || Three old books on the life before this one. Under every answer is the book, chapter and verse it comes from. || इस जीवन से पहले के जीवन पर तीन पुराने ग्रंथ। हर उत्तर के नीचे लिखा है कि वह किस ग्रंथ, अध्याय और श्लोक से है। || ଏହି ଜୀବନ ପୂର୍ବର ଜୀବନ ବିଷୟରେ ତିନୋଟି ପୁରୁଣା ଗ୍ରନ୍ଥ। ପ୍ରତି ଉତ୍ତର ତଳେ ଲେଖାଅଛି ତାହା କେଉଁ ଗ୍ରନ୍ଥ, ଅଧ୍ୟାୟ ଓ ଶ୍ଳୋକରୁ।
+pSrc || Source || स्रोत || ଉତ୍ସ
+pWhy || Why || क्यों || କାହିଁକି
 pSrcK || Karma Vipaka Samhita, chapter {0} || कर्मविपाक संहिता, अध्याय {0} || କର୍ମବିପାକ ସଂହିତା, ଅଧ୍ୟାୟ {0}
+pSrcB || Brihat Jataka, chapter 25, verse 14 || बृहत् जातक, अध्याय 25, श्लोक 14 || ବୃହତ୍ ଜାତକ, ଅଧ୍ୟାୟ 25, ଶ୍ଳୋକ 14
+pSrcP || Phaladeepika, {0} || फलदीपिका, {0} || ଫଳଦୀପିକା, {0}
+pV1 || chapter {0}, verse {1} || अध्याय {0}, श्लोक {1} || ଅଧ୍ୟାୟ {0}, ଶ୍ଳୋକ {1}
+pV2 || chapter {0}, verses {1} || अध्याय {0}, श्लोक {1} || ଅଧ୍ୟାୟ {0}, ଶ୍ଳୋକ {1}
+pStory || The story of your last life || आपके पिछले जीवन की कथा || ଆପଣଙ୍କ ପୂର୍ବ ଜୀବନର କଥା
+pLead || When you were born, the Moon was in the star {0}, pada {1}. The Karma Vipaka Samhita tells one past life for everyone born then. This is who you were: || आपके जन्म के समय चंद्र {0} नक्षत्र के चरण {1} में था। कर्मविपाक संहिता इस समय जन्मे सभी लोगों का एक ही पूर्वजन्म बताती है। आप यह थे: || ଆପଣଙ୍କ ଜନ୍ମ ବେଳେ ଚନ୍ଦ୍ର {0} ନକ୍ଷତ୍ରର ପାଦ {1}ରେ ଥିଲେ। କର୍ମବିପାକ ସଂହିତା ଏହି ସମୟରେ ଜନ୍ମିତ ସମସ୍ତଙ୍କର ଗୋଟିଏ ପୂର୍ବଜନ୍ମ କହେ। ଆପଣ ଏହି ଲୋକ ଥିଲେ:
+pThen || What happened after that death || उस मृत्यु के बाद क्या हुआ || ସେହି ମୃତ୍ୟୁ ପରେ କ'ଣ ହେଲା
+pThenI || The book says the soul went through these, one after another: || ग्रंथ कहता है कि आत्मा एक के बाद एक इनसे गुज़री: || ଗ୍ରନ୍ଥ କହେ, ଆତ୍ମା ଗୋଟିଏ ପରେ ଗୋଟିଏ ଏସବୁ ଦେଇ ଗଲା:
+pNow || Now, born human again || अब फिर मनुष्य जन्म || ଏବେ ପୁଣି ମଣିଷ ଜନ୍ମ
+pGift || The book gives this life: {0} || ग्रंथ इस जीवन को देता है: {0} || ଗ୍ରନ୍ଥ ଏହି ଜୀବନକୁ ଦିଏ: {0}
+pMend || What the book tells you to do about it || ग्रंथ इसके लिए क्या करने को कहता है || ଗ୍ରନ୍ଥ ଏଥିପାଇଁ କ'ଣ କରିବାକୁ କହେ
+pMendN || Do only what feels right to you. No one should ask you to pay for this. || वही करें जो आपको ठीक लगे। इसके लिए किसी को आपसे पैसे नहीं माँगने चाहिए। || ଆପଣଙ୍କୁ ଯାହା ଠିକ୍ ଲାଗେ କେବଳ ତାହା କରନ୍ତୁ। ଏଥିପାଇଁ କେହି ଆପଣଙ୍କଠାରୁ ଟଙ୍କା ମାଗିବା ଉଚିତ ନୁହେଁ।
 pUnk || The story depends on the time of day. Open the one that fits the birth. || यह कथा जन्म के समय पर निर्भर है। जो समय सही हो उसे खोलें। || ଏହି କଥା ଜନ୍ମ ସମୟ ଉପରେ ନିର୍ଭର କରେ। ଯେଉଁ ସମୟ ଠିକ୍, ତାହା ଖୋଲନ୍ତୁ।
 pEdge || This birth is within minutes of the next pada. If the time is a little off, the story is this one instead. || यह जन्म अगले चरण से कुछ ही मिनट दूर है। समय थोड़ा भी ग़लत हो तो कथा यह होगी। || ଏହି ଜନ୍ମ ପାଖ ପାଦରୁ ମାତ୍ର କିଛି ମିନିଟ ଦୂରରେ। ସମୟ ଟିକେ ଭୁଲ ହେଲେ କଥା ଏହା ହେବ।
-pWorld || The world you came from || आप किस लोक से आए || ଆପଣ କେଉଁ ଲୋକରୁ ଆସିଛନ୍ତି
-pw_deva || The world of the gods || देवलोक || ଦେବଲୋକ
-pw_pitri || The world of the ancestors || पितृलोक || ପିତୃଲୋକ
-pw_tiryak || The world of animals and birds || पशु-पक्षियों का लोक || ପଶୁପକ୍ଷୀଙ୍କ ଲୋକ
-pw_naraka || Naraka, where old debts are paid || नरक, जहाँ पुराने ऋण चुकाए जाते हैं || ନର୍କ, ଯେଉଁଠାରେ ପୁରୁଣା ଋଣ ଶୁଝାଯାଏ
-pr_high || Your standing in that life was high. || उस जीवन में आपका स्थान ऊँचा था। || ସେହି ଜୀବନରେ ଆପଣଙ୍କ ସ୍ଥାନ ଉଚ୍ଚ ଥିଲା।
-pr_mid || Your standing in that life was in the middle. || उस जीवन में आपका स्थान मध्यम था। || ସେହି ଜୀବନରେ ଆପଣଙ୍କ ସ୍ଥାନ ମଧ୍ୟମ ଥିଲା।
-pr_low || Your standing in that life was humble. || उस जीवन में आपका स्थान साधारण था। || ସେହି ଜୀବନରେ ଆପଣଙ୍କ ସ୍ଥାନ ସାଧାରଣ ଥିଲା।
-pSrcB || Brihat Jataka 25.14, read from {0}, the stronger of the Sun and Moon in this chart || बृहत् जातक 25.14, {0} से, जो इस कुंडली में सूर्य और चंद्र में अधिक बलवान है || ବୃହତ୍ ଜାତକ 25.14, {0}ରୁ, ଯାହା ଏହି କୁଣ୍ଡଳୀରେ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ର ମଧ୍ୟରେ ଅଧିକ ବଳବାନ
-pSrcB1 || Brihat Jataka 25.14, read from {0} || बृहत् जातक 25.14, {0} से || ବୃହତ୍ ଜାତକ 25.14, {0}ରୁ
+pWorld || Where you were just before this birth || इस जन्म से ठीक पहले आप कहाँ थे || ଏହି ଜନ୍ମର ଠିକ୍ ପୂର୍ବରୁ ଆପଣ କେଉଁଠି ଥିଲେ
+pw_deva || You came from heaven, the world of the gods. || आप स्वर्ग से, देवताओं के लोक से आए। || ଆପଣ ସ୍ୱର୍ଗରୁ, ଦେବତାଙ୍କ ଲୋକରୁ ଆସିଛନ୍ତି।
+pw_pitri || You came from the world of the ancestors, where the family's dead live until they are born again. || आप पितृलोक से आए, जहाँ परिवार के दिवंगत लोग फिर जन्म लेने तक रहते हैं। || ଆପଣ ପିତୃଲୋକରୁ ଆସିଛନ୍ତି, ଯେଉଁଠାରେ ପରିବାରର ମୃତ ଲୋକମାନେ ପୁଣି ଜନ୍ମ ନେବା ପର୍ଯ୍ୟନ୍ତ ରହନ୍ତି।
+pw_tiryak || You came from the animal world: a life as an animal, a bird or another creature. || आप पशु-लोक से आए: पशु, पक्षी या किसी और जीव का जीवन। || ଆପଣ ପଶୁଲୋକରୁ ଆସିଛନ୍ତି: ପଶୁ, ପକ୍ଷୀ ବା ଅନ୍ୟ କୌଣସି ଜୀବର ଜୀବନ।
+pw_naraka || You came from naraka (hell), where wrongs are paid for. || आप नरक से आए, जहाँ बुरे कर्मों का फल भोगा जाता है। || ଆପଣ ନର୍କରୁ ଆସିଛନ୍ତି, ଯେଉଁଠାରେ ଖରାପ କର୍ମର ଫଳ ଭୋଗିବାକୁ ପଡ଼େ।
+pr_high || You ranked high there, because {0} is exalted (at its strongest). || वहाँ आपका पद ऊँचा था, क्योंकि {0} उच्च राशि में (सबसे बलवान) है। || ସେଠାରେ ଆପଣଙ୍କ ପଦ ଉଚ୍ଚ ଥିଲା, କାରଣ {0} ଉଚ୍ଚ ରାଶିରେ (ସବୁଠାରୁ ବଳବାନ) ଅଛନ୍ତି।
+pr_mid || You were neither high nor low there, because {0} is neither at its strongest nor at its weakest. || वहाँ आप न ऊँचे थे न नीचे, क्योंकि {0} न सबसे बलवान है, न सबसे कमज़ोर। || ସେଠାରେ ଆପଣ ଉଚ୍ଚ ନଥିଲେ କି ନୀଚ ନଥିଲେ, କାରଣ {0} ସବୁଠାରୁ ବଳବାନ ନୁହଁନ୍ତି କି ସବୁଠାରୁ ଦୁର୍ବଳ ନୁହଁନ୍ତି।
+pr_low || You ranked low there, because {0} is in its fall (at its weakest). || वहाँ आपका पद नीचा था, क्योंकि {0} नीच राशि में (सबसे कमज़ोर) है। || ସେଠାରେ ଆପଣଙ୍କ ପଦ ନୀଚ ଥିଲା, କାରଣ {0} ନୀଚ ରାଶିରେ (ସବୁଠାରୁ ଦୁର୍ବଳ) ଅଛନ୍ତି।
+pWb || {0} is stronger than {1} in your chart, so the book reads this from {0}. That part of the sky belongs to {2}, and {2} stands for this world. || आपकी कुंडली में {0} {1} से अधिक बलवान है, इसलिए ग्रंथ {0} से देखता है। आकाश का वह हिस्सा (द्रेष्काण) {2} का है, और {2} इसी लोक का सूचक है। || ଆପଣଙ୍କ କୁଣ୍ଡଳୀରେ {0} {1}ଙ୍କଠାରୁ ଅଧିକ ବଳବାନ, ତେଣୁ ଗ୍ରନ୍ଥ {0}ରୁ ଦେଖେ। ଆକାଶର ସେହି ଅଂଶ (ଦ୍ରେଷ୍କାଣ) {2}ଙ୍କର, ଓ {2} ଏହି ଲୋକର ସୂଚକ।
+pWb1 || Read from {0}. That part of the sky belongs to {1}, and {1} stands for this world. || {0} से देखा गया। आकाश का वह हिस्सा (द्रेष्काण) {1} का है, और {1} इसी लोक का सूचक है। || {0}ରୁ ଦେଖାଯାଇଛି। ଆକାଶର ସେହି ଅଂଶ (ଦ୍ରେଷ୍କାଣ) {1}ଙ୍କର, ଓ {1} ଏହି ଲୋକର ସୂଚକ।
 pTwo || The Sun and Moon are about equally strong in this chart, so both answers are shown. || इस कुंडली में सूर्य और चंद्र लगभग बराबर बलवान हैं, इसलिए दोनों उत्तर दिए गए हैं। || ଏହି କୁଣ୍ଡଳୀରେ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ର ପ୍ରାୟ ସମାନ ବଳବାନ, ତେଣୁ ଦୁଇଟି ଉତ୍ତର ଦିଆଯାଇଛି।
 pSome || Without a birth time, it is one of these. || जन्म समय के बिना, इनमें से कोई एक। || ଜନ୍ମ ସମୟ ବିନା, ଏଥିରୁ ଗୋଟିଏ।
-pHow || How and where you lived || आप कैसे और कहाँ रहे || ଆପଣ କିପରି ଓ କେଉଁଠାରେ ରହିଲେ
-pkForm || Born as || जन्म || ଜନ୍ମ
+pKar || Your karma, from the Phaladeepika || आपका कर्म, फलदीपिका से || ଆପଣଙ୍କ କର୍ମ, ଫଳଦୀପିକାରୁ
+pK1 || What karma means in this book || इस ग्रंथ में कर्म का अर्थ || ଏହି ଗ୍ରନ୍ଥରେ କର୍ମର ଅର୍ଥ
+pK2 || What you did in many past births has results, good and bad, and they show in your birth chart. || आपने कई पूर्वजन्मों में जो किया, उसका अच्छा और बुरा फल होता है, और वह जन्म कुंडली में दिखता है। || ଆପଣ ଅନେକ ପୂର୍ବଜନ୍ମରେ ଯାହା କରିଛନ୍ତି, ତାହାର ଭଲ ଓ ଖରାପ ଫଳ ଥାଏ, ଓ ତାହା ଜନ୍ମ କୁଣ୍ଡଳୀରେ ଦେଖାଯାଏ।
+pK3 || <b>9th house:</b> named good deeds and past fortune. The planet that rules it tells your last birth. || <b>भाव 9:</b> इसके नाम हैं सुकृत (अच्छे कर्म) और पूर्वभाग्य। इसका स्वामी ग्रह पिछला जन्म बताता है। || <b>ଭାବ 9:</b> ଏହାର ନାମ ସୁକୃତ (ଭଲ କର୍ମ) ଓ ପୂର୍ବଭାଗ୍ୟ। ଏହାର ସ୍ୱାମୀ ଗ୍ରହ ପୂର୍ବ ଜନ୍ମ କହନ୍ତି।
+pK4 || <b>5th house:</b> shows wrongs of past births that still stand. The planet that rules it tells your next birth. || <b>भाव 5:</b> पूर्वजन्मों के बचे हुए पाप दिखाता है। इसका स्वामी ग्रह अगला जन्म बताता है। || <b>ଭାବ 5:</b> ପୂର୍ବଜନ୍ମର ବାକି ଥିବା ପାପ ଦେଖାଏ। ଏହାର ସ୍ୱାମୀ ଗ୍ରହ ପରବର୍ତ୍ତୀ ଜନ୍ମ କହନ୍ତି।
+pK5 || <b>12th house:</b> named sin, loss and bondage. It shows when old wrongs come due, and where you go after death. || <b>भाव 12:</b> इसके नाम हैं पाप, क्षय और बंधन। यह बताता है कि पुराने पापों का समय कब आता है और मृत्यु के बाद आप कहाँ जाते हैं। || <b>ଭାବ 12:</b> ଏହାର ନାମ ପାପ, କ୍ଷୟ ଓ ବନ୍ଧନ। ପୁରୁଣା ପାପର ସମୟ କେବେ ଆସେ ଓ ମୃତ୍ୟୁ ପରେ ଆପଣ କେଉଁଠାକୁ ଯାଆନ୍ତି, ଏହା କହେ।
+pQf || What were you in your last life? || पिछले जन्म में आप क्या थे? || ପୂର୍ବ ଜନ୍ମରେ ଆପଣ କ'ଣ ଥିଲେ?
 pf_human || A human being || मनुष्य || ମଣିଷ
 pf_animal || An animal || पशु || ପଶୁ
 pf_bird || A bird || पक्षी || ପକ୍ଷୀ
 pf_plant || A tree or plant || पेड़ या पौधा || ଗଛ ବା ଲତା
-pkPlace || Lived in || स्थान || ସ୍ଥାନ
-pp_gods || The land of the gods || देवभूमि || ଦେବଭୂମି
-pp_far || A far country or an island || दूर का देश या द्वीप || ଦୂର ଦେଶ ବା ଦ୍ୱୀପ
-pp_arya || India, in the northern plains || भारत, उत्तर का मैदान (आर्यावर्त) || ଭାରତ, ଉତ୍ତର ସମତଳ (ଆର୍ଯ୍ୟାବର୍ତ୍ତ)
-pp_river || India, beside the holy rivers || भारत, पवित्र नदियों के किनारे || ଭାରତ, ପବିତ୍ର ନଦୀ କୂଳରେ
-pp_holy || India, in a holy place || भारत, किसी तीर्थ में || ଭାରତ, କୌଣସି ତୀର୍ଥରେ
-pp_foreign || Among foreign peoples || विदेशी लोगों के बीच || ବିଦେଶୀ ଲୋକଙ୍କ ମଧ୍ୟରେ
-pp_hills || India, in mountains and forests || भारत, पहाड़ों और जंगलों में || ଭାରତ, ପାହାଡ଼ ଓ ଜଙ୍ଗଲରେ
-pp_kikata || India, in Kikata (today's Bihar) || भारत, कीकट में (आज का बिहार) || ଭାରତ, କୀକଟରେ (ଆଜିର ବିହାର)
-pkHome || This birth || यह जन्म || ଏହି ଜନ୍ମ
-pHome || In the same land as the last one || पिछले जन्म वाली ही भूमि में || ପୂର୍ବ ଜନ୍ମର ସେହି ଭୂମିରେ
-pkMerit || Good deeds carried over || साथ आया पुण्य || ସାଙ୍ଗରେ ଆସିଥିବା ପୁଣ୍ୟ
-pSrcP || Phaladeepika 14.24 to 14.29, read from {0}, lord of the 9th house. * The last line is this app's own reading of that house. || फलदीपिका 14.24 से 14.29, नौवें भाव के स्वामी {0} से। * आख़िरी पंक्ति उस भाव का इस ऐप का अपना सार है। || ଫଳଦୀପିକା 14.24ରୁ 14.29, ନବମ ଭାବର ସ୍ୱାମୀ {0}ରୁ। * ଶେଷ ଧାଡ଼ି ସେହି ଭାବର ଏହି ଆପର ନିଜ ସାରାଂଶ।
+pKind || What kind, by the book's list for {0}: {1}. || किस तरह का, {0} के लिए ग्रंथ की सूची में: {1}। || କେଉଁ ପ୍ରକାର, {0}ଙ୍କ ପାଇଁ ଗ୍ରନ୍ଥର ତାଲିକାରେ: {1}।
+pk_human_Su || a worshipper of Shiva, a doctor, a king, a priest who performs sacrifices, a minister || शिव का उपासक, वैद्य, राजा, यज्ञ करने वाला, मंत्री || ଶିବଙ୍କ ଉପାସକ, ବୈଦ୍ୟ, ରାଜା, ଯଜ୍ଞ କରୁଥିବା ଲୋକ, ମନ୍ତ୍ରୀ
+pk_human_Mo || a woman, a washerman, a farmer, a worshipper of the god Shasta || स्त्री, धोबी, किसान, शास्ता देव का उपासक || ସ୍ତ୍ରୀ, ଧୋବା, ଚାଷୀ, ଶାସ୍ତା ଦେବଙ୍କ ଉପାସକ
+pk_human_Ma || a cook, a soldier, a goldsmith, a thief || रसोइया, सैनिक, सुनार, चोर || ରୋଷେଇଆ, ସୈନିକ, ସୁନାରୀ, ଚୋର
+pk_human_Me || a cowherd, a scholar, an artisan, an accountant, a devotee of Vishnu || ग्वाला, विद्वान, कारीगर, हिसाब रखने वाला, विष्णु का भक्त || ଗଉଡ଼, ପଣ୍ଡିତ, କାରିଗର, ହିସାବ ରଖୁଥିବା ଲୋକ, ବିଷ୍ଣୁଙ୍କ ଭକ୍ତ
+pk_human_Ju || an astrologer, a minister, a teacher, a Brahmin, a head of monks || ज्योतिषी, मंत्री, गुरु, ब्राह्मण, संन्यासियों का प्रमुख || ଜ୍ୟୋତିଷୀ, ମନ୍ତ୍ରୀ, ଗୁରୁ, ବ୍ରାହ୍ମଣ, ସନ୍ନ୍ୟାସୀଙ୍କ ମୁଖ୍ୟ
+pk_human_Ve || a musician, a rich man, a lover of pleasure, a merchant, a dancer, a weaver, a courtesan || गायक, धनी, भोगी, व्यापारी, नर्तक, बुनकर, वेश्या || ଗାୟକ, ଧନୀ, ଭୋଗୀ, ବ୍ୟବସାୟୀ, ନର୍ତ୍ତକ, ବୁଣାକାର, ବେଶ୍ୟା
+pk_human_Sa || an oil seller, a servant, a low person, a hunter, a blacksmith || तेली, नौकर, नीच व्यक्ति, शिकारी, लोहार || ତେଲି, ଚାକର, ନୀଚ ଲୋକ, ଶିକାରୀ, କମାର
+pk_animal_Su || a tiger, a deer || बाघ, मृग || ବାଘ, ମୃଗ
+pk_animal_Mo || a hare, an antelope, a water animal || ख़रगोश, हिरण, जल का जीव || ଠେକୁଆ, ହରିଣ, ଜଳଜୀବ
+pk_animal_Ma || a ram, a jackal, a monkey || मेढ़ा, सियार, बंदर || ମେଣ୍ଢା, ବିଲୁଆ, ମାଙ୍କଡ଼
+pk_animal_Me || a cat || बिल्ली || ବିଲେଇ
+pk_animal_Ju || a horse || घोड़ा || ଘୋଡ଼ା
+pk_animal_Ve || a cow, a buffalo || गाय, भैंस || ଗାଈ, ମଇଁଷି
+pk_animal_Sa || an elephant || हाथी || ହାତୀ
+pk_bird_Su || a ruddy shelduck (chakravaka) || चकवा || ଚକୁଆ
+pk_bird_Mo || a crane, a chakora partridge || बगुला, चकोर || ବଗ, ଚକୋର
+pk_bird_Ma || a rooster, a vulture || मुर्ग़ा, गिद्ध || କୁକୁଡ଼ା, ଶାଗୁଣା
+pk_bird_Me || a garuda, a blue jay, a parrot || गरुड़, नीलकंठ, तोता || ଗରୁଡ଼, ଭଦଭଦଳିଆ, ଶୁଆ
+pk_bird_Ju || a pigeon, a swan || कबूतर, हंस || ପାରା, ହଂସ
+pk_bird_Ve || a peacock, a parrot || मोर, तोता || ମୟୂର, ଶୁଆ
+pk_bird_Sa || a crow, a cuckoo || कौआ, कोयल || କାଉ, କୋଇଲି
+pk_plant_Su || a tall tree with strong wood || मज़बूत लकड़ी वाला ऊँचा पेड़ || ମଜବୁତ କାଠର ଉଚ୍ଚ ଗଛ
+pk_plant_Mo || a climbing plant, a herb || लता, जड़ी-बूटी || ଲତା, ଔଷଧୀୟ ଗଛ
+pk_plant_Ma || a thorny tree || काँटेदार पेड़ || କଣ୍ଟା ଗଛ
+pk_plant_Me || a tree without fruit || बिना फल का पेड़ || ଫଳ ନଥିବା ଗଛ
+pk_plant_Ju || a fruit tree || फलदार पेड़ || ଫଳ ଗଛ
+pk_plant_Ve || a flowering climber || फूलों वाली लता || ଫୁଲ ଲତା
+pk_plant_Sa || a thorny, dry and weak tree || काँटेदार, सूखा और कमज़ोर पेड़ || କଣ୍ଟା, ଶୁଖିଲା ଓ ଦୁର୍ବଳ ଗଛ
+pRul || {0} rules your {2o} house and sits in {1}. || {0} आपके भाव {2} का स्वामी है और {1} राशि में है। || {0} ଆପଣଙ୍କ ଭାବ {2}ର ସ୍ୱାମୀ ଓ {1} ରାଶିରେ ଅଛନ୍ତି।
+pWf_high || {1} is where {0}, the ruler of your rising sign, is at its strongest. That gives a human birth. || {1} में आपके लग्न का स्वामी {0} सबसे बलवान होता है। इससे मनुष्य जन्म मिलता है। || {1}ରେ ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0} ସବୁଠାରୁ ବଳବାନ ହୁଅନ୍ତି। ଏଥିରୁ ମଣିଷ ଜନ୍ମ ମିଳେ।
+pWf_own || {1} belongs to {0}, the ruler of your rising sign. Its own sign gives a human birth. || {1} आपके लग्न के स्वामी {0} की अपनी राशि है। अपनी राशि से मनुष्य जन्म मिलता है। || {1} ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0}ଙ୍କ ନିଜ ରାଶି। ନିଜ ରାଶିରୁ ମଣିଷ ଜନ୍ମ ମିଳେ।
+pWf_friend || {1} is a friend's sign for {0}, the ruler of your rising sign. A friend's sign gives a human birth. || {1} आपके लग्न के स्वामी {0} के लिए मित्र की राशि है। मित्र की राशि से मनुष्य जन्म मिलता है। || {1} ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0}ଙ୍କ ପାଇଁ ମିତ୍ରର ରାଶି। ମିତ୍ରର ରାଶିରୁ ମଣିଷ ଜନ୍ମ ମିଳେ।
+pWf_neutral || {1} is a neutral sign for {0}, the ruler of your rising sign: neither a friend's nor an enemy's. That gives an animal birth. || {1} आपके लग्न के स्वामी {0} के लिए सम राशि है: न मित्र की, न शत्रु की। इससे पशु जन्म मिलता है। || {1} ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0}ଙ୍କ ପାଇଁ ସମ ରାଶି: ମିତ୍ରର ନୁହେଁ କି ଶତ୍ରୁର ନୁହେଁ। ଏଥିରୁ ପଶୁ ଜନ୍ମ ମିଳେ।
+pWf_enemy || {1} is an enemy's sign for {0}, the ruler of your rising sign. An enemy's sign gives a bird's birth. || {1} आपके लग्न के स्वामी {0} के लिए शत्रु की राशि है। शत्रु की राशि से पक्षी जन्म मिलता है। || {1} ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0}ଙ୍କ ପାଇଁ ଶତ୍ରୁର ରାଶି। ଶତ୍ରୁର ରାଶିରୁ ପକ୍ଷୀ ଜନ୍ମ ମିଳେ।
+pWf_low || {1} is where {0}, the ruler of your rising sign, is at its weakest. That gives a bird's birth. || {1} में आपके लग्न का स्वामी {0} सबसे कमज़ोर होता है। इससे पक्षी जन्म मिलता है। || {1}ରେ ଆପଣଙ୍କ ଲଗ୍ନର ସ୍ୱାମୀ {0} ସବୁଠାରୁ ଦୁର୍ବଳ ହୁଅନ୍ତି। ଏଥିରୁ ପକ୍ଷୀ ଜନ୍ମ ମିଳେ।
+pWf_plant || All the signs of a plant birth are there: a fixed place, a sign that rises back first and faces down, and a harmful planet beside it. || पौधे के जन्म के सारे संकेत वहाँ हैं: स्थिर स्थान, पीठ से उगने वाली और नीचे मुख वाली राशि, और साथ में पाप ग्रह। || ଗଛ ଜନ୍ମର ସବୁ ସଙ୍କେତ ସେଠାରେ ଅଛି: ସ୍ଥିର ସ୍ଥାନ, ପିଠି ପଟୁ ଉଠୁଥିବା ଓ ତଳକୁ ମୁହଁ ଥିବା ରାଶି, ଓ ସାଙ୍ଗରେ ପାପ ଗ୍ରହ।
+pQp || Where did you live? || आप कहाँ रहते थे? || ଆପଣ କେଉଁଠି ରହୁଥିଲେ?
+pp_gods || In the land of the gods || देवताओं की भूमि में || ଦେବତାଙ୍କ ଭୂମିରେ
+pp_far || Far from India, in a foreign land or island || भारत से दूर, किसी विदेशी भूमि या द्वीप में || ଭାରତଠାରୁ ଦୂରରେ, କୌଣସି ବିଦେଶୀ ଭୂମି ବା ଦ୍ୱୀପରେ
+pp_arya || In India, in Aryavarta: the north, between the Himalaya and the Vindhya hills || भारत में, आर्यावर्त में: हिमालय और विंध्य के बीच का उत्तर भाग || ଭାରତରେ, ଆର୍ଯ୍ୟାବର୍ତ୍ତରେ: ହିମାଳୟ ଓ ବିନ୍ଧ୍ୟ ମଝିର ଉତ୍ତର ଭାଗ
+pp_river || In India, beside a holy river || भारत में, किसी पवित्र नदी के किनारे || ଭାରତରେ, କୌଣସି ପବିତ୍ର ନଦୀ କୂଳରେ
+pp_holy || In India, in a place of pilgrimage || भारत में, किसी तीर्थ में || ଭାରତରେ, କୌଣସି ତୀର୍ଥରେ
+pp_foreign || In a part of India held by foreigners (the book's word is mleccha) || भारत के उस भाग में जहाँ विदेशी रहते हैं (ग्रंथ का शब्द म्लेच्छ है) || ଭାରତର ସେହି ଭାଗରେ ଯେଉଁଠାରେ ବିଦେଶୀ ରହନ୍ତି (ଗ୍ରନ୍ଥର ଶବ୍ଦ ମ୍ଲେଚ୍ଛ)
+pp_hills || In India, in mountains and forests || भारत में, पहाड़ों और जंगलों में || ଭାରତରେ, ପାହାଡ଼ ଓ ଜଙ୍ଗଲରେ
+pp_kikata || In India, in Kikata (today's Bihar) || भारत में, कीकट में (आज का बिहार) || ଭାରତରେ, କୀକଟରେ (ଆଜିର ବିହାର)
+pDir || Direction: {0}. || दिशा: {0}। || ଦିଗ: {0}।
+pHome || The rulers of your 9th and 5th houses sit together, so you were born in your own land. || आपके भाव 9 और 5 के स्वामी एक साथ हैं, इसलिए जन्म अपनी ही भूमि में हुआ। || ଆପଣଙ୍କ ଭାବ 9 ଓ 5ର ସ୍ୱାମୀ ଏକାଠି ଅଛନ୍ତି, ତେଣୁ ଜନ୍ମ ନିଜ ଭୂମିରେ ହୋଇଥିଲା।
+pHomeN || The rulers of your 9th and 5th houses sit together, so you will be born in your own land. || आपके भाव 9 और 5 के स्वामी एक साथ हैं, इसलिए जन्म अपनी ही भूमि में होगा। || ଆପଣଙ୍କ ଭାବ 9 ଓ 5ର ସ୍ୱାମୀ ଏକାଠି ଅଛନ୍ତି, ତେଣୁ ଜନ୍ମ ନିଜ ଭୂମିରେ ହେବ।
+pWp_high || {0} is at its strongest there (exalted), and the book gives that the land of the gods. || {0} वहाँ सबसे बलवान (उच्च) है, और ग्रंथ इसके लिए देवभूमि बताता है। || {0} ସେଠାରେ ସବୁଠାରୁ ବଳବାନ (ଉଚ୍ଚ), ଓ ଗ୍ରନ୍ଥ ଏଥିପାଇଁ ଦେବଭୂମି କହେ।
+pWp_low || {0} is at its weakest there (in its fall), and the book gives that a far land or island. || {0} वहाँ सबसे कमज़ोर (नीच) है, और ग्रंथ इसके लिए दूर की भूमि या द्वीप बताता है। || {0} ସେଠାରେ ସବୁଠାରୁ ଦୁର୍ବଳ (ନୀଚ), ଓ ଗ୍ରନ୍ଥ ଏଥିପାଇଁ ଦୂର ଭୂମି ବା ଦ୍ୱୀପ କହେ।
+pWp_enemy || {0} is in an enemy's sign, and the book gives that a far land or island. || {0} शत्रु की राशि में है, और ग्रंथ इसके लिए दूर की भूमि या द्वीप बताता है। || {0} ଶତ୍ରୁର ରାଶିରେ ଅଛନ୍ତି, ଓ ଗ୍ରନ୍ଥ ଏଥିପାଇଁ ଦୂର ଭୂମି ବା ଦ୍ୱୀପ କହେ।
+pWp_own || {0} is in its own sign, which means India. This is the region the book gives {0}. || {0} अपनी ही राशि में है, जिसका अर्थ है भारत। ग्रंथ में {0} का यही प्रदेश है। || {0} ନିଜ ରାଶିରେ ଅଛନ୍ତି, ଯାହାର ଅର୍ଥ ଭାରତ। ଗ୍ରନ୍ଥରେ {0}ଙ୍କ ପ୍ରଦେଶ ଏହା।
+pWp_friend || {0} is in a friend's sign, which means India. This is the region the book gives {0}. || {0} मित्र की राशि में है, जिसका अर्थ है भारत। ग्रंथ में {0} का यही प्रदेश है। || {0} ମିତ୍ରର ରାଶିରେ ଅଛନ୍ତି, ଯାହାର ଅର୍ଥ ଭାରତ। ଗ୍ରନ୍ଥରେ {0}ଙ୍କ ପ୍ରଦେଶ ଏହା।
+pWp_neutral || {0} is in a neutral sign, neither friend nor enemy, which means India. This is the region the book gives {0}. || {0} सम राशि में है, जो न मित्र की है न शत्रु की। इसका अर्थ है भारत। ग्रंथ में {0} का यही प्रदेश है। || {0} ସମ ରାଶିରେ ଅଛନ୍ତି, ଯାହା ମିତ୍ରର ନୁହେଁ କି ଶତ୍ରୁର ନୁହେଁ। ଏହାର ଅର୍ଥ ଭାରତ। ଗ୍ରନ୍ଥରେ {0}ଙ୍କ ପ୍ରଦେଶ ଏହା।
+pWd || The direction is that of {0}. || दिशा {0} राशि की है। || ଦିଗ {0} ରାଶିର।
+pQv || What caste and nature did you have? || आपकी जाति और स्वभाव क्या था? || ଆପଣଙ୍କ ଜାତି ଓ ସ୍ୱଭାବ କ'ଣ ଥିଲା?
+pv_Su || Kshatriya, the caste of rulers and warriors || क्षत्रिय, राजाओं और योद्धाओं की जाति || କ୍ଷତ୍ରିୟ, ରାଜା ଓ ଯୋଦ୍ଧାଙ୍କ ଜାତି
+pv_Mo || Vaishya, the caste of traders and farmers || वैश्य, व्यापारियों और किसानों की जाति || ବୈଶ୍ୟ, ବ୍ୟବସାୟୀ ଓ ଚାଷୀଙ୍କ ଜାତି
+pv_Me || Shudra, the caste of workers || शूद्र, श्रमिकों की जाति || ଶୂଦ୍ର, ଶ୍ରମିକଙ୍କ ଜାତି
+pv_Ju || Brahmin, the caste of priests and teachers || ब्राह्मण, पुरोहितों और गुरुओं की जाति || ବ୍ରାହ୍ମଣ, ପୁରୋହିତ ଓ ଗୁରୁଙ୍କ ଜାତି
+pv_Sa || Outcaste, placed below the four castes || अंत्यज, चारों जातियों से नीचे रखे गए || ଅନ୍ତ୍ୟଜ, ଚାରି ଜାତିର ତଳେ ରଖାଯାଇଥିବା
+pg_sattva || Nature: sattva, which means clear, calm and good. || स्वभाव: सत्त्व, यानी निर्मल, शांत और अच्छा। || ସ୍ୱଭାବ: ସତ୍ତ୍ୱ, ଅର୍ଥାତ୍ ନିର୍ମଳ, ଶାନ୍ତ ଓ ଭଲ।
+pg_rajas || Nature: rajas, which means driven by passion and desire. || स्वभाव: रजस्, यानी राग और इच्छा से चलने वाला। || ସ୍ୱଭାବ: ରଜସ୍, ଅର୍ଥାତ୍ ଆସକ୍ତି ଓ ଇଚ୍ଛା ଦ୍ୱାରା ଚାଳିତ।
+pg_tamas || Nature: tamas, which means darkness, ignorance and anger. || स्वभाव: तमस्, यानी अंधकार, अज्ञान और क्रोध। || ସ୍ୱଭାବ: ତମସ୍, ଅର୍ଥାତ୍ ଅନ୍ଧକାର, ଅଜ୍ଞାନ ଓ କ୍ରୋଧ।
+pWv || The book takes both from {0}, ruler of your 9th house. Caste here is the social order of that time, not a measure of anyone's worth. || ग्रंथ दोनों को आपके भाव 9 के स्वामी {0} से लेता है। यहाँ जाति उस समय की सामाजिक व्यवस्था है, किसी के मूल्य का माप नहीं। || ଗ୍ରନ୍ଥ ଦୁଇଟିକୁ ଆପଣଙ୍କ ଭାବ 9ର ସ୍ୱାମୀ {0}ଙ୍କଠାରୁ ନିଏ। ଏଠାରେ ଜାତି ସେହି ସମୟର ସାମାଜିକ ବ୍ୟବସ୍ଥା, କାହାର ମୂଲ୍ୟର ମାପ ନୁହେଁ।
+pQm || What good karma did you bring? || आप कौन-सा अच्छा कर्म साथ लाए? || ଆପଣ କେଉଁ ଭଲ କର୍ମ ସାଙ୍ଗରେ ଆଣିଛନ୍ତି?
+pm_whole || All of it. Your store of good deeds is whole. || पूरा। आपके अच्छे कर्मों का भंडार पूरा है। || ପୂରା। ଆପଣଙ୍କ ଭଲ କର୍ମର ଭଣ୍ଡାର ପୂରା ଅଛି।
+pm_part || Part of it. Some of your good deeds reach you, but not all. || कुछ हिस्सा। आपके कुछ अच्छे कर्मों का फल मिलता है, सबका नहीं। || କିଛି ଅଂଶ। ଆପଣଙ୍କ କିଛି ଭଲ କର୍ମର ଫଳ ମିଳେ, ସବୁର ନୁହେଁ।
+pm_lost || None that lasts. The book calls this store of good deeds destroyed. || टिकने वाला कुछ नहीं। ग्रंथ अच्छे कर्मों के इस भंडार को नष्ट कहता है। || ରହିବା ଭଳି କିଛି ନାହିଁ। ଗ୍ରନ୍ଥ ଭଲ କର୍ମର ଏହି ଭଣ୍ଡାରକୁ ନଷ୍ଟ କହେ।
+pmN || In this life it decides your good fortune, father, teachers, prayer and faith. || इस जीवन में सौभाग्य, पिता, गुरु, पूजा और श्रद्धा इसी भंडार से आते हैं। || ଏହି ଜୀବନରେ ସୌଭାଗ୍ୟ, ପିତା, ଗୁରୁ, ପୂଜା ଓ ଶ୍ରଦ୍ଧା ଏହି ଭଣ୍ଡାରରୁ ଆସେ।
+pWm_whole || Good planets or the ruler itself support your 9th house, no harmful planet touches it, and its ruler {0} is well placed. || शुभ ग्रह या स्वयं स्वामी आपके भाव 9 को सहारा देते हैं, कोई पाप ग्रह उसे नहीं छूता, और उसका स्वामी {0} अच्छी जगह है। || ଶୁଭ ଗ୍ରହ ବା ନିଜେ ସ୍ୱାମୀ ଆପଣଙ୍କ ଭାବ 9କୁ ସାହାଯ୍ୟ କରନ୍ତି, କୌଣସି ପାପ ଗ୍ରହ ତାକୁ ଛୁଅନ୍ତି ନାହିଁ, ଓ ତାର ସ୍ୱାମୀ {0} ଭଲ ସ୍ଥାନରେ ଅଛନ୍ତି।
+pWm_part || The full result needs help from good planets, no harm, and a well-placed ruler. Your 9th house, ruled by {0}, does not have all three. || पूरे फल के लिए शुभ ग्रहों का सहारा, कोई हानि नहीं, और अच्छी जगह बैठा स्वामी चाहिए। आपके भाव 9 में, जिसका स्वामी {0} है, ये तीनों एक साथ नहीं हैं। || ପୂରା ଫଳ ପାଇଁ ଶୁଭ ଗ୍ରହଙ୍କ ସାହାଯ୍ୟ, କୌଣସି କ୍ଷତି ନଥିବା, ଓ ଭଲ ସ୍ଥାନରେ ଥିବା ସ୍ୱାମୀ ଦରକାର। ଆପଣଙ୍କ ଭାବ 9ରେ, ଯାହାର ସ୍ୱାମୀ {0}, ଏହି ତିନୋଟି ଏକାଠି ନାହିଁ।
+pmHelp || Helped by: {0}. || सहारा: {0}। || ସାହାଯ୍ୟ: {0}।
+pmHarm || Harmed by: {0}. || हानि: {0}। || କ୍ଷତି: {0}।
+pmNone || nothing || कुछ नहीं || କିଛି ନାହିଁ
+pWm_lord || The ruler of your 9th house is badly placed, and no good planet helps it: {0}. || आपके भाव 9 का स्वामी बुरी स्थिति में है, और कोई शुभ ग्रह उसकी मदद नहीं करता: {0}। || ଆପଣଙ୍କ ଭାବ 9ର ସ୍ୱାମୀ ଖରାପ ସ୍ଥିତିରେ ଅଛନ୍ତି, ଓ କୌଣସି ଶୁଭ ଗ୍ରହ ତାଙ୍କୁ ସାହାଯ୍ୟ କରନ୍ତି ନାହିଁ: {0}।
+pWm_house || Your 9th house is tied to a house of evil (the 6th, 8th or 12th), and no good planet helps it: {0}. || आपका भाव 9 दुष्ट भाव (6, 8 या 12) से जुड़ा है, और कोई शुभ ग्रह उसकी मदद नहीं करता: {0}। || ଆପଣଙ୍କ ଭାବ 9 ଦୁଷ୍ଟ ଭାବ (6, 8 ବା 12) ସହ ଯୋଡ଼ା, ଓ କୌଣସି ଶୁଭ ଗ୍ରହ ତାକୁ ସାହାଯ୍ୟ କରନ୍ତି ନାହିଁ: {0}।
+pb_in || in the {0o} house || भाव {0} में || ଭାବ {0}ରେ
+pb_ru || ruler of the {0o} house || भाव {0} का स्वामी || ଭାବ {0}ର ସ୍ୱାମୀ
+pb_see || looks at it || उस पर दृष्टि || ତା ଉପରେ ଦୃଷ୍ଟି
+pb_with || with the ruler of the {0o} house || भाव {0} के स्वामी के साथ || ଭାବ {0}ର ସ୍ୱାମୀଙ୍କ ସାଙ୍ଗରେ
+pb_sun || hidden by the Sun || सूर्य से अस्त || ସୂର୍ଯ୍ୟଙ୍କ ଦ୍ୱାରା ଅସ୍ତ
+pb_low || in its fall || नीच राशि में || ନୀଚ ରାଶିରେ
+pb_enemy || in an enemy's sign || शत्रु की राशि में || ଶତ୍ରୁର ରାଶିରେ
+pSit || {0} sits in your 9th house. Such a person, the book says, {1} || {0} आपके भाव 9 में है। ऐसे जन्म के लिए ग्रंथ कहता है: {1} || {0} ଆପଣଙ୍କ ଭାବ 9ରେ ଅଛନ୍ତି। ଏପରି ଜନ୍ମ ପାଇଁ ଗ୍ରନ୍ଥ କହେ: {1}
+pn_Su || loses the father, has children and relatives, and honours the gods and Brahmins. || पिता को खोता है, संतान और संबंधी होते हैं, देवताओं और ब्राह्मणों का आदर करता है। || ପିତାଙ୍କୁ ହରାଏ, ସନ୍ତାନ ଓ ସମ୍ପର୍କୀୟ ଥାଆନ୍ତି, ଦେବତା ଓ ବ୍ରାହ୍ମଣଙ୍କୁ ସମ୍ମାନ କରେ।
+pn_Mo || is prosperous, virtuous and blessed with children; wins, and succeeds from the very start. || समृद्ध, धर्मात्मा और संतान वाला; विजयी, और शुरू से ही सफल। || ସମୃଦ୍ଧ, ଧାର୍ମିକ ଓ ସନ୍ତାନବାନ; ବିଜୟୀ, ଓ ଆରମ୍ଭରୁ ହିଁ ସଫଳ।
+pn_Ma || is a friend of rulers, yet hated by people; loses the father, and causes the death of others. || राजा का मित्र, पर लोग उससे द्वेष करते हैं; पिता को खोता है, और दूसरों की मृत्यु का कारण बनता है। || ରାଜାଙ୍କ ମିତ୍ର, କିନ୍ତୁ ଲୋକେ ଘୃଣା କରନ୍ତି; ପିତାଙ୍କୁ ହରାଏ, ଓ ଅନ୍ୟର ମୃତ୍ୟୁର କାରଣ ହୁଏ।
+pn_Me || is learned, wealthy, well behaved and religious, and a very good speaker. || विद्वान, धनी, अच्छे आचरण वाला और धार्मिक, और बोलने में बहुत कुशल। || ବିଦ୍ୱାନ, ଧନୀ, ଭଲ ଆଚରଣର ଓ ଧାର୍ମିକ, ଓ କହିବାରେ ବହୁତ ଦକ୍ଷ।
+pn_Ju || becomes a famous minister with wealth and children, eager to do good deeds. || धन और संतान वाला प्रसिद्ध मंत्री, जो अच्छे कर्म करने को उत्सुक रहता है। || ଧନ ଓ ସନ୍ତାନ ଥିବା ପ୍ରସିଦ୍ଧ ମନ୍ତ୍ରୀ, ଯିଏ ଭଲ କର୍ମ କରିବାକୁ ଆଗ୍ରହୀ।
+pn_Ve || has a spouse, friends and children, and prospers through the favour of rulers. || जीवनसाथी, मित्र और संतान वाला, राजा की कृपा से भाग्यवान। || ଜୀବନସାଥୀ, ମିତ୍ର ଓ ସନ୍ତାନ ଥାଆନ୍ତି, ରାଜାଙ୍କ କୃପାରୁ ଭାଗ୍ୟବାନ।
+pn_Sa || is left without fortune, wealth, children, father or merit, and is wicked. || भाग्य, धन, संतान, पिता और धर्म से रहित; दुर्जन। || ଭାଗ୍ୟ, ଧନ, ସନ୍ତାନ, ପିତା ଓ ଧର୍ମରହିତ; ଦୁର୍ଜନ।
+pn_Ra || speaks against others, heads a clan, village or town, and has no merit. || दूसरों के विरुद्ध बोलने वाला, कुल, गाँव या नगर का मुखिया, और पुण्यहीन। || ଅନ୍ୟଙ୍କ ବିରୁଦ୍ଧରେ କହେ, କୁଳ, ଗାଁ ବା ସହରର ମୁଖିଆ, ଓ ପୁଣ୍ୟହୀନ।
+pn_Ke || follows a sinful path, has no luck or father, is poor, and speaks ill of good people. || पाप के मार्ग पर चलने वाला, भाग्य और पिता से रहित, निर्धन, और सज्जनों की निंदा करने वाला। || ପାପ ପଥରେ ଚାଲେ, ଭାଗ୍ୟ ଓ ପିତାରହିତ, ଗରିବ, ଓ ସଜ୍ଜନଙ୍କ ନିନ୍ଦା କରେ।
+pQd || What wrongs of past births still stand? || पूर्वजन्मों के कौन-से पाप बाकी हैं? || ପୂର୍ବଜନ୍ମର କେଉଁ ପାପ ବାକି ଅଛି?
+pd0 || None. The book's test finds no old wrong. || कोई नहीं। ग्रंथ की जाँच में कोई पुराना पाप नहीं मिलता। || କିଛି ନାହିଁ। ଗ୍ରନ୍ଥର ପରୀକ୍ଷାରେ କୌଣସି ପୁରୁଣା ପାପ ମିଳେ ନାହିଁ।
+pd0W || {0}, ruler of your 5th house, is well placed, and no badly placed planet sits in that house. || आपके भाव 5 का स्वामी {0} अच्छी जगह है, और उस भाव में कोई बुरी स्थिति वाला ग्रह नहीं है। || ଆପଣଙ୍କ ଭାବ 5ର ସ୍ୱାମୀ {0} ଭଲ ସ୍ଥାନରେ ଅଛନ୍ତି, ଓ ସେହି ଭାବରେ ଖରାପ ସ୍ଥିତିର କୌଣସି ଗ୍ରହ ନାହାଁନ୍ତି।
+pd_Su || Wrong done to Shiva and to Garuda, and the curse of the ancestors that followed. || शिव और गरुड़ के प्रति अपराध, और उससे मिला पितरों का शाप। || ଶିବ ଓ ଗରୁଡ଼ଙ୍କ ପ୍ରତି ଅପରାଧ, ଓ ସେଥିରୁ ମିଳିଥିବା ପିତୃପୁରୁଷଙ୍କ ଅଭିଶାପ।
+pd_Mo || Hurting a mother, a married woman or a goddess, and earning her anger. || माता, सुहागिन स्त्री या देवी का मन दुखाना, और उनका क्रोध। || ମାଆ, ସଧବା ସ୍ତ୍ରୀ ବା ଦେବୀଙ୍କ ମନରେ ଆଘାତ ଦେବା, ଓ ତାଙ୍କ କ୍ରୋଧ।
+pd_Ma || Wrong done to the village deity, to Kartikeya, to an enemy or to your own kin. || ग्राम देवता, कार्तिकेय, शत्रु या अपने ही कुटुंबियों के प्रति अपराध। || ଗ୍ରାମ ଦେବତା, କାର୍ତ୍ତିକେୟ, ଶତ୍ରୁ ବା ନିଜ ଜ୍ଞାତିଙ୍କ ପ୍ରତି ଅପରାଧ।
+pd_Me || The curse of a child, the killing of a cat, or the anger of Vishnu. || किसी बालक का शाप, बिल्ली की हत्या, या विष्णु का क्रोध। || କୌଣସି ପିଲାର ଅଭିଶାପ, ବିଲେଇ ହତ୍ୟା, ବା ବିଷ୍ଣୁଙ୍କ କ୍ରୋଧ।
+pd_Ju || Betraying the family's priest, teacher or god, or cutting down a tree full of fruit. || कुल के पुरोहित, गुरु या देवता से द्रोह, या फलों से भरा पेड़ काटना। || କୁଳର ପୁରୋହିତ, ଗୁରୁ ବା ଦେବତାଙ୍କ ପ୍ରତି ଦ୍ରୋହ, ବା ଫଳଭରା ଗଛ କାଟିବା।
+pd_Ve || Cutting down a tree in flower, harming a cow or a good woman, or wronging someone who should be honoured. || फूलों वाला पेड़ काटना, गाय या साध्वी स्त्री को कष्ट देना, या पूज्य व्यक्ति के प्रति अपराध। || ଫୁଲଭରା ଗଛ କାଟିବା, ଗାଈ ବା ସାଧ୍ୱୀ ସ୍ତ୍ରୀଙ୍କୁ କଷ୍ଟ ଦେବା, ବା ପୂଜ୍ୟ ଲୋକଙ୍କ ପ୍ରତି ଅପରାଧ।
+pd_Sa || Cutting down a peepal tree, and the anger of Yama (the god of death), the dead and evil spirits. || पीपल का पेड़ काटना, और यम, प्रेतों और पिशाचों का क्रोध। || ଅଶ୍ୱତ୍ଥ ଗଛ କାଟିବା, ଓ ଯମ, ପ୍ରେତ ଓ ପିଶାଚଙ୍କ କ୍ରୋଧ।
+pd_Ra || The curse of a snake. || सर्प का शाप। || ସାପର ଅଭିଶାପ।
+pd_Ke || The curse of a Brahmin. || ब्राह्मण का शाप। || ବ୍ରାହ୍ମଣଙ୍କ ଅଭିଶାପ।
+pdW || The book looks at the ruler of your 5th house and at the planets sitting in it. Here they are badly placed, or rule a house of evil (the 6th, 8th or 12th), or are Rahu or Ketu. || ग्रंथ आपके भाव 5 के स्वामी और उसमें बैठे ग्रहों को देखता है। यहाँ वे बुरी स्थिति में हैं, या दुष्ट भाव (6, 8 या 12) के स्वामी हैं, या राहु-केतु हैं। || ଗ୍ରନ୍ଥ ଆପଣଙ୍କ ଭାବ 5ର ସ୍ୱାମୀ ଓ ସେଥିରେ ଥିବା ଗ୍ରହଙ୍କୁ ଦେଖେ। ଏଠାରେ ସେମାନେ ଖରାପ ସ୍ଥିତିରେ ଅଛନ୍ତି, ବା ଦୁଷ୍ଟ ଭାବ (6, 8 ବା 12)ର ସ୍ୱାମୀ, ବା ରାହୁ-କେତୁ।
+pdE || Their result: the book says these wrongs leave a person without children. It gives them as the cause of childlessness, so if you have children, it does not say they are yours. || इनका फल: ग्रंथ कहता है कि ये पाप व्यक्ति को संतानहीन रखते हैं। ग्रंथ इन्हें संतानहीनता का कारण बताता है, इसलिए यदि आपकी संतान है तो वह इन्हें आपका नहीं कहता। || ଏହାର ଫଳ: ଗ୍ରନ୍ଥ କହେ ଏହି ପାପ ଲୋକଙ୍କୁ ସନ୍ତାନହୀନ ରଖେ। ଗ୍ରନ୍ଥ ଏହାକୁ ସନ୍ତାନହୀନତାର କାରଣ କହେ, ତେଣୁ ଯଦି ଆପଣଙ୍କ ସନ୍ତାନ ଅଛନ୍ତି, ତେବେ ଗ୍ରନ୍ଥ ଏହାକୁ ଆପଣଙ୍କର କହେ ନାହିଁ।
+pdC || To clear them: chanting, fire offerings, gifts and good deeds. The book names a bath at Rameswaram, telling holy stories, worship of Shiva and Vishnu, rites for the ancestors, and setting up a serpent stone. || इन्हें मिटाने के लिए: जप, हवन, दान और अच्छे कर्म। ग्रंथ रामेश्वरम में स्नान, पवित्र कथाएँ, शिव और विष्णु की पूजा, श्राद्ध और नाग की स्थापना बताता है। || ଏହାକୁ ଦୂର କରିବା ପାଇଁ: ଜପ, ହୋମ, ଦାନ ଓ ଭଲ କର୍ମ। ଗ୍ରନ୍ଥ ରାମେଶ୍ୱରରେ ସ୍ନାନ, ପବିତ୍ର କଥା, ଶିବ ଓ ବିଷ୍ଣୁଙ୍କ ପୂଜା, ଶ୍ରାଦ୍ଧ ଓ ନାଗ ସ୍ଥାପନା କହେ।
+pQt || When does old karma come due? || पुराने कर्म का समय कब आता है? || ପୁରୁଣା କର୍ମର ସମୟ କେବେ ଆସେ?
+pt_past || These years are behind you. || ये वर्ष बीत चुके हैं। || ଏହି ବର୍ଷଗୁଡ଼ିକ ବିତିଯାଇଛି।
+pt_now || You are in these years now. || आप अभी इन्हीं वर्षों में हैं। || ଆପଣ ଏବେ ଏହି ବର୍ଷଗୁଡ଼ିକରେ ଅଛନ୍ତି।
+pt_next || These years are still to come. || ये वर्ष अभी आने वाले हैं। || ଏହି ବର୍ଷଗୁଡ଼ିକ ଆସିବାକୁ ବାକି ଅଛି।
+pt_ok || In them you spend much on good causes, do good deeds, and so destroy a heap of old sins. Rulers honour you. || इनमें आप अच्छे कामों पर बहुत ख़र्च करते हैं, शुभ कर्म करते हैं, और इससे पापों का ढेर नष्ट होता है। राजा से सम्मान मिलता है। || ଏଥିରେ ଆପଣ ଭଲ କାମରେ ବହୁତ ଖର୍ଚ୍ଚ କରନ୍ତି, ଶୁଭ କର୍ମ କରନ୍ତି, ଓ ଏଥିରୁ ପାପର ଗଦା ନଷ୍ଟ ହୁଏ। ରାଜାଙ୍କଠାରୁ ସମ୍ମାନ ମିଳେ।
+pt_bad || They bring many illnesses, dishonour and bondage, and all wealth fades like the waning moon. || ये अनेक रोग, अपमान और बंधन लाते हैं, और सारा धन कृष्ण पक्ष के चंद्रमा की तरह घटता है। || ଏହା ଅନେକ ରୋଗ, ଅପମାନ ଓ ବନ୍ଧନ ଆଣେ, ଓ ସବୁ ଧନ କୃଷ୍ଣ ପକ୍ଷର ଚନ୍ଦ୍ର ପରି କମିଯାଏ।
+pt_far || Not in this life || इस जीवन में नहीं || ଏହି ଜୀବନରେ ନୁହେଁ
+pt_farN || The years for it would be {0}, after the age of 100. The book counts a full life as 100 years. || इसके वर्ष {0} होते, 100 वर्ष की आयु के बाद। ग्रंथ पूरी आयु 100 वर्ष मानता है। || ଏହାର ବର୍ଷ {0} ହୁଅନ୍ତା, 100 ବର୍ଷ ବୟସ ପରେ। ଗ୍ରନ୍ଥ ପୂର୍ଣ୍ଣ ଆୟୁ 100 ବର୍ଷ ଧରେ।
+pWt_ok || These are the years ruled by {0}, ruler of your 12th house, the house named sin. It is well placed. || ये {0} की दशा के वर्ष हैं, जो आपके भाव 12 का स्वामी है। उस भाव का एक नाम पाप है। {0} अच्छी स्थिति में है। || ଏହା {0}ଙ୍କ ଦଶାର ବର୍ଷ, ଯିଏ ଆପଣଙ୍କ ଭାବ 12ର ସ୍ୱାମୀ। ସେହି ଭାବର ଗୋଟିଏ ନାମ ପାପ। {0} ଭଲ ସ୍ଥିତିରେ ଅଛନ୍ତି।
+pWt_bad || These are the years ruled by {0}, ruler of your 12th house, the house named sin. It is badly placed. || ये {0} की दशा के वर्ष हैं, जो आपके भाव 12 का स्वामी है। उस भाव का एक नाम पाप है। {0} बुरी स्थिति में है। || ଏହା {0}ଙ୍କ ଦଶାର ବର୍ଷ, ଯିଏ ଆପଣଙ୍କ ଭାବ 12ର ସ୍ୱାମୀ। ସେହି ଭାବର ଗୋଟିଏ ନାମ ପାପ। {0} ଖରାପ ସ୍ଥିତିରେ ଅଛନ୍ତି।
+pQa || Where do you go after this life? || इस जीवन के बाद आप कहाँ जाते हैं? || ଏହି ଜୀବନ ପରେ ଆପଣ କେଉଁଠାକୁ ଯାଆନ୍ତି?
+pa_up || Upward, to heaven || ऊपर, स्वर्ग की ओर || ଉପରକୁ, ସ୍ୱର୍ଗ ଆଡ଼କୁ
+pa_down || Downward, to hell || नीचे, नरक की ओर || ତଳକୁ, ନର୍କ ଆଡ଼କୁ
+pWa_up || {0} rules your 12th house, and {1}. || {0} आपके भाव 12 का स्वामी है, और {1}। || {0} ଆପଣଙ୍କ ଭାବ 12ର ସ୍ୱାମୀ, ଓ {1}।
+pWa_down || {0} rules your 12th house. It is not in its own, highest or a friend's sign, its ninth part (navamsa) does not belong to a good planet, and no good planet is with it. || {0} आपके भाव 12 का स्वामी है। वह न अपनी, उच्च या मित्र राशि में है, न उसका नवांश शुभ ग्रह का है, न कोई शुभ ग्रह उसके साथ है। || {0} ଆପଣଙ୍କ ଭାବ 12ର ସ୍ୱାମୀ। ସେ ନିଜ, ଉଚ୍ଚ ବା ମିତ୍ର ରାଶିରେ ନାହାଁନ୍ତି, ତାଙ୍କ ନବାଂଶ ଶୁଭ ଗ୍ରହର ନୁହେଁ, ଓ କୌଣସି ଶୁଭ ଗ୍ରହ ତାଙ୍କ ସାଙ୍ଗରେ ନାହାଁନ୍ତି।
+pu_high || it is at its strongest there (exalted) || वह वहाँ सबसे बलवान (उच्च) है || ସେ ସେଠାରେ ସବୁଠାରୁ ବଳବାନ (ଉଚ୍ଚ)
+pu_own || it is in its own sign || वह अपनी ही राशि में है || ସେ ନିଜ ରାଶିରେ ଅଛନ୍ତି
+pu_friend || it is in a friend's sign || वह मित्र की राशि में है || ସେ ମିତ୍ରର ରାଶିରେ ଅଛନ୍ତି
+pu_varga || its ninth part (navamsa) belongs to a good planet || उसका नवांश शुभ ग्रह का है || ତାଙ୍କ ନବାଂଶ ଶୁଭ ଗ୍ରହର
+pu_mate || a good planet is with it || शुभ ग्रह उसके साथ है || ଶୁଭ ଗ୍ରହ ତାଙ୍କ ସାଙ୍ଗରେ ଅଛନ୍ତି
+pAw || The next verse names the place from the planets there: || अगला श्लोक वहाँ के ग्रहों से स्थान बताता है: || ପରବର୍ତ୍ତୀ ଶ୍ଳୋକ ସେଠାର ଗ୍ରହରୁ ସ୍ଥାନ କହେ:
+pAx || The verses are read separately and do not fully agree here. || श्लोक अलग-अलग देखे जाते हैं और यहाँ पूरी तरह मेल नहीं खाते। || ଶ୍ଳୋକ ଅଲଗା ଅଲଗା ଦେଖାଯାଏ ଓ ଏଠାରେ ପୂରା ମେଳ ଖାଏ ନାହିଁ।
+pl_kailasa || Kailasa, the home of Shiva || कैलास, शिव का धाम || କୈଳାସ, ଶିବଙ୍କ ଧାମ
+pl_svarga || Svarga, the heaven of Indra || स्वर्ग, इंद्र का लोक || ସ୍ୱର୍ଗ, ଇନ୍ଦ୍ରଙ୍କ ଲୋକ
+pl_earth || back to the earth || फिर पृथ्वी || ପୁଣି ପୃଥିବୀ
+pl_vaikuntha || Vaikuntha, the home of Vishnu || वैकुंठ, विष्णु का धाम || ବୈକୁଣ୍ଠ, ବିଷ୍ଣୁଙ୍କ ଧାମ
+pl_yama || the city of Yama, god of death || यमपुरी || ଯମପୁରୀ
+pl_brahma || Brahmaloka, the world of Brahma || ब्रह्मलोक || ବ୍ରହ୍ମଲୋକ
+pl_isles || other islands || दूसरे द्वीप || ଅନ୍ୟ ଦ୍ୱୀପ
+pl_hell || hell (naraka) || नरक || ନର୍କ
+pQn || What will you be in your next life? || अगले जन्म में आप क्या होंगे? || ପରବର୍ତ୍ତୀ ଜନ୍ମରେ ଆପଣ କ'ଣ ହେବେ?
 pTime || This part needs a birth time, because it is read from the houses. || यह भाग भावों से देखा जाता है, इसलिए इसके लिए जन्म समय चाहिए। || ଏହି ଅଂଶ ଭାବରୁ ଦେଖାଯାଏ, ତେଣୁ ଏଥିପାଇଁ ଜନ୍ମ ସମୟ ଦରକାର।
-pDiff || The books use different methods, so their answers need not match. Each is shown as it stands. || ग्रंथों की विधियाँ अलग हैं, इसलिए उत्तर एक जैसे होना ज़रूरी नहीं। हर उत्तर वैसा ही दिखाया गया है। || ଗ୍ରନ୍ଥଗୁଡ଼ିକର ପଦ୍ଧତି ଅଲଗା, ତେଣୁ ଉତ୍ତର ସମାନ ହେବା ଜରୁରୀ ନୁହେଁ। ପ୍ରତ୍ୟେକ ଉତ୍ତର ଯେପରି ଅଛି ସେପରି ଦେଖାଯାଇଛି।
+pDiff || The three books use different methods, so their answers need not match. Each is shown as it stands. || तीनों ग्रंथों की विधियाँ अलग हैं, इसलिए उत्तर एक जैसे होना ज़रूरी नहीं। हर उत्तर वैसा ही दिखाया गया है। || ତିନୋଟି ଗ୍ରନ୍ଥର ପଦ୍ଧତି ଅଲଗା, ତେଣୁ ଉତ୍ତର ସମାନ ହେବା ଜରୁରୀ ନୁହେଁ। ପ୍ରତ୍ୟେକ ଉତ୍ତର ଯେପରି ଅଛି ସେପରି ଦେଖାଯାଇଛି।
 pQ1 || Is this really true? || क्या यह सच है? || ଏହା କ'ଣ ସତ?
 pA1 || No one can check it, and there is no scientific evidence for past lives. The story is shared by about 1 person in 108. The old book is strict: 72 of its 108 lives pass through naraka. A harsh story is a lesson about greed, anger or broken trust. It is not a judgement on you or your family. || इसे कोई जाँच नहीं सकता, और पूर्वजन्म का कोई वैज्ञानिक प्रमाण नहीं है। यह कथा लगभग हर 108 में से 1 व्यक्ति की है। पुराना ग्रंथ कठोर है: उसके 108 में से 72 जीवन नरक से गुज़रते हैं। कठोर कथा लालच, क्रोध या टूटे भरोसे की सीख है। यह आप पर या आपके परिवार पर कोई फ़ैसला नहीं है। || ଏହାକୁ କେହି ଯାଞ୍ଚ କରିପାରିବେ ନାହିଁ, ଓ ପୂର୍ବଜନ୍ମର କୌଣସି ବୈଜ୍ଞାନିକ ପ୍ରମାଣ ନାହିଁ। ଏହି କଥା ପ୍ରାୟ 108 ଜଣରୁ 1 ଜଣଙ୍କର। ପୁରୁଣା ଗ୍ରନ୍ଥ କଠୋର: ତାର 108ରୁ 72ଟି ଜୀବନ ନର୍କ ଦେଇ ଯାଏ। କଠୋର କଥା ଲୋଭ, କ୍ରୋଧ ବା ଭଙ୍ଗା ବିଶ୍ୱାସର ଶିକ୍ଷା। ଏହା ଆପଣଙ୍କ ବା ଆପଣଙ୍କ ପରିବାର ଉପରେ କୌଣସି ବିଚାର ନୁହେଁ।
 pQ2 || What was left out || क्या छोड़ा गया है || କ'ଣ ଛାଡ଼ି ଦିଆଯାଇଛି
-pA2 || The old book ties almost every story to childlessness, the death of children or illness, and asks for gold, cows and land for priests. That is left out here. So are its harsh words about caste, women and people of other faiths. Where a wife burns on her husband's pyre, this app says only that her goodness saved him. || पुराना ग्रंथ लगभग हर कथा को संतान न होने, संतान की मृत्यु या रोग से जोड़ता है, और पुरोहितों के लिए सोना, गाय और भूमि माँगता है। वह यहाँ छोड़ दिया गया है। जाति, स्त्रियों और दूसरे धर्मों के लोगों पर उसके कठोर शब्द भी छोड़े गए हैं। जहाँ पत्नी पति की चिता पर जलती है, वहाँ यह ऐप केवल इतना कहता है कि उसके पुण्य ने पति को बचाया। || ପୁରୁଣା ଗ୍ରନ୍ଥ ପ୍ରାୟ ପ୍ରତି କଥାକୁ ସନ୍ତାନହୀନତା, ସନ୍ତାନର ମୃତ୍ୟୁ ବା ରୋଗ ସହ ଯୋଡ଼େ, ଓ ପୁରୋହିତଙ୍କ ପାଇଁ ସୁନା, ଗାଈ ଓ ଜମି ମାଗେ। ତାହା ଏଠାରେ ଛାଡ଼ି ଦିଆଯାଇଛି। ଜାତି, ମହିଳା ଓ ଅନ୍ୟ ଧର୍ମର ଲୋକଙ୍କ ବିଷୟରେ ତାର କଠୋର କଥା ମଧ୍ୟ ଛାଡ଼ି ଦିଆଯାଇଛି। ଯେଉଁଠି ପତ୍ନୀ ସ୍ୱାମୀଙ୍କ ଚିତାରେ ଜଳନ୍ତି, ସେଠାରେ ଏହି ଆପ୍ କେବଳ କହେ ଯେ ତାଙ୍କ ପୁଣ୍ୟ ସ୍ୱାମୀଙ୍କୁ ରକ୍ଷା କଲା।
+pA2 || The Phaladeepika is given as it stands. Its verses on illness, the manner of death and the deaths of children are not here, because they do not tell your own past birth. From the Karma Vipaka Samhita: the old book ties almost every story to childlessness, the death of children or illness, and asks for gold, cows and land for priests. That is left out here. So are its harsh words about caste, women and people of other faiths. Where a wife burns on her husband's pyre, this app says only that her goodness saved him. || फलदीपिका जैसी है वैसी ही दी गई है। रोग, मृत्यु के ढंग और बच्चों की मृत्यु के श्लोक यहाँ नहीं हैं, क्योंकि वे आपका अपना पूर्वजन्म नहीं बताते। कर्मविपाक संहिता से: पुराना ग्रंथ लगभग हर कथा को संतान न होने, संतान की मृत्यु या रोग से जोड़ता है, और पुरोहितों के लिए सोना, गाय और भूमि माँगता है। वह यहाँ छोड़ दिया गया है। जाति, स्त्रियों और दूसरे धर्मों के लोगों पर उसके कठोर शब्द भी छोड़े गए हैं। जहाँ पत्नी पति की चिता पर जलती है, वहाँ यह ऐप केवल इतना कहता है कि उसके पुण्य ने पति को बचाया। || ଫଳଦୀପିକା ଯେପରି ଅଛି ସେପରି ଦିଆଯାଇଛି। ରୋଗ, ମୃତ୍ୟୁର ପ୍ରକାର ଓ ପିଲାଙ୍କ ମୃତ୍ୟୁର ଶ୍ଳୋକ ଏଠାରେ ନାହିଁ, କାରଣ ସେଗୁଡ଼ିକ ଆପଣଙ୍କ ନିଜ ପୂର୍ବଜନ୍ମ କହନ୍ତି ନାହିଁ। କର୍ମବିପାକ ସଂହିତାରୁ: ପୁରୁଣା ଗ୍ରନ୍ଥ ପ୍ରାୟ ପ୍ରତି କଥାକୁ ସନ୍ତାନହୀନତା, ସନ୍ତାନର ମୃତ୍ୟୁ ବା ରୋଗ ସହ ଯୋଡ଼େ, ଓ ପୁରୋହିତଙ୍କ ପାଇଁ ସୁନା, ଗାଈ ଓ ଜମି ମାଗେ। ତାହା ଏଠାରେ ଛାଡ଼ି ଦିଆଯାଇଛି। ଜାତି, ମହିଳା ଓ ଅନ୍ୟ ଧର୍ମର ଲୋକଙ୍କ ବିଷୟରେ ତାର କଠୋର କଥା ମଧ୍ୟ ଛାଡ଼ି ଦିଆଯାଇଛି। ଯେଉଁଠି ପତ୍ନୀ ସ୍ୱାମୀଙ୍କ ଚିତାରେ ଜଳନ୍ତି, ସେଠାରେ ଏହି ଆପ୍ କେବଳ କହେ ଯେ ତାଙ୍କ ପୁଣ୍ୟ ସ୍ୱାମୀଙ୍କୁ ରକ୍ଷା କଲା।
 pA3 || Stories: Karma Vipaka Samhita, read in Sanskrit on TransLiteral Foundations and retold briefly; the chapter is given under each story. World: the lord of the drekkana held by the stronger of the Sun and Moon. Strength is Shadbala, and both are shown when they are within 5 percent. Standing comes from that lord being exalted, fallen or in between. || कथाएँ: कर्मविपाक संहिता, TransLiteral Foundations पर संस्कृत में पढ़कर संक्षेप में कही गई; हर कथा के नीचे उसका अध्याय दिया है। लोक: सूर्य और चंद्र में जो बलवान हो उसके द्रेष्काण का स्वामी। बल षड्बल से है, और 5 प्रतिशत से कम अंतर हो तो दोनों दिखाए जाते हैं। स्थान उस स्वामी के उच्च, नीच या बीच में होने से है। || କଥା: କର୍ମବିପାକ ସଂହିତା, TransLiteral Foundationsରେ ସଂସ୍କୃତରେ ପଢ଼ି ସଂକ୍ଷେପରେ କୁହାଯାଇଛି; ପ୍ରତି କଥା ତଳେ ତାର ଅଧ୍ୟାୟ ଦିଆଯାଇଛି। ଲୋକ: ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ର ମଧ୍ୟରୁ ଯାହା ବଳବାନ ତାର ଦ୍ରେଷ୍କାଣର ସ୍ୱାମୀ। ବଳ ଷଡ଼୍‌ବଳରୁ, ଓ 5 ପ୍ରତିଶତରୁ କମ୍ ଅନ୍ତର ଥିଲେ ଦୁଇଟି ଦେଖାଯାଏ। ସ୍ଥାନ ସେହି ସ୍ୱାମୀ ଉଚ୍ଚ, ନୀଚ ବା ମଝିରେ ଥିବାରୁ।
-pA4 || How and where: Phaladeepika ch. 14 from the lord of the 9th house, with natural and temporary friendship together. Its verses on caste are left out, and so is the one on direction, which can be read two ways. Ketu and the D60 chart are popular for past lives today, but no verse for that was found in these books. The curses in Brihat Parashara ch. 83 were also left out. || कैसे और कहाँ: फलदीपिका अध्याय 14, नौवें भाव के स्वामी से, नैसर्गिक और तात्कालिक मैत्री मिलाकर। जाति के श्लोक छोड़े गए हैं, और दिशा का श्लोक भी, जिसके दो अर्थ हो सकते हैं। आजकल पूर्वजन्म के लिए केतु और D60 प्रचलित हैं, पर इन ग्रंथों में ऐसा श्लोक नहीं मिला। बृहत् पाराशर अध्याय 83 के शाप भी छोड़े गए हैं। || କିପରି ଓ କେଉଁଠାରେ: ଫଳଦୀପିକା ଅଧ୍ୟାୟ 14, ନବମ ଭାବର ସ୍ୱାମୀରୁ, ନୈସର୍ଗିକ ଓ ତାତ୍କାଳିକ ମୈତ୍ରୀ ମିଶାଇ। ଜାତିର ଶ୍ଳୋକ ଛାଡ଼ି ଦିଆଯାଇଛି, ଓ ଦିଗର ଶ୍ଳୋକ ମଧ୍ୟ, ଯାହାର ଦୁଇଟି ଅର୍ଥ ହୋଇପାରେ। ଆଜିକାଲି ପୂର୍ବଜନ୍ମ ପାଇଁ କେତୁ ଓ D60 ପ୍ରଚଳିତ, କିନ୍ତୁ ଏହି ଗ୍ରନ୍ଥରେ ସେପରି ଶ୍ଳୋକ ମିଳିଲା ନାହିଁ। ବୃହତ୍ ପାରାଶର ଅଧ୍ୟାୟ 83ର ଶାପ ମଧ୍ୟ ଛାଡ଼ି ଦିଆଯାଇଛି।
+pA4 || Phaladeepika: natural and temporary friendship are taken together (2.21 to 2.23). Direction is that of the sign the planet sits in, as the Sanskrit of 14.24 reads; the English translation takes the planet's own direction. In 12.20 the Sanskrit has a cat where the translation has eggs. "Good varga" in 14.22 is read from the navamsa. Mandi (Gulika) is not used, nor is the drekkana's appearance (14.28). Ketu and the D60 chart are popular for past lives today, but no verse for that was found in these books. The curses in Brihat Parashara ch. 83 were left out. || फलदीपिका: नैसर्गिक और तात्कालिक मैत्री मिलाकर ली गई है (2.21 से 2.23)। दिशा उस राशि की है जिसमें ग्रह बैठा है, जैसा 14.24 के संस्कृत पाठ में है; अंग्रेज़ी अनुवाद ग्रह की अपनी दिशा लेता है। 12.20 के संस्कृत पाठ में बिल्ली है, अनुवाद में अंडे। 14.22 का शुभ वर्ग नवांश से देखा गया है। मांदि (गुलिक) और द्रेष्काण का रूप (14.28) नहीं लिए गए। आजकल पूर्वजन्म के लिए केतु और D60 प्रचलित हैं, पर इन ग्रंथों में ऐसा श्लोक नहीं मिला। बृहत् पाराशर अध्याय 83 के शाप छोड़े गए हैं। || ଫଳଦୀପିକା: ନୈସର୍ଗିକ ଓ ତାତ୍କାଳିକ ମୈତ୍ରୀ ମିଶାଇ ନିଆଯାଇଛି (2.21ରୁ 2.23)। ଦିଗ ସେହି ରାଶିର ଯେଉଁଠାରେ ଗ୍ରହ ଅଛନ୍ତି, ଯେପରି 14.24ର ସଂସ୍କୃତ ପାଠରେ ଅଛି; ଇଂରାଜୀ ଅନୁବାଦ ଗ୍ରହର ନିଜ ଦିଗ ନିଏ। 12.20ର ସଂସ୍କୃତ ପାଠରେ ବିଲେଇ ଅଛି, ଅନୁବାଦରେ ଅଣ୍ଡା। 14.22ର ଶୁଭ ବର୍ଗ ନବାଂଶରୁ ଦେଖାଯାଇଛି। ମାନ୍ଦି (ଗୁଳିକ) ଓ ଦ୍ରେଷ୍କାଣର ରୂପ (14.28) ନିଆଯାଇନାହିଁ। ଆଜିକାଲି ପୂର୍ବଜନ୍ମ ପାଇଁ କେତୁ ଓ D60 ପ୍ରଚଳିତ, କିନ୍ତୁ ଏହି ଗ୍ରନ୍ଥରେ ସେପରି ଶ୍ଳୋକ ମିଳିଲା ନାହିଁ। ବୃହତ୍ ପାରାଶର ଅଧ୍ୟାୟ 83ର ଅଭିଶାପ ଛାଡ଼ି ଦିଆଯାଇଛି।
 u6 || Past life: read the old story for the birth star. || पूर्वजन्म: जन्म नक्षत्र की पुरानी कथा पढ़ें। || ପୂର୍ବଜନ୍ମ: ଜନ୍ମ ନକ୍ଷତ୍ରର ପୁରୁଣା କଥା ପଢ଼ନ୍ତୁ।
 `;
 const U = { en: {}, hi: {}, or: {} };

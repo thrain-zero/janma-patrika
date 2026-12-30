@@ -125,11 +125,11 @@
     const p = PLC.find(x => x.z === HERE); if (p && (HERE || /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''))) return p;
     return { lat: 30, lon: offAt(HERE || 'UTC', Date.now()) / 240000 };
   };
-  const dlBtn = c => `<a class="${c}" href="${APK}?v=24" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
+  const dlBtn = c => `<a class="${c}" href="${APK}?v=25" download="${APK}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg><span><b>${t('dl')}</b><small>${t('dlS')}</small></span></a>`;
   function home(keep) {
     const P0 = stand(), many = people().length;
     app.className = keep ? 'still' : ''; app.innerHTML = `<div class="home"><div class="hs${keep ? ' lit' : ''}" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
-      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=24" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
+      <header><svg class="logo" viewBox="25 25 58 58" aria-hidden="true">${LOGO.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><h1>${t('app')}</h1><p>${t('homeT')}</p></header>${WEB ? `<a class="dlc" href="${APK}?v=25" download="${APK}" aria-label="${t('dl')}" title="${t('dl')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/></svg></a>` : ''}
       <main class="hg"><svg class="hill" viewBox="-1300 0 2600 48" aria-hidden="true">${GROUND}</svg><svg class="kid" viewBox="0 0 160 124" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round">${CHILD}</g></svg>
       <div class="hb">${B ? `<a class="hbtn pri" href="#answers"><span><b>${t('openMine')}</b><small>${bdate(B)}, ${esc(pname(B.place))}</small></span></a><a class="hbtn" href="#new"><span><b>${t('newC')}</b></span></a>` : `<a class="hbtn pri" href="#new"><span><b>${t('makeC')}</b></span></a>${many ? `<a class="hbtn" href="#new"><span><b>${t('saved')}</b></span></a>` : ''}`}<a class="hbtn" href="#match"><span><b>${t('mName')}</b></span></a></div>
       <div class="hl" role="group" aria-label="${t('lang')}">${LANGS.map(([k, n]) => `<button type="button" data-hl="${k}" aria-pressed="${k === lang}">${n}</button>`).join('')}</div>
@@ -416,10 +416,35 @@
 
   /* ---------- past life ---------- */
   const PT = PastText, pw = (k, c) => PT[k][lang][c], Q0 = q => [Math.floor(q / 4), q % 4 + 1];
+  const cap = s => s[0].toUpperCase() + s.slice(1), src = s => `<p class="src"><b>${t('pSrc')}:</b> ${s.replace(/ (?=\d)/g, '\u00A0')}</p>`, why = s => `<p class="why"><b>${t('pWhy')}:</b> ${s}</p>`;
+  const ph = (...a) => src(t('pSrcP', a.map(([c, ...v]) => t(v.length > 1 || String(v[0]).includes(' ') ? 'pV2' : 'pV1', c, list(v))).join('; '))); // [chapter, verse, verse]
   function pastStory(q) { // one of the 108 lives, what followed it, and what the book asks
-    const [after, now, mend] = PT.codes[q], [n, p] = Q0(q);
-    return `<p class="big">${PT[lang][q]}</p><h3>${t('pThen')}</h3><ol class="path">${after.map(c => `<li>${pw('after', c)}</li>`).join('')}<li class="now"><b>${t('pNow')}</b>${now.length ? `<small>${t('pGift', list(now.map(c => pw('now', c))))}</small>` : ''}</li></ol>
-      <h3>${t('pMend')}</h3><ul class="tips">${mend.map(c => `<li>${pw('mend', c)}</li>`).join('')}</ul><p class="foot"><small>${t('pMendN')}</small></p><p><small>${t('pFor', N(n), p)} ${t('pSrcK', q + 4)}${X ? '।' : '.'}</small></p>`;
+    const [after, now, mend] = PT.codes[q], [n, p] = Q0(q), s = src(t('pSrcK', q + 4));
+    return `<p>${t('pLead', N(n), p)}</p><p class="big">${PT[lang][q]}</p>${s}<h3>${t('pThen')}</h3><p>${t('pThenI')}</p><ol class="path">${after.map(c => `<li>${pw('after', c)}</li>`).join('')}<li class="now"><b>${t('pNow')}</b>${now.length ? `<small>${t('pGift', list(now.map(c => pw('now', c))))}</small>` : ''}</li></ol>${s}
+      <h3>${t('pMend')}</h3><ul class="tips">${mend.map(c => `<li>${pw('mend', c)}</li>`).join('')}</ul><p class="foot"><small>${t('pMendN')}</small></p>${s}`;
+  }
+  /* the Phaladeepika part: each question has its answer, the reason in this chart, and the verse */
+  const VARNA = { Su: 'Su', Ma: 'Su', Mo: 'Mo', Me: 'Me', Ju: 'Ju', Ve: 'Ju', Sa: 'Sa' }, GUNA = { Su: 'sattva', Mo: 'sattva', Ju: 'sattva', Me: 'rajas', Ve: 'rajas', Ma: 'tamas', Sa: 'tamas' }, KINDV = { Su: 17, Mo: 17, Ma: 18, Me: 18, Ju: 19, Ve: 19, Sa: 20 }, DIRS = ['east', 'south', 'west', 'north'];
+  function pastKarma(H) {
+    const now = Date.now(), end = X ? '।' : '.', ans = s => `<p class="big"><b>${s}</b></p>`, qa = (q, a, body) => `<h3>${t(q)}</h3>${ans(a)}${body}`, low = s => X ? s : s.toLowerCase();
+    const kind = b => `<p>${t('pKind', the(b.lord), t('pk_' + b.form + '_' + b.lord))}</p>`, formWhy = (b, h) => `${t('pRul', The(b.lord), sg(b.sign), h)} ${t('pWf_' + b.why, the(H.rise), S(b.sign))}`, fv = b => b.form === 'plant' ? 27 : 28, kv = b => [2, b.form === 'plant' ? 37 : KINDV[b.lord]];
+    const dir = b => t('pDir', low(t(DIRS[b.dir]))), placeWhy = b => `${cap(t('pWp_' + b.stand, the(b.lord)))} ${t('pWd', sg(b.sign))}`, land = b => ['gods', 'far'].includes(b.place) ? [25] : [25, 26];
+    const state = p => { const q = K.pl[p]; return [[6, 8, 12].includes(q.house) && t('pb_in', q.house), q.combust && t('pb_sun'), q.dig === 'debilitated' && t('pb_low'), ['enemy', 'greatenemy'].includes(q.dig) && t('pb_enemy')].filter(Boolean); };
+    const inOr = (p, h) => K.pl[p].house === h ? [t('pb_in', h)] : [], evil = p => [6, 8, 12].filter(h => K.lordOf(h) === p).map(h => t('pb_ru', h)), tag = (p, a) => a.length ? `${the(p)} (${[...new Set(a)].join(', ')})` : the(p);
+    const m = H.merit, touch = p => K.pl[p].house === 9 ? [t('pb_in', 9)] : [t('pb_see')], helps = m.help.map(p => tag(p, touch(p))), harms = m.harm.map(p => p === m.lord ? tag(p, [t('pb_ru', 9), ...state(p)]) : tag(p, [...touch(p), ...(K.pl[p].house === 9 ? evil(p) : [])]));
+    const sum = `${cap(t('pmHelp', helps.length ? list(helps) : t('pmNone')))} ${t('pmHarm', harms.length ? list(harms) : t('pmNone'))}`, lost = m.verse === '15.3' ? [tag(m.lord, state(m.lord))] : harms.filter((x, i) => m.harm[i] === m.lord || evil(m.harm[i]).length && K.pl[m.harm[i]].house === 9);
+    const mWhy = m.state === 'whole' ? t('pWm_whole', the(m.lord)) + ' ' + t('pmHelp', list(helps)) : m.state === 'part' ? `${t('pWm_part', the(m.lord))} ${sum}` : t(m.verse === '15.3' ? 'pWm_lord' : 'pWm_house', list(lost));
+    const P5 = K.lordOf(5), T = H.pay, A = H.after, clash = A.worlds.some(w => !!A.up === ['yama', 'hell'].includes(w[1])), DV = { Su: 20, Mo: 20, Ma: 20, Me: 20, Ju: 21, Ve: 21, Sa: 21, Ra: 22, Ke: 22 }, SITV = { Su: 4, Mo: 7, Ma: 10, Me: 13, Ju: 16, Ve: 19, Sa: 24, Ra: 27, Ke: 32 };
+    const debt = p => tag(p, [...(p === P5 ? [t('pb_ru', 5)] : []), ...inOr(p, 5), ...(p === 'Ra' || p === 'Ke' ? (K.pl[p].house === 5 ? [] : [t('pb_with', 5)]) : [...state(p), ...(K.pl[p].house === 5 ? evil(p) : [])])]), years = span(fm(T.start), fm(T.end));
+    return `<h3>${t('pK1')}</h3><p>${t('pK2')}</p><ul class="tips"><li>${t('pK3')}</li><li>${t('pK4')}</li><li>${t('pK5')}</li></ul>${ph([1, 14, 16], [12, 19, 23], [14, 22, 24], [20, 13])}
+      ${qa('pQf', t('pf_' + H.past.form), kind(H.past) + why(formWhy(H.past, 9)) + ph([14, 24, fv(H.past), 29], kv(H.past)))}
+      ${qa('pQp', t('pp_' + H.past.place), `<p>${dir(H.past)}${H.home ? ' ' + t('pHome') : ''}</p>${why(placeWhy(H.past))}${ph([14, 24, ...land(H.past), ...(H.home ? [29] : [])], [1, 9])}`)}
+      ${qa('pQv', t('pv_' + VARNA[H.past.lord]), `<p>${t('pg_' + GUNA[H.past.lord])}</p>${why(t('pWv', the(H.past.lord)))}${ph([14, 24, 29], [2, 24])}`)}
+      ${qa('pQm', t('pm_' + m.state), `<p>${t('pmN')}</p>${m.sits.map(p => `<p>${t('pSit', The(p), t('pn_' + p))}</p>`).join('')}${m.state === 'lost' && m.sits.some(p => !['Sa', 'Ra', 'Ke', 'Ma'].includes(p)) ? `<p>${t('pAx')}</p>` : ''}${why(mWhy)}${ph([1, 14], [15, ...(m.state === 'lost' ? [+m.verse.slice(3)] : m.state === 'part' ? [1, 3, 5] : [1])], ...(m.sits.length ? [[8, ...m.sits.map(p => SITV[p]).sort((a, b) => a - b)]] : []))}`)}
+      ${H.debts.length ? `<h3>${t('pQd')}</h3><ul class="say2">${H.debts.map(p => `<li><b>${t('pd_' + p)}</b><br><small>${cap(debt(p))}</small></li>`).join('')}</ul><p>${t('pdE')}</p><p>${t('pdC')}</p>${why(t('pdW'))}${ph([12, 19, ...new Set(H.debts.map(p => DV[p]).sort()), 23, 24])}` : qa('pQd', t('pd0'), why(t('pd0W', The(P5))) + ph([12, 19]))}
+      ${qa('pQt', T.far ? t('pt_far') : years, `<p>${T.far ? t('pt_farN', years) : t('pt_' + (T.end < now ? 'past' : T.start <= now ? 'now' : 'next')) + ' ' + t(T.ok ? 'pt_ok' : 'pt_bad')}</p>${why(t(T.ok ? 'pWt_ok' : 'pWt_bad', the(T.lord)))}${ph([1, 16], ...(T.far ? [[13, 6]] : []), [20, ...(T.ok ? [13, 14] : [14, 20])])}`)}
+      ${qa('pQa', t(A.up ? 'pa_up' : 'pa_down'), `${A.worlds.length ? `<p>${t('pAw')}</p><ul class="tips">${A.worlds.map(w => `<li>${cap(t('pl_' + w[1]))} <small>(${the(w[0])})</small></li>`).join('')}</ul>${clash ? `<p>${t('pAx')}</p>` : ''}` : ''}${why(A.up ? t('pWa_up', The(A.lord), t('pu_' + A.up)) : t('pWa_down', The(A.lord)))}${ph([14, 22, ...(A.worlds.length ? [23] : [])])}`)}
+      ${qa('pQn', t('pf_' + H.next.form), `${kind(H.next)}<p>${t('pp_' + H.next.place)}${end} ${dir(H.next)}${H.home ? ' ' + t('pHomeN') : ''}</p>${why(formWhy(H.next, 5) + ' ' + placeWhy(H.next))}${ph([14, 24, ...land(H.next), fv(H.next), 29], [1, 9], kv(H.next))}`)}`;
   }
   function pastWorlds() { // with no birth time, every answer the day allows
     if (!B.unk) return { L: Past.world(K), any: false };
@@ -429,12 +454,13 @@
   }
   const dayRange = () => { if (split) return [split.e[split.i], split.e[split.i + 1]]; const z = B.place.tz, w = Date.UTC(B.y, B.m - 1, B.d); return [toUTC(z, w).ms, toUTC(z, w + J.DAY).ms]; };
   function vPast() {
-    const z = B.place.tz, l = K.pl.Mo.lon, W = pastWorlds(), H = Past.ninth(K), nx = B.unk ? null : Past.beside(l), name = q => `${N(Q0(q)[0])}, ${t('pada', Q0(q)[1])}`, tr = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+    const z = B.place.tz, l = K.pl.Mo.lon, W = pastWorlds(), H = Past.ninth(K), nx = B.unk ? null : Past.beside(l), name = q => `${N(Q0(q)[0])}, ${t('pada', Q0(q)[1])}`, near = K.lagLon === null ? 9 : Math.min(K.lagLon % 30, 30 - K.lagLon % 30);
     const story = B.unk ? `${splitNote()}<h2>${t('pStory')}</h2><p>${t('pUnk')}</p>${Past.quarters(...dayRange()).map(x => fold(span(ft(x.start, z), ft(x.end, z)), name(x.q), null, pastStory(x.q))).join('')}`
       : `<h2>${t('pStory')}</h2>${pastStory(Past.quarter(l))}${nx === null ? '' : `<p>${t('pEdge')}</p>${fold(name(nx), '', null, pastStory(nx))}`}`;
+    const world = w => `<p class="big"><b>${t('pw_' + w.world)}</b></p><p>${t('pr_' + w.rank, the(w.lord))}</p>${why(W.L.length > 1 ? t('pWb1', the(w.by), the(w.lord)) : cap(t('pWb', the(w.by), the(w.by === 'Su' ? 'Mo' : 'Su'), the(w.lord))))}${src(t('pSrcB'))}`;
     return top(`<h1>${t('nPast')}</h1><p class="big">${t('pSub')}</p>`) + `<main>${story}
-      <h2>${t('pWorld')}</h2>${W.any ? `<p>${t('pSome')}</p>` : W.L.length > 1 ? `<p>${t('pTwo')}</p>` : ''}${W.L.map(w => `<p class="big"><b>${t('pw_' + w.world)}</b></p><p>${t('pr_' + w.rank)}<br><small>${t(W.L.length > 1 ? 'pSrcB1' : 'pSrcB', the(w.by))}${X ? '।' : '.'}</small></p>`).join('')}
-      <h2>${t('pHow')}</h2>${H ? `<table class="tbl"><tbody>${tr(t('pkForm'), t('pf_' + H.form))}${tr(t('pkPlace'), t('pp_' + H.place))}${H.home ? tr(t('pkHome'), t('pHome')) : ''}${tr(t('pkMerit') + STAR, `<b class="${VW(H.merit)[1]}">${VW(H.merit)[0]}</b>`)}</tbody></table><p class="foot"><small>${t('pSrcP', the(H.lord))}</small></p>` : `<p>${t('pTime')}</p>`}
+      <h2>${t('pWorld')}</h2>${W.any ? `<p>${t('pSome')}</p>` : W.L.length > 1 ? `<p>${t('pTwo')}</p>` : ''}${W.L.map(world).join('')}
+      <h2>${t('pKar')}</h2>${H ? (near < 0.75 ? note(t('nEdgeL').replace(/^\* /, '')) : '') + pastKarma(H) : `<p>${t('pTime')}</p>`}
       ${note(t('pDiff'))}${fold(t('pQ1'), '', null, `<p>${t('pA1')}</p>`)}${fold(t('pQ2'), '', null, `<p>${t('pA2')}</p>`)}${fold(t('forAst'), '', null, `<p>${t('pA3')}</p><p>${t('pA4')}</p>`)}</main>`;
   }
 
